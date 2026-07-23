@@ -1,0 +1,3280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SMART DESIGN EXPERTS - SMADX PRO ENGINE</title>
+<link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Allura&family=Great+Vibes&family=Monsieur+La+Doulaise&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Montserrat:wght@400;700;900&family=Anton&family=Oswald:wght@400;700&family=Bebas+Neue&family=Roboto:wght@400;700;900&family=Lato:wght@400;700;900&family=Poppins:wght@400;700;900&family=Raleway:wght@400;700;900&family=Merriweather:wght@400;700;900&family=Lora:wght@400;700&family=Cormorant+Garamond:wght@400;700&family=Bodoni+Moda:wght@400;700&family=EB+Garamond:wght@400;700&family=DM+Serif+Display&family=Abril+Fatface&family=Pacifico&family=Dancing+Script:wght@400;700&family=Sacramento&family=Satisfy&family=Kaushan+Script&family=Caveat:wght@400;700&family=Amatic+SC:wght@400;700&family=Permanent+Marker&family=Bangers&family=Righteous&family=Fredoka:wght@400;700&family=Comfortaa:wght@400;700&family=Quicksand:wght@400;700&family=Nunito:wght@400;700;900&family=Barlow:wght@400;700;900&family=Fjalla+One&family=Archivo+Black&family=Bungee&family=Press+Start+2P&family=VT323&family=Orbitron:wght@400;700;900&family=Rubik+Mono+One&family=Special+Elite&family=Cinzel:wght@400;700;900&family=UnifrakturCook:wght@700&family=Pirata+One&family=Creepster&family=Nosifer&family=Fira+Code:wght@400;700&family=JetBrains+Mono:wght@400;700&family=Source+Code+Pro:wght@400;700&family=Shadows+Into+Light&family=Indie+Flower&family=Homemade+Apple&family=Rock+Salt&display=swap" rel="stylesheet">
+<style>
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+  
+  :root {
+    --red: #DC2626;
+    --green: #16A34A;
+    --blue: #2563EB;
+    --dark: #111827;
+    --gray-50: #f9fafb;
+    --gray-100: #f3f4f6;
+    --gray-200: #e5e7eb;
+    --gray-300: #d1d5db;
+    --gray-600: #4b5563;
+    --gray-700: #374151;
+    --gray-800: #1f2937;
+  }
+  
+  body {
+    font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    background: var(--gray-100);
+    color: var(--dark);
+    overflow: hidden;
+  }
+  
+  .app {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+  }
+  
+  header {
+    background: linear-gradient(90deg, var(--red), var(--blue), var(--green));
+    color: white;
+    padding: 12px 16px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    z-index: 100;
+  }
+  
+  .header-content {
+    max-width: 1920px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  
+  .logo-area {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  
+  .logo-badge {
+    padding: 0 14px;
+    height: 44px;
+    background: rgba(255,255,255,0.2);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 900;
+    font-size: 16px;
+    letter-spacing: 1px;
+    backdrop-filter: blur(10px);
+    white-space: nowrap;
+    border: 1px solid rgba(255,255,255,0.3);
+  }
+  
+  .header-actions {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+  
+  .btn {
+    padding: 10px 14px;
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-size: 13px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    white-space: nowrap;
+  }
+  
+  .btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+  }
+  
+  .btn-primary { background: white; color: var(--dark); }
+  .btn-dark { background: rgba(0,0,0,0.3); color: white; }
+  
+  .zoom-controls {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    background: rgba(0,0,0,0.3);
+    border-radius: 8px;
+    padding: 4px;
+  }
+  
+  .zoom-controls button {
+    padding: 6px 10px;
+    border: none;
+    background: rgba(255,255,255,0.2);
+    color: white;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 700;
+    font-size: 14px;
+  }
+  
+  .zoom-level {
+    padding: 0 8px;
+    font-weight: 700;
+    font-size: 13px;
+    min-width: 50px;
+    text-align: center;
+  }
+  
+  .main-area {
+    display: flex;
+    flex: 1;
+    overflow: hidden;
+  }
+  
+  .sidebar {
+    width: 290px;
+    background: white;
+    border-right: 1px solid var(--gray-200);
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+  }
+  
+  .sidebar-right {
+    width: 350px;
+    border-right: none;
+    border-left: 1px solid var(--gray-200);
+  }
+  
+  .sidebar-section {
+    padding: 16px;
+    border-bottom: 1px solid var(--gray-200);
+  }
+  
+  .section-title {
+    font-size: 13px;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: var(--gray-600);
+    margin-bottom: 12px;
+    letter-spacing: 0.5px;
+  }
+  
+  .platform-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+  }
+  
+  .platform-btn {
+    padding: 12px 8px;
+    border: 2px solid var(--gray-200);
+    border-radius: 8px;
+    background: white;
+    cursor: pointer;
+    text-align: center;
+    transition: all 0.2s;
+  }
+  
+  .platform-btn:hover, .platform-btn.active {
+    border-color: var(--blue);
+    background: #dbeafe;
+  }
+  
+  .platform-btn .icon { font-size: 20px; margin-bottom: 4px; }
+  .platform-btn .label { font-size: 11px; font-weight: 600; color: var(--gray-700); }
+  
+  .upload-btn {
+    width: 100%;
+    padding: 12px;
+    background: var(--blue);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-bottom: 8px;
+    transition: all 0.2s;
+  }
+  
+  .upload-btn:hover { background: #1d4ed8; }
+  
+  .preset-grid, .fx-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+  }
+  
+  .preset-btn, .fx-btn {
+    padding: 10px 4px;
+    border: 2px solid var(--gray-200);
+    border-radius: 6px;
+    background: var(--gray-50);
+    cursor: pointer;
+    font-size: 11px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+  }
+  
+  .fx-btn.active {
+    border-color: var(--blue);
+    background: #eff6ff;
+  }
+  
+  .preset-btn:hover, .fx-btn:hover { border-color: var(--green); transform: scale(1.02); }
+  
+  .shape-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+  }
+  
+  .shape-btn {
+    aspect-ratio: 1;
+    border: 2px solid var(--gray-200);
+    border-radius: 8px;
+    background: white;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+  }
+  
+  .shape-btn:hover { border-color: var(--blue); background: #eff6ff; }
+  
+  .align-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+  }
+  
+  .align-btn {
+    padding: 10px 6px;
+    border: 2px solid var(--gray-200);
+    border-radius: 6px;
+    background: white;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 600;
+  }
+  
+  .canvas-area {
+    flex: 1;
+    background: var(--gray-200);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    overflow: auto;
+    position: relative;
+  }
+  
+  .canvas-wrapper { position: relative; display: inline-block; }
+  
+  #canvas {
+    background: white;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+    display: block;
+  }
+  
+  .canvas-info {
+    position: absolute;
+    bottom: -35px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(0,0,0,0.7);
+    color: white;
+    padding: 4px 12px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    pointer-events: none;
+  }
+  
+  .template-badge {
+    position: absolute;
+    top: -45px;
+    left: 0;
+    background: linear-gradient(135deg, var(--blue), var(--green));
+    color: white;
+    padding: 6px 14px;
+    border-radius: 6px;
+    font-weight: 700;
+    font-size: 12px;
+  }
+  
+  .safe-zone-toggle {
+    margin-top: 8px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px;
+    background: var(--gray-50);
+    border-radius: 6px;
+    cursor: pointer;
+  }
+  
+  .property-group {
+    margin-bottom: 14px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--gray-200);
+  }
+  
+  .property-label {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--gray-600);
+    margin-bottom: 6px;
+    display: block;
+  }
+  
+  .property-row {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 8px;
+    align-items: center;
+  }
+  
+  .input-field {
+    width: 100%;
+    padding: 8px 10px;
+    border: 1px solid var(--gray-300);
+    border-radius: 6px;
+    font-size: 14px;
+  }
+  
+  .side-preview-box {
+    width: 100%;
+    height: 90px;
+    padding: 10px;
+    border: 2px dashed var(--blue);
+    border-radius: 6px;
+    background: #fff;
+    font-size: 14px;
+    font-weight: 600;
+    resize: vertical;
+    outline: none;
+  }
+  
+  .toggle-grid { display: flex; gap: 6px; flex-wrap: wrap; }
+  
+  .toggle-btn {
+    flex: 1;
+    padding: 8px;
+    border: 1px solid var(--gray-300);
+    background: white;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 700;
+    font-size: 13px;
+    text-align: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+  }
+  
+  .toggle-btn.active { background: var(--blue); color: white; border-color: var(--blue); }
+  
+  .layer-item {
+    padding: 10px;
+    border: 1px solid var(--gray-200);
+    border-radius: 6px;
+    margin-bottom: 6px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: white;
+  }
+  
+  .layer-item.active { background: #dbeafe; border-left: 3px solid var(--blue); }
+  
+  .layer-actions { display: flex; gap: 4px; }
+  
+  .icon-btn { padding: 4px 6px; border: none; background: transparent; cursor: pointer; border-radius: 4px; }
+  .icon-btn:hover { background: var(--gray-200); }
+  
+  .placeholder { text-align: center; padding: 40px 20px; color: var(--gray-600); font-size: 13px; }
+  
+  .scale-display {
+    position: fixed;
+    top: 80px;
+    right: 20px;
+    background: rgba(0,0,0,0.8);
+    color: white;
+    padding: 8px 16px;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 14px;
+    z-index: 50;
+  }
+  
+  .color-picker-wrapper { display: flex; align-items: center; gap: 8px; width: 100%; }
+  input[type="color"] { width: 40px; height: 36px; border: 1px solid var(--gray-300); border-radius: 6px; cursor: pointer; }
+  input[type="file"] { display: none; }
+  .font-select-menu { width: 100%; padding: 8px; border: 1px solid var(--gray-300); border-radius: 6px; background-color: white; font-size: 14px; font-weight: 600; }
+</style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <div class="header-content">
+      <div class="logo-area">
+        <div class="logo-badge">SMADX</div>
+        <div>
+          <h1 style="font-size:20px;font-weight:800;line-height:1.2;">SMART DESIGN EXPERTS</h1>
+          <p style="font-size:11px;opacity:0.9;">BY - NDAYIKEZE APOLLINAIRE</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <div class="zoom-controls">
+          <button id="zoomOutBtn">−</button>
+          <div class="zoom-level" id="zoomLevel">100%</div>
+          <button id="zoomInBtn">+</button>
+        </div>
+        <button class="btn btn-dark" id="addTextBtn">T+ <span>Add Text</span></button>
+        <button class="btn btn-dark" id="undoBtn">↶ <span>Undo</span></button>
+        <button class="btn btn-dark" id="redoBtn">↷ <span>Redo</span></button>
+        <button class="btn btn-dark" id="resetBtn">↺ <span>Reset All</span></button>
+        <button class="btn btn-primary" id="exportBtn">⬇ <span>Export HD</span></button>
+      </div>
+    </div>
+  </header>
+  
+  <div class="main-area">
+    <aside class="sidebar">
+      <div class="sidebar-section">
+        <div class="section-title">Saved Engine Templates</div>
+        <button class="upload-btn" style="background:var(--blue);" onclick="saveCustomTemplate()">💾 Save Current Layout</button>
+        <div id="customTemplatesList" style="margin-top:8px;"></div>
+      </div>
+
+      <div class="sidebar-section">
+        <div class="section-title">Platform Templates</div>
+        <div class="platform-grid" id="platformGrid"></div>
+        <div style="margin-top:12px;text-align:center;font-size:12px;color:var(--gray-600);">
+          Current Size: <strong id="currentTemplate">1080×1920</strong>
+        </div>
+        <label class="safe-zone-toggle">
+          <input type="checkbox" id="safeZoneToggle">
+          <span style="font-size:12px;font-weight:600;margin-left:6px;">Show Safe Zones</span>
+        </label>
+      </div>
+      
+      <div class="sidebar-section">
+        <div class="section-title">Alignment Array</div>
+        <div class="align-grid">
+          <button class="align-btn" data-align="left">⊣ Left</button>
+          <button class="align-btn" data-align="center">↔ Center</button>
+          <button class="align-btn" data-align="right">⊢ Right</button>
+          <button class="align-btn" data-align="top">⊤ Top</button>
+          <button class="align-btn" data-align="middle">↕ Mid</button>
+          <button class="align-btn" data-align="bottom">⊥ Bottom</button>
+        </div>
+      </div>
+      
+      <div class="sidebar-section">
+        <div class="section-title">Media Upload Storage</div>
+        <input type="file" id="bgUpload" accept="image/*">
+        <button class="upload-btn" onclick="document.getElementById('bgUpload').click()">📷 Load Canvas Wallpaper</button>
+        <input type="file" id="logoUpload" accept="image/*" multiple>
+        <button class="upload-btn" style="background:var(--green);" onclick="document.getElementById('logoUpload').click()">🖼️ Inject Transparent Logos</button>
+      </div>
+      
+      <div class="sidebar-section">
+        <div class="section-title">Next Elements (Reusable Library)</div>
+        <button class="upload-btn" style="background:var(--red);" onclick="saveSelectedAsNextElement()">➕ Save Selected as Next Element</button>
+        <div style="font-size:11px; color:var(--gray-600); margin-top:6px;">Saved forever on this device. Works offline.</div>
+        <div id="nextElementsList" style="margin-top:8px; display:flex; flex-direction:column; gap:6px;"></div>
+      </div>
+      
+      <div class="sidebar-section">
+        <div class="section-title">Interactive Quote Components</div>
+        <div class="preset-grid" id="quotePresets"></div>
+      </div>
+      
+      <div class="sidebar-section">
+        <div class="section-title">Shapes</div>
+        <div style="font-size:11px; color:var(--gray-600); margin-bottom:6px;">Simple resizable shapes — scale from any of the 8 handles.</div>
+        <div class="shape-grid">
+          <button class="shape-btn" data-shape="simple-rect" title="Simple Rectangle — scalable via 8 handles">▬</button>
+          <button class="shape-btn" data-shape="simple-square" title="Simple Square — scalable via 8 handles">■</button>
+        </div>
+      </div>
+
+      <div class="sidebar-section">
+        <div class="section-title">Vector Layout Structural Tools</div>
+        <div style="font-size:11px; color:var(--gray-600); margin-bottom:6px;">Keys: Del/Backspace = delete • Ctrl+D = duplicate • Ctrl+C / Ctrl+V = copy/paste</div>
+        <div class="shape-grid">
+          <button class="shape-btn" data-shape="text" title="Text">T</button>
+          <button class="shape-btn" data-shape="rect" title="Rectangle (with Add Text)">▭</button>
+          <button class="shape-btn" data-shape="square" title="Square (with Add Text)">◼</button>
+          <button class="shape-btn" data-shape="roundrect" title="Rounded Rectangle (adjustable corners + Add Text)">▢</button>
+          <button class="shape-btn" data-shape="circle" title="Circle (with Add Text)">●</button>
+          <button class="shape-btn" data-shape="triangle" title="Triangle">▲</button>
+          <button class="shape-btn" data-shape="border" title="Border Frame (adjustable radius)">🔲</button>
+          <button class="shape-btn" data-shape="line" title="Line">—</button>
+          <button class="shape-btn" data-shape="arrow" title="Arrow">→</button>
+          <button class="shape-btn" data-shape="star" title="Star">★</button>
+          <button class="shape-btn" data-shape="heart" title="Heart">♥</button>
+          <button class="shape-btn" data-shape="quote-left" title="Left Quotation Mark">❝</button>
+          <button class="shape-btn" data-shape="quote-right" title="Right Quotation Mark">❞</button>
+          <button class="shape-btn" data-shape="table" title="Insert Table (rows × columns grid)">▦</button>
+        </div>
+      </div>
+    </aside>
+    
+    <main class="canvas-area">
+      <div class="canvas-wrapper">
+        <div class="template-badge" id="templateBadge">📱 Reels Size Profile</div>
+        <canvas id="canvas" width="1080" height="1920"></canvas>
+        <div class="canvas-info" id="canvasInfo">1080 × 1920 px</div>
+      </div>
+    </main>
+    
+    <aside class="sidebar sidebar-right">
+      <div class="sidebar-section">
+        <div class="section-title">Element Vector Properties</div>
+        <div id="propertiesPanel">
+          <div class="placeholder">Select an element to configure layers.</div>
+        </div>
+      </div>
+      
+      <div class="sidebar-section" style="flex:1; overflow-y:auto;">
+        <div class="section-title">Layer Matrix Stacking</div>
+        <div style="display:flex; flex-wrap:wrap; gap:4px; margin-bottom:8px;">
+          <button class="icon-btn" style="flex:1;" onclick="bulkLock(true)" title="Lock all selected (or all layers if none checked)">🔒 Lock</button>
+          <button class="icon-btn" style="flex:1;" onclick="bulkLock(false)" title="Unlock all selected (or all layers if none checked)">🔓 Unlock</button>
+          <button class="icon-btn" style="flex:1;" onclick="bulkDelete()" title="Delete all checked layers">🗑️ Del</button>
+          <button class="icon-btn" style="flex:1;" onclick="toggleCheckAll()" title="Check / uncheck all">☑ All</button>
+        </div>
+        <div id="layersList"></div>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<div class="scale-display">Scale: <span id="scaleValue">100</span>%</div>
+
+<script>
+const canvas = document.getElementById('canvas');
+const ctx = canvas.getContext('2d');
+let CANVAS_W = 1080;
+let CANVAS_H = 1920;
+let DISPLAY_SCALE = 0.4;
+let ZOOM_LEVEL = 1.0;
+
+let objects = [];
+let selectedObj = null;
+let multiSelectIds = new Set();
+
+// Wallpaper System Variables
+let bgImage = null;
+let bgX = 0;
+let bgY = 0;
+let bgWidth = 0;
+let bgHeight = 0;
+let bgLocked = false;
+let selectedWallpaper = false;
+
+let isDragging = false;
+let isResizing = false;
+let isRotating = false;
+let isDraggingBg = false;
+let isResizingBg = false;
+
+let bgResizeHandle = null;
+let resizeHandle = null;
+let cropMode = false; // when true, dragging image corner handles adjusts crop instead of size
+let initialCrop = null;
+let dragOffset = {x: 0, y: 0};
+let startAngle = 0;
+let initialObjState = null;
+
+let initBgX = 0, initBgY = 0, initBgW = 0, initBgH = 0;
+
+let history = [];
+let historyStep = -1;
+let showSafeZone = false;
+let currentPlatform = 'Reels';
+
+const HANDLE_SIZE = 14;
+const HANDLE_HIT_PAD = 14;
+const ROTATE_HANDLE_OFFSET = 30;
+
+const fontLibrary = [
+  { value: 'Impact, Charcoal, sans-serif', label: '💥 Impact Ultra-Heavy' },
+  { value: '"Arial Black", Gadget, sans-serif', label: '🧱 Arial Black Mega' },
+  { value: '"Trebuchet MS", Helvetica, sans-serif', label: '📐 Trebuchet Bold' },
+  { value: 'Georgia, "Times New Roman", serif', label: '📜 Georgia Classic' },
+  { value: '"Courier New", Courier, monospace', label: '⌨️ Courier Mono' },
+  { value: 'Verdana, Geneva, sans-serif', label: 'Verdana Sans' },
+  { value: 'Tahoma, sans-serif', label: 'Tahoma Sans' },
+  { value: 'Anton, Impact, sans-serif', label: 'Anton Heavy Display' },
+  { value: 'Oswald, sans-serif', label: 'Oswald Bold Press' },
+  { value: '"Bebas Neue", Impact, sans-serif', label: 'Bebas Neue Poster' },
+  { value: 'Montserrat, sans-serif', label: 'Montserrat Corporate' },
+  { value: 'Roboto, sans-serif', label: 'Roboto Neutral' },
+  { value: 'Lato, sans-serif', label: 'Lato Humanist' },
+  { value: 'Poppins, sans-serif', label: 'Poppins Geometric' },
+  { value: 'Raleway, sans-serif', label: 'Raleway Elegant' },
+  { value: 'Nunito, sans-serif', label: 'Nunito Rounded' },
+  { value: 'Barlow, sans-serif', label: 'Barlow Modern' },
+  { value: '"Fjalla One", sans-serif', label: 'Fjalla One Condensed' },
+  { value: '"Archivo Black", sans-serif', label: 'Archivo Black Slab' },
+  { value: 'Bungee, sans-serif', label: '🚦 Bungee Signage' },
+  { value: 'Righteous, sans-serif', label: 'Righteous Retro' },
+  { value: 'Fredoka, sans-serif', label: 'Fredoka Soft' },
+  { value: 'Comfortaa, cursive', label: 'Comfortaa Rounded' },
+  { value: 'Quicksand, sans-serif', label: 'Quicksand Airy' },
+  { value: 'Playfair Display, serif', label: 'Playfair Serif' },
+  { value: 'Merriweather, serif', label: 'Merriweather Editorial' },
+  { value: 'Lora, serif', label: 'Lora Readable' },
+  { value: '"Cormorant Garamond", serif', label: 'Cormorant Elegant' },
+  { value: '"Bodoni Moda", serif', label: 'Bodoni Fashion' },
+  { value: '"EB Garamond", serif', label: 'EB Garamond Classic' },
+  { value: '"DM Serif Display", serif', label: 'DM Serif Display' },
+  { value: '"Abril Fatface", serif', label: 'Abril Fatface Headline' },
+  { value: 'Cinzel, serif', label: '🏛️ Cinzel Monumental' },
+  { value: '"Great Vibes", cursive', label: '✨ Calligraphy - Great Vibes' },
+  { value: '"Alex Brush", cursive', label: '✨ Calligraphy - Alex Brush' },
+  { value: 'Allura, cursive', label: '✨ Calligraphy - Allura' },
+  { value: '"Monsieur La Doulaise", cursive', label: '✨ Monsieur La Doulaise' },
+  { value: 'Pacifico, cursive', label: 'Pacifico Retro Script' },
+  { value: '"Dancing Script", cursive', label: 'Dancing Script' },
+  { value: 'Sacramento, cursive', label: 'Sacramento Signature' },
+  { value: 'Satisfy, cursive', label: 'Satisfy Casual' },
+  { value: '"Kaushan Script", cursive', label: 'Kaushan Brush' },
+  { value: 'Caveat, cursive', label: 'Caveat Handwritten' },
+  { value: '"Amatic SC", cursive', label: 'Amatic SC Thin' },
+  { value: '"Shadows Into Light", cursive', label: 'Shadows Into Light' },
+  { value: '"Indie Flower", cursive', label: 'Indie Flower' },
+  { value: '"Homemade Apple", cursive', label: 'Homemade Apple' },
+  { value: '"Rock Salt", cursive', label: 'Rock Salt' },
+  { value: '"Permanent Marker", cursive', label: '🖊️ Permanent Marker' },
+  { value: 'Bangers, cursive', label: '💥 Bangers Comic' },
+  { value: '"Special Elite", cursive', label: '⌨️ Special Elite Typewriter' },
+  { value: '"Press Start 2P", cursive', label: '🕹️ Press Start 2P' },
+  { value: 'VT323, monospace', label: '🖥️ VT323 Terminal' },
+  { value: 'Orbitron, sans-serif', label: '🚀 Orbitron Futuristic' },
+  { value: '"Rubik Mono One", sans-serif', label: 'Rubik Mono One' },
+  { value: '"Fira Code", monospace', label: 'Fira Code' },
+  { value: '"JetBrains Mono", monospace', label: 'JetBrains Mono' },
+  { value: '"Source Code Pro", monospace', label: 'Source Code Pro' },
+  { value: 'UnifrakturCook, serif', label: '🖤 UnifrakturCook Gothic' },
+  { value: '"Pirata One", serif', label: '☠️ Pirata One' },
+  { value: 'Creepster, cursive', label: '🎃 Creepster Horror' },
+  { value: 'Nosifer, cursive', label: '🩸 Nosifer Blood' }
+];
+
+const safeZones = {
+  'Reels': { top: 280, bottom: 280, left: 40, right: 40 },
+  'Story': { top: 250, bottom: 250, left: 40, right: 40 },
+  'Post': { top: 60, bottom: 60, left: 60, right: 60 },
+  'Portrait': { top: 80, bottom: 80, left: 50, right: 50 },
+  'Cover': { top: 40, bottom: 40, left: 80, right: 80 },
+  'YouTube': { top: 50, bottom: 50, left: 100, right: 100 }
+};
+
+const templates = [
+  {name: 'Reels', w: 1080, h: 1920, icon: '📱'},
+  {name: 'Story', w: 1080, h: 1920, icon: '📖'},
+  {name: 'Post', w: 1080, h: 1080, icon: '▭'},
+  {name: 'Portrait', w: 1080, h: 1350, icon: '▯'},
+  {name: 'Cover', w: 1200, h: 630, icon: '🖼️'},
+  {name: 'YouTube', w: 1600, h: 900, icon: '▶️'}
+];
+
+const quotePresets = [
+  {bg: '#000000', text: '#FFFFFF', font: 'Impact, Charcoal, sans-serif', style: 'bold', fx: 'normal'},
+  {bg: '#FFFFFF', text: '#BF953F', font: 'Playfair Display', style: 'bold', fx: 'gold'},
+  {bg: '#111827', text: '#00FFFF', font: 'Impact, Charcoal, sans-serif', style: 'normal', fx: 'glow'}
+];
+
+let objectIdCounter = 1;
+
+function init() {
+  renderTemplates();
+  renderQuotePresets();
+  renderCustomTemplates();
+  attachEventListeners();
+  
+  // Try restoring page load state from memory
+  loadSessionFromStorage();
+}
+
+function renderTemplates() {
+  document.getElementById('platformGrid').innerHTML = templates.map((t, idx) => `
+    <button class="platform-btn ${idx===0?'active':''}" onclick="selectTemplate(${idx})">
+      <div class="icon">${t.icon}</div>
+      <div class="label">${t.name}</div>
+    </button>
+  `).join('');
+}
+
+function renderQuotePresets() {
+  document.getElementById('quotePresets').innerHTML = quotePresets.map((q, idx) => `
+    <button class="preset-btn" style="background:${q.bg}; color:${q.text}; font-family:${q.font};" onclick="injectQuote(${idx})">
+      Preset ${idx+1}
+    </button>
+  `).join('');
+}
+
+function selectTemplate(idx) {
+  const t = templates[idx];
+  CANVAS_W = t.w;
+  CANVAS_H = t.h;
+  currentPlatform = t.name;
+  canvas.width = CANVAS_W;
+  canvas.height = CANVAS_H;
+  document.getElementById('currentTemplate').textContent = `${CANVAS_W}×${CANVAS_H}`;
+  document.getElementById('templateBadge').textContent = `${t.icon} ${t.name} Template`;
+  
+  document.querySelectorAll('.platform-btn').forEach((btn, i) => {
+    btn.classList.toggle('active', i === idx);
+  });
+  
+  if (bgImage && bgWidth === 0) {
+    resetWallpaperBounds();
+  }
+
+  adjustScale();
+}
+
+function adjustScale() {
+  const container = document.querySelector('.canvas-area');
+  if(!container) return;
+  DISPLAY_SCALE = Math.min((container.clientWidth - 40) / CANVAS_W, (container.clientHeight - 60) / CANVAS_H, 1) * 0.95;
+  updateViewScale();
+}
+
+function updateViewScale() {
+  const finalScale = DISPLAY_SCALE * ZOOM_LEVEL;
+  canvas.style.width = (CANVAS_W * finalScale) + 'px';
+  canvas.style.height = (CANVAS_H * finalScale) + 'px';
+  document.getElementById('scaleValue').textContent = Math.round(finalScale * 100);
+  document.getElementById('zoomLevel').textContent = Math.round(ZOOM_LEVEL * 100) + '%';
+  render();
+}
+
+function computeAutoWrappedLines(context, text, maxWidth) {
+  const lines = [];
+  const paragraphs = text.split('\n');
+  
+  paragraphs.forEach(para => {
+    const words = para.split(' ');
+    let currentLine = '';
+    
+    words.forEach(word => {
+      let testLine = currentLine ? currentLine + ' ' + word : word;
+      if (context.measureText(testLine).width > maxWidth && currentLine !== '') {
+        lines.push(currentLine);
+        currentLine = word;
+      } else {
+        currentLine = testLine;
+      }
+    });
+    if (currentLine) lines.push(currentLine);
+  });
+  return lines;
+}
+
+function drawTextLayer(cContext, obj, ox, oy) {
+  cContext.save();
+  const size = obj.size || 36;
+  cContext.font = `${obj.italic ? 'italic ' : ''}${obj.bold ? 'bold ' : ''}${size}px ${obj.font || 'sans-serif'}`;
+  cContext.textBaseline = 'top';
+
+  let stringText = obj.text || '';
+  if (obj.transform === 'uppercase') stringText = stringText.toUpperCase();
+  else if (obj.transform === 'lowercase') stringText = stringText.toLowerCase();
+  else if (obj.transform === 'title') stringText = stringText.replace(/\b\w/g, c => c.toUpperCase());
+  else if (obj.transform === 'sentence') stringText = stringText.replace(/(^\s*|[.!?]\s+)([a-z])/g, (m,p,c) => p + c.toUpperCase());
+
+  // Build wrapped lines while tracking original character indices for per-letter coloring.
+  const cc = obj.charColors || null; // { [index]: '#hex' }
+  const lineObjs = [];
+  const paras = stringText.split('\n');
+  let gi = 0;
+  paras.forEach((para, pIdx) => {
+    if (para.length === 0) {
+      lineObjs.push({ chars: [] });
+      if (pIdx < paras.length - 1) gi += 1;
+      return;
+    }
+    const words = para.split(' ');
+    let current = [];
+    let currentText = '';
+    let localIdx = gi;
+    words.forEach((word, wi) => {
+      const sep = current.length > 0 ? ' ' : '';
+      const test = currentText + sep + word;
+      if (cContext.measureText(test).width > obj.w && current.length > 0) {
+        lineObjs.push({ chars: current });
+        current = [];
+        currentText = '';
+        if (sep) localIdx += 1; // skip the space char in source
+      } else {
+        if (sep) {
+          current.push({ ch: ' ', idx: localIdx });
+          currentText += ' ';
+          localIdx += 1;
+        }
+      }
+      for (let i = 0; i < word.length; i++) {
+        current.push({ ch: word[i], idx: localIdx });
+        currentText += word[i];
+        localIdx += 1;
+      }
+    });
+    lineObjs.push({ chars: current });
+    if (pIdx < paras.length - 1) localIdx += 1; // newline
+    gi = localIdx;
+  });
+
+  const lh = size * (obj.lineHeight || 1.3);
+  // Vertical alignment inside the text box (top / middle / bottom).
+  const _totalTextH = lineObjs.length * lh;
+  const _boxH = obj.h || _totalTextH;
+  let _vOffset = 0;
+  if (obj.valign === 'middle') _vOffset = Math.max(0, (_boxH - _totalTextH) / 2);
+  else if (obj.valign === 'bottom') _vOffset = Math.max(0, _boxH - _totalTextH);
+
+  // Apply shadow (once — canvas keeps shadow state across draws in save/restore).
+  if (obj.shadow) {
+    cContext.shadowColor = obj.shadowColor || 'rgba(0,0,0,0.5)';
+    cContext.shadowBlur = (obj.shadowBlur != null) ? +obj.shadowBlur : 8;
+    cContext.shadowOffsetX = (obj.shadowOffsetX != null) ? +obj.shadowOffsetX : 4;
+    cContext.shadowOffsetY = (obj.shadowOffsetY != null) ? +obj.shadowOffsetY : 4;
+  }
+
+  const ls = +obj.letterSpacing || 0;
+
+  lineObjs.forEach((ln, i) => {
+    const line = ln.chars.map(c => c.ch).join('');
+    const charWidths = ln.chars.map(c => cContext.measureText(c.ch).width);
+    const lineWidth = charWidths.reduce((a, b) => a + b, 0) + ls * Math.max(0, ln.chars.length - 1);
+    let lx = ox;
+    if (obj.align === 'center') lx = ox + (obj.w - lineWidth) / 2;
+    if (obj.align === 'right') lx = ox + (obj.w - lineWidth);
+    const ly = oy + _vOffset + (i * lh);
+
+    // FX preparation (applies to whole line)
+    let baseFill = obj.color || '#000000';
+    let fillStyleForLine = baseFill;
+    let usingGradient = false;
+
+    // User gradient (independent of the fx presets)
+    if (obj.gradient) {
+      const gFrom = obj.gradientFrom || '#ff5f6d';
+      const gTo = obj.gradientTo || '#ffc371';
+      const gDir = obj.gradientDir || 'vertical';
+      let grad;
+      if (gDir === 'horizontal') grad = cContext.createLinearGradient(lx, ly, lx + Math.max(1, lineWidth), ly);
+      else if (gDir === 'diagonal') grad = cContext.createLinearGradient(lx, ly, lx + Math.max(1, lineWidth), ly + size);
+      else grad = cContext.createLinearGradient(lx, ly, lx, ly + size);
+      grad.addColorStop(0, gFrom);
+      grad.addColorStop(1, gTo);
+      fillStyleForLine = grad;
+      usingGradient = true;
+    }
+
+    if (obj.fx === 'gold') {
+      let grad = cContext.createLinearGradient(lx, ly, lx, ly + size);
+      grad.addColorStop(0, '#BF953F');
+      grad.addColorStop(0.25, '#FCF6BA');
+      grad.addColorStop(0.5, '#B38728');
+      grad.addColorStop(0.75, '#FBF5B7');
+      grad.addColorStop(1, '#AA771C');
+      fillStyleForLine = grad;
+      usingGradient = true;
+    } else if (obj.fx === 'glow') {
+      cContext.shadowColor = obj.color || '#3b82f6';
+      cContext.shadowBlur = 18;
+      cContext.shadowOffsetX = 0;
+      cContext.shadowOffsetY = 0;
+    }
+
+    const strokeOn = !!obj.stroke;
+    const strokeColor = obj.strokeColor || '#000000';
+    const strokeW = (obj.strokeWidth != null) ? +obj.strokeWidth : 2;
+    if (strokeOn) {
+      cContext.lineJoin = 'round';
+      cContext.miterLimit = 2;
+      cContext.strokeStyle = strokeColor;
+      cContext.lineWidth = strokeW;
+    }
+
+    const perChar = !!cc || ls !== 0 || obj.fx === '3d';
+    if (perChar) {
+      let cx = lx;
+      ln.chars.forEach((c, ci) => {
+        if (obj.fx === '3d') {
+          cContext.fillStyle = '#1e293b';
+          for (let n = 1; n <= 5; n++) cContext.fillText(c.ch, cx + n, ly + n);
+        }
+        if (strokeOn) cContext.strokeText(c.ch, cx, ly);
+        const perColor = (cc && cc[c.idx]) ? cc[c.idx] : null;
+        cContext.fillStyle = perColor || fillStyleForLine;
+        cContext.fillText(c.ch, cx, ly);
+        cx += charWidths[ci] + ls;
+      });
+    } else {
+      if (strokeOn) cContext.strokeText(line, lx, ly);
+      cContext.fillStyle = fillStyleForLine;
+      cContext.fillText(line, lx, ly);
+    }
+  });
+  cContext.restore();
+}
+
+function arrangeLayer(action) {
+  if (!selectedObj) return;
+  const index = objects.findIndex(o => o.id === selectedObj.id);
+  if (index === -1) return;
+
+  if (action === 'front') {
+    objects.splice(index, 1);
+    objects.push(selectedObj);
+  } else if (action === 'back') {
+    objects.splice(index, 1);
+    objects.unshift(selectedObj);
+  } else if (action === 'forward') {
+    if (index < objects.length - 1) {
+      let temp = objects[index + 1];
+      objects[index + 1] = objects[index];
+      objects[index] = temp;
+    }
+  } else if (action === 'backward') {
+    if (index > 0) {
+      let temp = objects[index - 1];
+      objects[index - 1] = objects[index];
+      objects[index] = temp;
+    }
+  }
+  updateLayers();
+  render();
+  saveHistory();
+}
+
+// -------------------------------------------------------------
+// LOCAL TEMPLATE PRESET PAYLOAD STORAGE
+// -------------------------------------------------------------
+function renderCustomTemplates() {
+  const list = document.getElementById('customTemplatesList');
+  let saved = [];
+  try {
+    saved = JSON.parse(localStorage.getItem('smadx_custom_templates') || '[]');
+  } catch(e) { saved = []; }
+  
+  if(saved.length === 0) {
+    list.innerHTML = '<div style="font-size:11px; color:var(--gray-600); text-align:center; padding:6px; border:1px dashed var(--gray-300); border-radius:6px;">No locally saved templates yet.</div>';
+    return;
+  }
+  
+  list.innerHTML = saved.map((t, idx) => `
+    <div style="display:flex; gap:4px; align-items:center; background:var(--gray-50); border:1px solid var(--gray-200); padding:6px; border-radius:6px; margin-bottom:4px;">
+      <button class="btn btn-dark" style="flex:1; padding:6px; text-align:left; font-size:11px; background:var(--gray-700); overflow:hidden; text-overflow:ellipsis;" onclick="loadCustomTemplate(${idx})">📐 ${t.name}</button>
+      <button class="icon-btn" style="color:var(--red); font-weight:bold;" onclick="deleteCustomTemplate(${idx}, event)">🗑️</button>
+    </div>
+  `).join('');
+}
+
+window.saveCustomTemplate = () => {
+  const name = prompt("Name your canvas template preset configurations:", `Preset ${new Date().toLocaleTimeString()}`);
+  if(!name) return;
+  
+  let saved = [];
+  try {
+    saved = JSON.parse(localStorage.getItem('smadx_custom_templates') || '[]');
+  } catch(e) { saved = []; }
+  
+  let bgData = null;
+  if (bgImage && bgImage.src.startsWith('data:')) {
+    if (bgImage.src.length < 2500000) { 
+      bgData = bgImage.src;
+    }
+  }
+  
+  const newTemplate = {
+    name,
+    canvasW: CANVAS_W,
+    canvasH: CANVAS_H,
+    platform: currentPlatform,
+    bgX, bgY, bgWidth, bgHeight, bgLocked,
+    bgData: bgData,
+    objects: objects.map(o => o.type === 'image' ? { ...o, img: null } : o)
+  };
+  
+  saved.push(newTemplate);
+  try {
+    localStorage.setItem('smadx_custom_templates', JSON.stringify(saved));
+    renderCustomTemplates();
+  } catch(quotaErr) {
+    alert("Wallpaper payload footprint too heavy. Storing vectors and design layout configs without background texture image data.");
+    newTemplate.bgData = null;
+    saved[saved.length - 1] = newTemplate;
+    localStorage.setItem('smadx_custom_templates', JSON.stringify(saved));
+    renderCustomTemplates();
+  }
+};
+
+window.loadCustomTemplate = (idx) => {
+  let saved = [];
+  try { saved = JSON.parse(localStorage.getItem('smadx_custom_templates') || '[]'); } catch(e) {}
+  const t = saved[idx];
+  if(!t) return;
+  
+  CANVAS_W = t.canvasW || 1080;
+  CANVAS_H = t.canvasH || 1920;
+  currentPlatform = t.platform || 'Reels';
+  canvas.width = CANVAS_W;
+  canvas.height = CANVAS_H;
+  document.getElementById('currentTemplate').textContent = `${CANVAS_W}×${CANVAS_H}`;
+  
+  bgX = t.bgX; bgY = t.bgY; bgWidth = t.bgWidth; bgHeight = t.bgHeight;
+  bgLocked = t.bgLocked || false;
+  if (t.bgData) {
+    const img = new Image();
+    img.onload = () => { bgImage = img; render(); };
+    img.src = t.bgData;
+  } else {
+    bgImage = null;
+  }
+  
+  objects = t.objects.map(o => {
+    if (o.type === 'image' && o.imgData) {
+      const img = new Image();
+      img.onload = () => render();
+      img.src = o.imgData;
+      o.img = img;
+    }
+    return o;
+  });
+  
+  selectedObj = null;
+  selectedWallpaper = false;
+  adjustScale();
+  updateLayers();
+  updateProperties(null);
+  saveHistory();
+};
+
+window.deleteCustomTemplate = (idx, event) => {
+  if (event) event.stopPropagation();
+  let saved = [];
+  try { saved = JSON.parse(localStorage.getItem('smadx_custom_templates') || '[]'); } catch(e) {}
+  saved.splice(idx, 1);
+  localStorage.setItem('smadx_custom_templates', JSON.stringify(saved));
+  renderCustomTemplates();
+};
+
+// -------------------------------------------------------------
+// REALTIME SESSION PERSISTENCE ENGINE (REFRESH PROTECTION)
+// -------------------------------------------------------------
+function saveSessionToStorage() {
+  try {
+    const sessionData = {
+      canvasW: CANVAS_W,
+      canvasH: CANVAS_H,
+      currentPlatform,
+      bgX, bgY, bgWidth, bgHeight, bgLocked,
+      bgData: (bgImage && bgImage.src.startsWith('data:')) ? bgImage.src : null,
+      objects: objects.map(o => o.type === 'image' ? { ...o, img: null } : o)
+    };
+    localStorage.setItem("smadx_session_autosave", JSON.stringify(sessionData));
+  } catch(e) {
+    console.warn("Storage quota limit reached. Preserving shape vectors and layout metrics without heavy raw background payload data.");
+  }
+}
+
+function loadSessionFromStorage() {
+  const savedSession = localStorage.getItem("smadx_session_autosave");
+  if (!savedSession) {
+    selectTemplate(0);
+    return;
+  }
+  try {
+    const data = JSON.parse(savedSession);
+    CANVAS_W = data.canvasW || 1080;
+    CANVAS_H = data.canvasH || 1920;
+    currentPlatform = data.currentPlatform || 'Reels';
+    canvas.width = CANVAS_W;
+    canvas.height = CANVAS_H;
+    
+    bgX = data.bgX !== undefined ? data.bgX : 0;
+    bgY = data.bgY !== undefined ? data.bgY : 0;
+    bgWidth = data.bgWidth || 0;
+    bgHeight = data.bgHeight || 0;
+    bgLocked = data.bgLocked || false;
+    
+    objects = (data.objects || []).map(o => {
+      // Never auto-lock elements on load — user must lock explicitly
+      o.locked = false;
+      if (o.type === 'image' && o.imgData) {
+        const img = new Image();
+        img.onload = () => { render(); };
+        img.src = o.imgData;
+        o.img = img;
+      }
+      return o;
+    });
+
+    
+    if (data.bgData) {
+      const img = new Image();
+      img.onload = () => { bgImage = img; render(); };
+      img.src = data.bgData;
+    }
+    
+    document.getElementById('currentTemplate').textContent = `${CANVAS_W}×${CANVAS_H}`;
+    const tFound = templates.findIndex(t => t.name === currentPlatform);
+    if(tFound !== -1) {
+      document.getElementById('templateBadge').textContent = `${templates[tFound].icon} ${currentPlatform} Template`;
+      document.querySelectorAll('.platform-btn').forEach((btn, i) => btn.classList.toggle('active', i === tFound));
+    }
+    
+    adjustScale();
+    updateLayers();
+    updateProperties(null);
+    saveHistory();
+  } catch(err) {
+    console.error("Failed to re-instantiate session cleanly:", err);
+    selectTemplate(0);
+  }
+}
+
+// -------------------------------------------------------------
+// UPDATED PROPERTIES MATRIX CONTROL VIEW
+// -------------------------------------------------------------
+function updateProperties(obj) {
+  const panel = document.getElementById('propertiesPanel');
+  
+  // Render Background Control Node if selected or targeted
+  if (selectedWallpaper && bgImage) {
+    panel.innerHTML = `
+      <div class="property-group" style="background:#eff6ff; padding:12px; border-radius:8px; border:1px solid var(--blue);">
+        <span class="property-label" style="color:var(--blue); font-weight:800;">🖼️ CANVAS WALLPAPER MATRIX</span>
+        <div style="margin-bottom:12px;">
+          <button class="btn" style="background:${bgLocked ? 'var(--red)' : 'var(--green)'}; color:white; width:100%; justify-content:center; font-size:13px;" onclick="window.toggleWallpaperLock()">
+            ${bgLocked ? '🔒 Wallpaper Profile: LOCKED' : '🔓 Wallpaper Profile: UNLOCKED'}
+          </button>
+        </div>
+        <p style="font-size:11px; color:var(--gray-600); margin-bottom:10px;">Drag background wallpaper freely or tweak coordinates manually below. Use 4 canvas corner anchors to resize.</p>
+        <div class="property-row">
+          <div>
+            <label class="property-label">Width Spec</label>
+            <input type="number" class="input-field" value="${Math.round(bgWidth)}" oninput="bgWidth=parseFloat(this.value)||100; render(); saveSessionToStorage();">
+          </div>
+          <div>
+            <label class="property-label">Height Spec</label>
+            <input type="number" class="input-field" value="${Math.round(bgHeight)}" oninput="bgHeight=parseFloat(this.value)||100; render(); saveSessionToStorage();">
+          </div>
+        </div>
+        <div class="property-row">
+          <div>
+            <label class="property-label">Vector Coord X</label>
+            <input type="number" class="input-field" value="${Math.round(bgX)}" oninput="bgX=parseFloat(this.value)||0; render(); saveSessionToStorage();">
+          </div>
+          <div>
+            <label class="property-label">Vector Coord Y</label>
+            <input type="number" class="input-field" value="${Math.round(bgY)}" oninput="bgY=parseFloat(this.value)||0; render(); saveSessionToStorage();">
+          </div>
+        </div>
+        <button class="btn btn-dark" style="width:100%; justify-content:center; margin-top:6px;" onclick="window.resetWallpaperBounds()">Center & Recalibrate Wallpaper</button>
+      </div>
+    `;
+    return;
+  }
+
+  if (!obj) {
+    if (bgImage) {
+      panel.innerHTML = `
+        <div class="property-group" style="background:#f0fdf4; padding:10px; border-radius:8px; border:1px solid var(--green);" onclick="selectedWallpaper=true; selectedObj=null; updateProperties(null); render();">
+          <span class="property-label" style="color:var(--green); font-weight:800; cursor:pointer;">🖼️ WALLPAPER CONTROLS ENGINE (AVAILABLE)</span>
+          <p style="font-size:11px; color:var(--gray-600);">Click here or click empty space directly to manage background positioning, locks, and manual 4-corner scale matrices.</p>
+        </div>
+        <div class="placeholder">Select a graphic layer asset to configure parameters.</div>
+      `;
+    } else {
+      panel.innerHTML = `<div class="placeholder">Select an asset element to modify vector blueprints.</div>`;
+    }
+    return;
+  }
+  
+  // AUTOMATIC SELECTION-DRIVEN DELETE COMPONENT DISPLAY
+  let html = `
+    <div class="property-group" style="background:#fef2f2; border:1px dashed var(--red); padding:10px; border-radius:8px;">
+      <div class="toggle-grid" style="grid-template-columns:1fr 1fr;">
+        <button class="btn" style="background:#2563EB; color:white; justify-content:center; font-weight:bold;" onclick="duplicateSelected()">📑 Duplicate</button>
+        <button class="btn" style="background:var(--red); color:white; justify-content:center; font-weight:bold;" onclick="deleteObject(${obj.id}, event)">🛑 Delete</button>
+      </div>
+    </div>
+    <div class="property-group" style="background:#eff6ff; padding:10px; border-radius:8px; border:1px solid #bfdbfe;">
+      <label class="property-label" style="color:#1d4ed8; font-weight:800;">🌫️ OPACITY (drag to change)</label>
+      <div class="property-row" style="margin-top:6px;">
+        <input type="number" min="0" max="100" step="1" class="input-field" value="${Math.round(((typeof obj.opacity === 'number') ? obj.opacity : 1) * 100)}" oninput="setOpacityPct(this.value); this.nextElementSibling.value=this.value;" style="width:80px;">
+        <input type="range" min="0" max="100" step="1" value="${Math.round(((typeof obj.opacity === 'number') ? obj.opacity : 1) * 100)}" oninput="setOpacityPct(this.value); this.previousElementSibling.value=this.value;" style="flex:1;">
+      </div>
+    </div>
+    <div class="property-group" style="background:#f5f3ff; padding:10px; border-radius:8px; border:1px solid #c4b5fd;">
+      <label class="property-label" style="color:#6d28d9; font-weight:800;">🔄 TRANSFORM</label>
+      <div class="toggle-grid" style="margin-top:6px;">
+        <button class="toggle-btn" onclick="rotateSelected(-90)" title="Rotate 90° counter-clockwise">↺ 90°</button>
+        <button class="toggle-btn" onclick="rotateSelected(90)" title="Rotate 90° clockwise">↻ 90°</button>
+        <button class="toggle-btn" onclick="rotateSelected('reset')" title="Reset rotation to 0">⟲ Reset</button>
+      </div>
+      <div class="toggle-grid" style="margin-top:6px;">
+        <button class="toggle-btn" onclick="flipSelected('x')" title="Flip horizontally">⇋ Flip H</button>
+        <button class="toggle-btn" onclick="flipSelected('y')" title="Flip vertically">⇅ Flip V</button>
+      </div>
+      <div class="property-row" style="margin-top:8px;">
+        <div>
+          <label class="property-label">Rotation (°)</label>
+          <input type="number" class="input-field" value="${Math.round(((obj.rotation||0)*180/Math.PI)*10)/10}" oninput="setRotationDeg(this.value)">
+        </div>
+      </div>
+      ${obj.type === 'image' ? `
+      <div style="margin-top:8px; padding-top:8px; border-top:1px dashed #c4b5fd;">
+        <label class="property-label" style="color:#6d28d9;">✂️ CROP (% trim from each edge)</label>
+        <div class="property-row" style="margin-top:4px;">
+          <div><label class="property-label">Left</label><input type="number" min="0" max="95" step="1" class="input-field" value="${Math.round((obj.crop?.left||0)*100)}" oninput="setCropSide('left', this.value)"></div>
+          <div><label class="property-label">Top</label><input type="number" min="0" max="95" step="1" class="input-field" value="${Math.round((obj.crop?.top||0)*100)}" oninput="setCropSide('top', this.value)"></div>
+        </div>
+        <div class="property-row" style="margin-top:4px;">
+          <div><label class="property-label">Right</label><input type="number" min="0" max="95" step="1" class="input-field" value="${Math.round((obj.crop?.right||0)*100)}" oninput="setCropSide('right', this.value)"></div>
+          <div><label class="property-label">Bottom</label><input type="number" min="0" max="95" step="1" class="input-field" value="${Math.round((obj.crop?.bottom||0)*100)}" oninput="setCropSide('bottom', this.value)"></div>
+        </div>
+        <button class="toggle-btn ${cropMode?'active':''}" style="width:100%; margin-top:6px; background:${cropMode?'#f59e0b':''}; color:${cropMode?'#fff':''};" onclick="toggleCropMode()">✂️ ${cropMode?'Exit Crop Mode':'Enter Crop Mode (drag corners)'}</button>
+        <button class="toggle-btn" style="width:100%; margin-top:6px;" onclick="resetCrop()">Reset Crop</button>
+      </div>` : ''}
+    </div>
+    <div class="property-group">
+      <label class="property-label">Layer Depth Stacking Placement</label>
+      <div class="toggle-grid" style="margin-bottom:8px;">
+        <button class="toggle-btn" onclick="arrangeLayer('front')">🔝 Front</button>
+        <button class="toggle-btn" onclick="arrangeLayer('forward')">🔼 Forward</button>
+        <button class="toggle-btn" onclick="arrangeLayer('backward')">🔽 Backward</button>
+        <button class="toggle-btn" onclick="arrangeLayer('back')">📥 Back</button>
+      </div>
+    </div>
+    <div class="property-group">
+      <label class="property-label">Position Vectors (X, Y)</label>
+      <div class="property-row">
+        <input type="number" class="input-field" value="${Math.round(obj.x)}" oninput="updateSelectedProp('x', this.value)">
+        <input type="number" class="input-field" value="${Math.round(obj.y)}" oninput="updateSelectedProp('y', this.value)">
+      </div>
+    </div>
+  `;
+  
+  // LINE AND ARROW MEASUREMENTS LOGIC
+  if (obj.type === 'line' || obj.type === 'arrow') {
+    html += `
+      <div class="property-group" style="background:#fff7ed; padding:10px; border-radius:8px; border:1px solid #ffedd5;">
+        <span class="property-label" style="color:#ea580c; font-weight:800;">📏 VECTOR STRATA CONFIGURATIONS</span>
+        
+        <div style="margin-bottom:12px;">
+          <label class="property-label">Thickness / Stroke Width (px)</label>
+          <div class="property-row">
+            <input type="number" class="input-field" value="${obj.strokeWidth || 6}" oninput="updateSelectedProp('strokeWidth', this.value)" style="width:80px;">
+            <input type="range" min="1" max="100" value="${obj.strokeWidth || 6}" oninput="updateSelectedProp('strokeWidth', this.value); this.previousElementSibling.value=this.value;" style="flex:1;">
+          </div>
+          <div class="preset-grid" style="margin-top:6px;">
+            <button class="preset-btn" onclick="updateSelectedProp('strokeWidth', 2)">2px Thin</button>
+            <button class="preset-btn" onclick="updateSelectedProp('strokeWidth', 8)">8px Med</button>
+            <button class="preset-btn" onclick="updateSelectedProp('strokeWidth', 20)">20px Bold</button>
+          </div>
+        </div>
+
+        <div style="margin-bottom:12px;">
+          <label class="property-label">Length Vector Span (px)</label>
+          <div class="property-row">
+            <input type="number" class="input-field" value="${obj.w}" oninput="updateSelectedProp('w', this.value)" style="width:80px;">
+            <input type="range" min="10" max="1500" value="${obj.w}" oninput="updateSelectedProp('w', this.value); this.previousElementSibling.value=this.value;" style="flex:1;">
+          </div>
+          <div class="preset-grid" style="margin-top:6px;">
+            <button class="preset-btn" onclick="updateSelectedProp('w', 250)">Short (250)</button>
+            <button class="preset-btn" onclick="updateSelectedProp('w', 600)">Medium (600)</button>
+            <button class="preset-btn" onclick="updateSelectedProp('w', 1000)">Long (1000)</button>
+          </div>
+        </div>
+      </div>
+    `;
+  } else {
+    html += `
+      <div class="property-group">
+        <label class="property-label">Sizing Footprint Bounds (Width, Height)</label>
+        <div class="property-row">
+          <input type="number" class="input-field" value="${Math.round(obj.w)}" oninput="updateSelectedProp('w', this.value)">
+          <input type="number" class="input-field" value="${Math.round(obj.h)}" oninput="updateSelectedProp('h', this.value)">
+        </div>
+      </div>
+    `;
+  }
+  
+  if (obj.type === 'text' || obj.type === 'group') {
+    const tTarget = obj.type === 'text' ? obj : obj.children.find(c => c.text !== undefined);
+    const fontOptions = fontLibrary.map(f => `<option value="${f.value}" ${tTarget.font === f.value ? 'selected' : ''}>${f.label}</option>`).join('');
+    
+    html += `
+      <div class="property-group" style="background:#f8fafc; padding:10px; border-radius:8px; border:1px solid var(--gray-200);">
+        <span class="property-label" style="color:var(--blue); font-weight:800;">📝 TEXT WORKSPACE CONFIGURATOR</span>
+        
+        <div style="margin-bottom:12px;">
+          <label class="property-label" style="color:var(--red);">Side Live Editor Preview Box</label>
+          <textarea id="sideLiveEditor" class="side-preview-box" oninput="updateTextProp('text', this.value)">${tTarget.text || ''}</textarea>
+        </div>
+
+        <div style="margin-bottom:10px;">
+          <label class="property-label">Text FX Filters Presets</label>
+          <div class="fx-grid">
+            <button class="fx-btn ${tTarget.fx==='normal'||!tTarget.fx?'active':''}" onclick="updateTextProp('fx', 'normal')">Normal</button>
+            <button class="fx-btn ${tTarget.fx==='gold'?'active':''}" onclick="updateTextProp('fx', 'gold')" style="color:#B38728;">✨ Gold</button>
+            <button class="fx-btn ${tTarget.fx==='3d'?'active':''}" onclick="updateTextProp('fx', '3d')">🧱 3D</button>
+            <button class="fx-btn ${tTarget.fx==='glow'?'active':''}" onclick="updateTextProp('fx', 'glow')" style="color:#06b6d4;">🔥 Glow</button>
+          </div>
+        </div>
+
+        <div style="margin-bottom:10px;">
+          <label class="property-label">Font Stacking Selector Matrix</label>
+          <select class="font-select-menu" onchange="updateTextProp('font', this.value)">
+            ${fontOptions}
+          </select>
+        </div>
+        
+        <div style="margin-bottom:10px;">
+          <label class="property-label">Font Scale Measure</label>
+          <div class="property-row">
+            <input type="number" min="6" max="2000" class="input-field" value="${tTarget.size || 36}" oninput="updateTextProp('size', this.value)" style="width:90px; font-weight:700;">
+            <input type="range" min="6" max="2000" value="${tTarget.size || 36}" oninput="updateTextProp('size', this.value); this.previousElementSibling.value=this.value;" style="flex:1;">
+          </div>
+        </div>
+
+        <div style="margin-bottom:10px;">
+          <label class="property-label">Line Height Structural Spacing</label>
+          <input type="range" min="0.8" max="2.5" step="0.1" value="${tTarget.lineHeight || 1.3}" oninput="updateTextProp('lineHeight', this.value)" style="width:100%;">
+        </div>
+
+        <div style="margin-bottom:10px;">
+          <label class="property-label">↔️ Character Spacing (px)</label>
+          <div class="property-row">
+            <input type="number" min="-50" max="200" step="1" class="input-field" value="${tTarget.letterSpacing || 0}" oninput="updateTextProp('letterSpacing', this.value); this.nextElementSibling.value=this.value;" style="width:80px;">
+            <input type="range" min="-20" max="100" step="1" value="${tTarget.letterSpacing || 0}" oninput="updateTextProp('letterSpacing', this.value); this.previousElementSibling.value=this.value;" style="flex:1;">
+          </div>
+          <div class="preset-grid" style="margin-top:6px;">
+            <button class="preset-btn" onclick="updateTextProp('letterSpacing', -2)">Tight</button>
+            <button class="preset-btn" onclick="updateTextProp('letterSpacing', 0)">Normal</button>
+            <button class="preset-btn" onclick="updateTextProp('letterSpacing', 8)">Wide</button>
+            <button class="preset-btn" onclick="updateTextProp('letterSpacing', 20)">X-Wide</button>
+          </div>
+        </div>
+
+        <div style="margin-bottom:10px;">
+          <label class="property-label">Hex Paint Color</label>
+          <div class="color-picker-wrapper" style="display:flex; gap:6px; align-items:center;">
+            <input type="color" value="${tTarget.color || '#000000'}" oninput="updateTextProp('color', this.value)">
+            <button class="toggle-btn" onclick="pickColorInto(this, (hex)=>updateTextProp('color', hex))" title="Eyedropper — pick any color on screen">💧 Pick</button>
+          </div>
+        </div>
+
+        <div style="margin-bottom:10px;">
+          <label class="property-label">Font Decoration Styler</label>
+          <div class="toggle-grid">
+            <button class="toggle-btn ${tTarget.bold?'active':''}" onclick="toggleTextProp('bold')">B</button>
+            <button class="toggle-btn ${tTarget.italic?'active':''}" onclick="toggleTextProp('italic')">I</button>
+          </div>
+        </div>
+
+        <div>
+          <label class="property-label">Horizontal Alignment</label>
+          <div class="toggle-grid">
+            <button class="toggle-btn ${tTarget.align==='left'?'active':''}" onclick="toggleAlign('left')">⯇ L</button>
+            <button class="toggle-btn ${tTarget.align==='center'?'active':''}" onclick="toggleAlign('center')">↔ C</button>
+            <button class="toggle-btn ${tTarget.align==='right'?'active':''}" onclick="toggleAlign('right')">R ⯈</button>
+          </div>
+        </div>
+
+        <div style="margin-top:10px;">
+          <label class="property-label">Vertical Alignment (in text box)</label>
+          <div class="toggle-grid">
+            <button class="toggle-btn ${tTarget.valign==='top'||!tTarget.valign?'active':''}" onclick="setValign('top')">⯅ Top</button>
+            <button class="toggle-btn ${tTarget.valign==='middle'?'active':''}" onclick="setValign('middle')">↕ Mid</button>
+            <button class="toggle-btn ${tTarget.valign==='bottom'?'active':''}" onclick="setValign('bottom')">⯆ Bot</button>
+          </div>
+          <button class="btn btn-dark" style="width:100%; justify-content:center; margin-top:6px;" onclick="centerTextInBox()">🎯 Center in Box (H + V)</button>
+        </div>
+
+        <div style="margin-top:10px;">
+          <label class="property-label">Letter Case</label>
+          <div class="toggle-grid">
+            <button class="toggle-btn" onclick="applyTextCase('upper')" title="Convert text to ALL CAPS">ALL CAPS</button>
+            <button class="toggle-btn" onclick="applyTextCase('lower')" title="Convert text to all small letters">all small</button>
+          </div>
+          <div class="toggle-grid" style="margin-top:6px;">
+            <button class="toggle-btn" onclick="applyTextCase('title')" title="Capitalize Each Word">Title Case</button>
+            <button class="toggle-btn" onclick="applyTextCase('sentence')" title="Sentence case.">Sentence</button>
+          </div>
+        </div>
+
+        <div style="margin-top:12px; padding-top:10px; border-top:1px dashed var(--gray-200);">
+          <label class="property-label" style="color:#0891b2; font-weight:800;">🌈 GRADIENT COLOR</label>
+          <div class="toggle-grid" style="margin-bottom:6px;">
+            <button class="toggle-btn ${tTarget.gradient?'active':''}" onclick="toggleTextProp('gradient')">${tTarget.gradient?'ON':'OFF'}</button>
+            <button class="toggle-btn ${tTarget.gradientDir==='vertical'||!tTarget.gradientDir?'active':''}" onclick="updateTextProp('gradientDir','vertical')">▼</button>
+            <button class="toggle-btn ${tTarget.gradientDir==='horizontal'?'active':''}" onclick="updateTextProp('gradientDir','horizontal')">▶</button>
+            <button class="toggle-btn ${tTarget.gradientDir==='diagonal'?'active':''}" onclick="updateTextProp('gradientDir','diagonal')">◤</button>
+          </div>
+          <div class="property-row">
+            <div style="flex:1;"><label class="property-label">From</label><input type="color" value="${tTarget.gradientFrom||'#ff5f6d'}" oninput="updateTextProp('gradientFrom', this.value)" style="width:100%; height:36px;"></div>
+            <div style="flex:1;"><label class="property-label">To</label><input type="color" value="${tTarget.gradientTo||'#ffc371'}" oninput="updateTextProp('gradientTo', this.value)" style="width:100%; height:36px;"></div>
+          </div>
+        </div>
+
+        <div style="margin-top:12px; padding-top:10px; border-top:1px dashed var(--gray-200);">
+          <label class="property-label" style="color:#7c3aed; font-weight:800;">✒️ TEXT OUTLINE (Stroke)</label>
+          <div class="toggle-grid" style="margin-bottom:6px;">
+            <button class="toggle-btn ${tTarget.stroke?'active':''}" onclick="toggleTextProp('stroke')">${tTarget.stroke?'ON':'OFF'}</button>
+          </div>
+          <div class="property-row" style="align-items:center;">
+            <div style="flex:1;"><label class="property-label">Outline Color</label><input type="color" value="${tTarget.strokeColor||'#000000'}" oninput="updateTextProp('strokeColor', this.value)" style="width:100%; height:36px;"></div>
+            <div style="flex:1;"><label class="property-label">Width</label><input type="number" min="0" max="40" step="0.5" class="input-field" value="${tTarget.strokeWidth!=null?tTarget.strokeWidth:2}" oninput="updateTextProp('strokeWidth', this.value)"></div>
+          </div>
+          <input type="range" min="0" max="30" step="0.5" value="${tTarget.strokeWidth!=null?tTarget.strokeWidth:2}" oninput="updateTextProp('strokeWidth', this.value)" style="width:100%; margin-top:4px;">
+        </div>
+
+        <div style="margin-top:12px; padding-top:10px; border-top:1px dashed var(--gray-200);">
+          <label class="property-label" style="color:#334155; font-weight:800;">🌑 TEXT SHADOW</label>
+          <div class="toggle-grid" style="margin-bottom:6px;">
+            <button class="toggle-btn ${tTarget.shadow?'active':''}" onclick="toggleTextProp('shadow')">${tTarget.shadow?'ON':'OFF'}</button>
+          </div>
+          <div class="property-row">
+            <div style="flex:1;"><label class="property-label">Color</label><input type="color" value="${tTarget.shadowColor||'#000000'}" oninput="updateTextProp('shadowColor', this.value)" style="width:100%; height:36px;"></div>
+            <div style="flex:1;"><label class="property-label">Blur</label><input type="number" min="0" max="100" class="input-field" value="${tTarget.shadowBlur!=null?tTarget.shadowBlur:8}" oninput="updateTextProp('shadowBlur', this.value)"></div>
+          </div>
+          <div class="property-row" style="margin-top:6px;">
+            <div style="flex:1;"><label class="property-label">Offset X</label><input type="number" min="-100" max="100" class="input-field" value="${tTarget.shadowOffsetX!=null?tTarget.shadowOffsetX:4}" oninput="updateTextProp('shadowOffsetX', this.value)"></div>
+            <div style="flex:1;"><label class="property-label">Offset Y</label><input type="number" min="-100" max="100" class="input-field" value="${tTarget.shadowOffsetY!=null?tTarget.shadowOffsetY:4}" oninput="updateTextProp('shadowOffsetY', this.value)"></div>
+          </div>
+        </div>
+
+        <div style="margin-top:12px; padding-top:10px; border-top:1px dashed var(--gray-200);">
+          <label class="property-label" style="color:#a21caf; font-weight:800;">🎨 COLORIZE LETTERS (per-character)</label>
+          <div style="font-size:11px; color:var(--gray-600); margin-bottom:6px;">Select letters in the preview box above → pick a color → Apply. You can apply different colors within the same sentence.</div>
+          <div class="property-row" style="align-items:center;">
+            <input type="color" id="letterColorPicker" value="#DC2626" style="width:60px; height:36px; border:none; background:transparent; cursor:pointer;">
+            <button class="btn btn-dark" style="flex:1; justify-content:center;" onclick="applyColorToSelectedLetters()">Apply to selection</button>
+          </div>
+          <button class="toggle-btn" style="width:100%; margin-top:6px;" onclick="clearLetterColors()">Clear per-letter colors</button>
+        </div>
+      </div>
+    `;
+
+    // INTERACTIVE QUOTE COMPONENT RECOLOR SYSTEM (STABLE RE-RENDER)
+    if (obj.type === 'group') {
+      html += `
+        <div class="property-group" style="background:#f0fdf4; padding:10px; border-radius:8px; border:1px solid #ccfbf1; margin-top:12px;">
+          <span class="property-label" style="color:var(--green); font-weight:800;">🎨 QUOTE COMPONENT RECOLORING</span>
+          <div style="margin-bottom:10px;">
+            <label class="property-label">Background Fill Hex Color</label>
+            <input type="color" value="${obj.children[0].fill || '#000000'}" oninput="window.updateQuoteBgColor(this.value)" style="width:100%; height:40px;">
+
+          </div>
+          <div>
+            <label class="property-label">Typography Core Text Color</label>
+            <input type="color" value="${tTarget.color || '#FFFFFF'}" oninput="window.updateQuoteTextColor(this.value)" style="width:100%; height:40px;">
+          <button class="btn btn-dark" style="width:100%; justify-content:center; margin-top:8px;" onclick="ungroupSelected()" title="Break this group into independent, individually-editable elements">🔓 Ungroup — edit parts independently</button>
+        </div>
+      `;
+    }
+  } else {
+    // Structural color input picker for vector elements, lines, and arrows
+    html += `
+      <div class="property-group">
+        <label class="property-label">Vector Hex Structural Paint Fill</label>
+        <div class="color-picker-wrapper" style="display:flex; gap:6px; align-items:center;">
+          <input type="color" value="${obj.fill || '#16A34A'}" oninput="updateSelectedProp('fill', this.value)">
+          <button class="toggle-btn" onclick="pickColorInto(this, (hex)=>updateSelectedProp('fill', hex))" title="Eyedropper — pick any color on screen">💧 Pick</button>
+        </div>
+      </div>
+    `;
+  }
+
+  // ROUND CORNER + BORDER CONTROLS (rect / border / roundrect / square groups)
+  const isRectLike = obj.type === 'rect' || obj.type === 'border';
+  const groupRectChild = obj.type === 'group' ? obj.children.find(c => c.type === 'rect') : null;
+  if (isRectLike || groupRectChild) {
+    const currentRadius = isRectLike ? (obj.radius || 0) : (groupRectChild.radius || obj.radius || 0);
+    const currentStroke = isRectLike ? (obj.stroke || '#111827') : (groupRectChild.stroke || '#111827');
+    const currentStrokeW = isRectLike ? (obj.strokeWidth || (obj.type === 'border' ? 8 : 0)) : (groupRectChild.strokeWidth || 0);
+    html += `
+      <div class="property-group" style="background:#fef3c7; padding:10px; border-radius:8px; border:1px solid #fde68a;">
+        <span class="property-label" style="color:#b45309; font-weight:800;">🟦 CORNER RADIUS & BORDER</span>
+        <div style="margin-top:8px;">
+          <label class="property-label">Corner Radius (px)</label>
+          <div class="property-row">
+            <input type="number" min="0" max="500" class="input-field" value="${Math.round(currentRadius)}" oninput="updateShapeRadius(this.value)" style="width:80px;">
+            <input type="range" min="0" max="300" value="${Math.round(currentRadius)}" oninput="updateShapeRadius(this.value); this.previousElementSibling.value=this.value;" style="flex:1;">
+          </div>
+          <div class="preset-grid" style="margin-top:6px;">
+            <button class="preset-btn" onclick="updateShapeRadius(0)">Sharp</button>
+            <button class="preset-btn" onclick="updateShapeRadius(16)">Soft</button>
+            <button class="preset-btn" onclick="updateShapeRadius(48)">Rounded</button>
+            <button class="preset-btn" onclick="updateShapeRadius(999)">Pill</button>
+          </div>
+        </div>
+        <div style="margin-top:10px;">
+          <label class="property-label">Border Color</label>
+          <div class="color-picker-wrapper">
+            <input type="color" value="${currentStroke}" oninput="updateShapeStroke(this.value)">
+          </div>
+        </div>
+        <div style="margin-top:8px;">
+          <label class="property-label">Border Width (px)</label>
+          <div class="property-row">
+            <input type="number" min="0" max="80" class="input-field" value="${Math.round(currentStrokeW)}" oninput="updateShapeStrokeWidth(this.value)" style="width:80px;">
+            <input type="range" min="0" max="40" value="${Math.round(currentStrokeW)}" oninput="updateShapeStrokeWidth(this.value); this.previousElementSibling.value=this.value;" style="flex:1;">
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
+  // TABLE editor UI
+  if (obj.type === 'table') {
+    const rowInputs = [];
+    for (let r = 0; r < obj.rows; r++) {
+      const cells = [];
+      for (let c = 0; c < obj.cols; c++) {
+        const val = (obj.cells[r] && obj.cells[r][c] != null) ? String(obj.cells[r][c]).replace(/"/g,'&quot;') : '';
+        cells.push('<input type="text" class="input-field" value="'+val+'" oninput="setTableCell('+r+','+c+', this.value)" style="min-width:0; flex:1;">');
+      }
+      rowInputs.push('<div class="property-row" style="gap:4px;">'+cells.join('')+'</div>');
+    }
+    html += `
+      <div class="property-group" style="background:#ecfeff; padding:10px; border-radius:8px; border:1px solid #a5f3fc;">
+        <span class="property-label" style="color:#0e7490; font-weight:800;">▦ TABLE STRUCTURE</span>
+        <div class="property-row" style="margin-top:8px;">
+          <div style="flex:1;"><label class="property-label">Rows</label>
+            <input type="number" min="1" max="30" class="input-field" value="${obj.rows}" oninput="setTableDim('rows', this.value)"></div>
+          <div style="flex:1;"><label class="property-label">Cols</label>
+            <input type="number" min="1" max="20" class="input-field" value="${obj.cols}" oninput="setTableDim('cols', this.value)"></div>
+        </div>
+        <div class="toggle-grid" style="margin-top:6px;">
+          <button class="toggle-btn" onclick="addTableRow()">➕ Row</button>
+          <button class="toggle-btn" onclick="delTableRow()">➖ Row</button>
+          <button class="toggle-btn" onclick="addTableCol()">➕ Col</button>
+          <button class="toggle-btn" onclick="delTableCol()">➖ Col</button>
+        </div>
+        <div style="margin-top:10px;">
+          <label class="property-label">Cells</label>
+          ${rowInputs.join('')}
+        </div>
+        <div class="property-row" style="margin-top:8px;">
+          <div style="flex:1;"><label class="property-label">Header Fill</label>
+            <input type="color" value="${obj.headerFill||'#111827'}" oninput="updateSelectedProp('headerFill', this.value)" style="width:100%; height:36px;"></div>
+          <div style="flex:1;"><label class="property-label">Header Text</label>
+            <input type="color" value="${obj.headerText||'#FFFFFF'}" oninput="updateSelectedProp('headerText', this.value)" style="width:100%; height:36px;"></div>
+        </div>
+        <div class="property-row" style="margin-top:6px;">
+          <div style="flex:1;"><label class="property-label">Cell Fill</label>
+            <input type="color" value="${obj.cellFill||'#FFFFFF'}" oninput="updateSelectedProp('cellFill', this.value)" style="width:100%; height:36px;"></div>
+          <div style="flex:1;"><label class="property-label">Cell Text</label>
+            <input type="color" value="${obj.cellText||'#111827'}" oninput="updateSelectedProp('cellText', this.value)" style="width:100%; height:36px;"></div>
+        </div>
+        <div class="property-row" style="margin-top:6px;">
+          <div style="flex:1;"><label class="property-label">Border</label>
+            <input type="color" value="${obj.borderColor||'#111827'}" oninput="updateSelectedProp('borderColor', this.value)" style="width:100%; height:36px;"></div>
+          <div style="flex:1;"><label class="property-label">Border W</label>
+            <input type="number" min="0" max="20" class="input-field" value="${obj.borderWidth||2}" oninput="updateSelectedProp('borderWidth', this.value)"></div>
+        </div>
+        <div style="margin-top:6px;">
+          <label class="property-label">Font Size</label>
+          <input type="number" min="8" max="120" class="input-field" value="${obj.fontSize||18}" oninput="updateSelectedProp('fontSize', this.value)">
+        </div>
+      </div>
+    `;
+  }
+
+  // Shadow controls for any selected object (text handles its own inside the text block).
+  if (obj.type !== 'text') {
+    html += `
+      <div class="property-group" style="background:#f1f5f9; padding:10px; border-radius:8px; border:1px solid #cbd5e1; margin-top:10px;">
+        <span class="property-label" style="color:#334155; font-weight:800;">🌑 SHADOW / SHADE</span>
+        <div class="toggle-grid" style="margin:6px 0;">
+          <button class="toggle-btn ${obj.shadow?'active':''}" onclick="toggleObjProp('shadow')">${obj.shadow?'ON':'OFF'}</button>
+        </div>
+        <div class="property-row">
+          <div style="flex:1;"><label class="property-label">Color</label><input type="color" value="${obj.shadowColor||'#000000'}" oninput="updateSelectedProp('shadowColor', this.value)" style="width:100%; height:36px;"></div>
+          <div style="flex:1;"><label class="property-label">Blur</label><input type="number" min="0" max="150" class="input-field" value="${obj.shadowBlur!=null?obj.shadowBlur:12}" oninput="updateSelectedProp('shadowBlur', this.value)"></div>
+        </div>
+        <div class="property-row" style="margin-top:6px;">
+          <div style="flex:1;"><label class="property-label">Offset X</label><input type="number" min="-200" max="200" class="input-field" value="${obj.shadowOffsetX!=null?obj.shadowOffsetX:6}" oninput="updateSelectedProp('shadowOffsetX', this.value)"></div>
+          <div style="flex:1;"><label class="property-label">Offset Y</label><input type="number" min="-200" max="200" class="input-field" value="${obj.shadowOffsetY!=null?obj.shadowOffsetY:6}" oninput="updateSelectedProp('shadowOffsetY', this.value)"></div>
+        </div>
+      </div>
+    `;
+  }
+
+  panel.innerHTML = html;
+}
+
+window.toggleObjProp = (prop) => {
+  if (!selectedObj) return;
+  selectedObj[prop] = !selectedObj[prop];
+  render(); saveHistory(); updateProperties(selectedObj);
+};
+
+window.updateShapeRadius = (val) => {
+  if (!selectedObj) return;
+  const r = Math.max(0, parseFloat(val) || 0);
+  if (selectedObj.type === 'group') {
+    selectedObj.radius = r;
+    const rc = selectedObj.children.find(c => c.type === 'rect');
+    if (rc) rc.radius = r;
+  } else {
+    selectedObj.radius = r;
+  }
+  render(); saveHistory(); saveSessionToStorage();
+};
+window.updateShapeStroke = (val) => {
+  if (!selectedObj) return;
+  if (selectedObj.type === 'group') {
+    const rc = selectedObj.children.find(c => c.type === 'rect' || c.type === 'circle');
+    if (rc) rc.stroke = val;
+  } else {
+    selectedObj.stroke = val;
+  }
+  render(); saveHistory(); saveSessionToStorage();
+};
+window.updateShapeStrokeWidth = (val) => {
+  if (!selectedObj) return;
+  const w = Math.max(0, parseFloat(val) || 0);
+  if (selectedObj.type === 'group') {
+    const rc = selectedObj.children.find(c => c.type === 'rect' || c.type === 'circle');
+    if (rc) rc.strokeWidth = w;
+  } else {
+    selectedObj.strokeWidth = w;
+  }
+  render(); saveHistory(); saveSessionToStorage();
+};
+
+window.updateQuoteBgColor = (val) => {
+  if (selectedObj && selectedObj.type === 'group') {
+    selectedObj.children[0].fill = val;
+    render();
+    saveSessionToStorage();
+  }
+};
+
+window.updateQuoteTextColor = (val) => {
+  if (selectedObj && selectedObj.type === 'group') {
+    const textObj = selectedObj.children.find(c => c.text !== undefined);
+    if(textObj) {
+      textObj.color = val;
+      render();
+      saveSessionToStorage();
+    }
+  }
+};
+
+window.setTableCell = (r, c, val) => {
+  if (!selectedObj || selectedObj.type !== 'table') return;
+  if (!selectedObj.cells[r]) selectedObj.cells[r] = [];
+  selectedObj.cells[r][c] = val;
+  render(); saveHistory();
+};
+window.setTableDim = (which, val) => {
+  if (!selectedObj || selectedObj.type !== 'table') return;
+  const n = Math.max(1, Math.min(which === 'rows' ? 30 : 20, parseInt(val)||1));
+  const rows = which === 'rows' ? n : selectedObj.rows;
+  const cols = which === 'cols' ? n : selectedObj.cols;
+  const cells = [];
+  for (let r = 0; r < rows; r++) {
+    const row = [];
+    for (let c = 0; c < cols; c++) {
+      row.push(selectedObj.cells[r] && selectedObj.cells[r][c] != null ? selectedObj.cells[r][c] : (r===0 ? 'Header '+(c+1) : ''));
+    }
+    cells.push(row);
+  }
+  selectedObj.rows = rows; selectedObj.cols = cols; selectedObj.cells = cells;
+  render(); saveHistory(); updateProperties(selectedObj);
+};
+window.addTableRow = () => selectedObj && selectedObj.type==='table' && window.setTableDim('rows', selectedObj.rows+1);
+window.delTableRow = () => selectedObj && selectedObj.type==='table' && window.setTableDim('rows', selectedObj.rows-1);
+window.addTableCol = () => selectedObj && selectedObj.type==='table' && window.setTableDim('cols', selectedObj.cols+1);
+window.delTableCol = () => selectedObj && selectedObj.type==='table' && window.setTableDim('cols', selectedObj.cols-1);
+
+window.updateSelectedProp = (prop, val) => {
+  if (!selectedObj) return;
+  selectedObj[prop] = ['x','y','w','h','strokeWidth','shadowBlur','shadowOffsetX','shadowOffsetY','borderWidth','fontSize','rows','cols'].includes(prop) ? parseFloat(val) : val;
+  if (selectedObj.type === 'group' && !selectedObj.shapeKind) autoGrowQuoteBox(selectedObj);
+  render();
+  saveHistory();
+};
+
+window.updateTextProp = (prop, val) => {
+  if (!selectedObj) return;
+  const target = selectedObj.type === 'text' ? selectedObj : selectedObj.children.find(c => c.text !== undefined);
+  if (target) {
+    if (prop === 'bold' || prop === 'italic') {
+      target[prop] = val;
+    } else {
+      const numProps = ['size','lineHeight','strokeWidth','shadowBlur','shadowOffsetX','shadowOffsetY','letterSpacing'];
+      target[prop] = numProps.includes(prop) ? parseFloat(val) : val;
+    }
+    if (selectedObj.type === 'group' && !selectedObj.shapeKind) autoGrowQuoteBox(selectedObj);
+    render();
+    saveHistory();
+  }
+};
+
+window.toggleWallpaperLock = () => {
+  bgLocked = !bgLocked;
+  if (bgLocked) selectedWallpaper = false;
+  render();
+  saveHistory();
+  updateProperties(null);
+};
+
+window.resetWallpaperBounds = () => {
+  if (!bgImage) return;
+  let imgRatio = bgImage.width / bgImage.height;
+  let canvasRatio = CANVAS_W / CANVAS_H;
+  if (imgRatio > canvasRatio) {
+    bgHeight = CANVAS_H;
+    bgWidth = CANVAS_H * imgRatio;
+  } else {
+    bgWidth = CANVAS_W;
+    bgHeight = CANVAS_W / imgRatio;
+  }
+  bgX = (CANVAS_W - bgWidth) / 2;
+  bgY = (CANVAS_H - bgHeight) / 2;
+  render();
+  saveHistory();
+  updateProperties(selectedWallpaper ? null : selectedObj);
+};
+
+function render() {
+  ctx.clearRect(0, 0, CANVAS_W, CANVAS_H);
+  
+  if (bgImage) {
+    ctx.drawImage(bgImage, bgX, bgY, bgWidth, bgHeight);
+  } else {
+    ctx.fillStyle = '#ffffff';
+    ctx.fillRect(0, 0, CANVAS_W, CANVAS_H);
+  }
+  
+  objects.forEach(obj => {
+    if (!obj.visible) return;
+    ctx.save();
+    ctx.globalAlpha = (typeof obj.opacity === 'number') ? Math.max(0, Math.min(1, obj.opacity)) : 1;
+    ctx.translate(obj.x + obj.w / 2, obj.y + obj.h / 2);
+    ctx.rotate(obj.rotation || 0);
+    ctx.scale(obj.flipX ? -1 : 1, obj.flipY ? -1 : 1);
+    ctx.translate(-obj.w / 2, -obj.h / 2);
+    // Element shadow (applies to non-text; text draws its own shadow inside drawTextLayer).
+    if (obj.shadow && obj.type !== 'text') {
+      ctx.shadowColor = obj.shadowColor || 'rgba(0,0,0,0.5)';
+      ctx.shadowBlur = (obj.shadowBlur != null) ? +obj.shadowBlur : 12;
+      ctx.shadowOffsetX = (obj.shadowOffsetX != null) ? +obj.shadowOffsetX : 6;
+      ctx.shadowOffsetY = (obj.shadowOffsetY != null) ? +obj.shadowOffsetY : 6;
+    }
+    
+    if (obj.type === 'text') {
+      drawTextLayer(ctx, obj, 0, 0);
+    } else if (obj.type === 'rect' || obj.type === 'border') {
+      const r = Math.max(0, Math.min(obj.radius || 0, Math.min(obj.w, obj.h) / 2));
+      ctx.beginPath();
+      if (ctx.roundRect) ctx.roundRect(0, 0, obj.w, obj.h, r);
+      else ctx.rect(0, 0, obj.w, obj.h);
+      if (obj.type !== 'border') { ctx.fillStyle = obj.fill || '#16A34A'; ctx.fill(); }
+      if (obj.type === 'border' || obj.stroke) {
+        ctx.strokeStyle = obj.stroke || obj.fill || '#111827';
+        ctx.lineWidth = obj.strokeWidth || (obj.type === 'border' ? 8 : 2);
+        ctx.stroke();
+      }
+    } else if (obj.type === 'circle') {
+      ctx.fillStyle = obj.fill || '#16A34A';
+      ctx.beginPath();
+      ctx.arc(obj.w/2, obj.h/2, Math.min(obj.w, obj.h)/2, 0, Math.PI*2);
+      ctx.fill();
+      if (obj.stroke) {
+        ctx.strokeStyle = obj.stroke;
+        ctx.lineWidth = obj.strokeWidth || 2;
+        ctx.stroke();
+      }
+    } else if (obj.type === 'triangle') {
+      ctx.fillStyle = obj.fill || '#16A34A';
+      ctx.beginPath();
+      ctx.moveTo(obj.w/2, 0);
+      ctx.lineTo(obj.w, obj.h);
+      ctx.lineTo(0, obj.h);
+      ctx.closePath();
+      ctx.fill();
+    } else if (obj.type === 'line') {
+      ctx.strokeStyle = obj.fill || '#16A34A';
+      ctx.lineWidth = obj.strokeWidth || 6;
+      ctx.beginPath(); ctx.moveTo(0, obj.h/2); ctx.lineTo(obj.w, obj.h/2); ctx.stroke();
+    } else if (obj.type === 'arrow') {
+      ctx.strokeStyle = obj.fill || '#16A34A';
+      ctx.fillStyle = obj.fill || '#16A34A';
+      ctx.lineWidth = obj.strokeWidth || 6;
+      ctx.beginPath(); ctx.moveTo(0, obj.h/2); ctx.lineTo(obj.w - 20, obj.h/2); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(obj.w - 25, obj.h/2 - 12); ctx.lineTo(obj.w, obj.h/2); ctx.lineTo(obj.w - 25, obj.h/2 + 12); ctx.fill();
+    } else if (obj.type === 'star') {
+      drawStar(obj.w/2, obj.h/2, 5, obj.w/2, obj.w/4, obj.fill || '#16A34A');
+    } else if (obj.type === 'heart') {
+      drawHeart(0, 0, obj.w, obj.h, obj.fill || '#16A34A');
+    } else if (obj.type === 'image' && obj.img) {
+      if (obj.crop) {
+        const iw = obj.img.naturalWidth || obj.img.width;
+        const ih = obj.img.naturalHeight || obj.img.height;
+        const sx = (obj.crop.left||0) * iw;
+        const sy = (obj.crop.top||0) * ih;
+        const sw = Math.max(1, iw - sx - (obj.crop.right||0) * iw);
+        const sh = Math.max(1, ih - sy - (obj.crop.bottom||0) * ih);
+        ctx.drawImage(obj.img, sx, sy, sw, sh, 0, 0, obj.w, obj.h);
+      } else {
+        ctx.drawImage(obj.img, 0, 0, obj.w, obj.h);
+      }
+    } else if (obj.type === 'table') {
+      const rows = Math.max(1, obj.rows || 1);
+      const cols = Math.max(1, obj.cols || 1);
+      const cellW = obj.w / cols;
+      const cellH = obj.h / rows;
+      // Cell fills
+      for (let r = 0; r < rows; r++) {
+        for (let c = 0; c < cols; c++) {
+          ctx.fillStyle = (r === 0 ? (obj.headerFill || '#111827') : (obj.cellFill || '#FFFFFF'));
+          ctx.fillRect(c * cellW, r * cellH, cellW, cellH);
+        }
+      }
+      // Grid lines
+      ctx.strokeStyle = obj.borderColor || '#111827';
+      ctx.lineWidth = obj.borderWidth || 2;
+      ctx.beginPath();
+      for (let i = 0; i <= cols; i++) { ctx.moveTo(i * cellW, 0); ctx.lineTo(i * cellW, obj.h); }
+      for (let i = 0; i <= rows; i++) { ctx.moveTo(0, i * cellH); ctx.lineTo(obj.w, i * cellH); }
+      ctx.stroke();
+      // Text
+      ctx.textBaseline = 'middle';
+      ctx.textAlign = 'center';
+      ctx.font = (obj.fontSize || 18) + 'px ' + (obj.font || 'sans-serif');
+      for (let r = 0; r < rows; r++) {
+        for (let c = 0; c < cols; c++) {
+          const txt = (obj.cells && obj.cells[r] && obj.cells[r][c] != null) ? String(obj.cells[r][c]) : '';
+          ctx.fillStyle = (r === 0 ? (obj.headerText || '#FFFFFF') : (obj.cellText || '#111827'));
+          ctx.fillText(txt, c * cellW + cellW/2, r * cellH + cellH/2, cellW - 8);
+        }
+      }
+      ctx.textAlign = 'start';
+      ctx.textBaseline = 'top';
+    } else if (obj.type === 'group') {
+      obj.children.forEach(child => {
+        ctx.save();
+        if (child.type === 'rect') {
+          const r = Math.max(0, Math.min(child.radius || obj.radius || 0, Math.min(child.w, child.h) / 2));
+          ctx.beginPath();
+          if (ctx.roundRect) ctx.roundRect(child.x, child.y, child.w, child.h, r);
+          else ctx.rect(child.x, child.y, child.w, child.h);
+          if (child.fill && child.fill !== 'transparent') { ctx.fillStyle = child.fill; ctx.fill(); }
+          if (child.stroke) { ctx.strokeStyle = child.stroke; ctx.lineWidth = child.strokeWidth || 2; ctx.stroke(); }
+        } else if (child.type === 'circle') {
+          ctx.beginPath();
+          ctx.arc(child.x + child.w/2, child.y + child.h/2, Math.min(child.w, child.h)/2, 0, Math.PI*2);
+          if (child.fill && child.fill !== 'transparent') { ctx.fillStyle = child.fill; ctx.fill(); }
+          if (child.stroke) { ctx.strokeStyle = child.stroke; ctx.lineWidth = child.strokeWidth || 2; ctx.stroke(); }
+        } else if (child.type === 'text') {
+          drawTextLayer(ctx, child, child.x, child.y);
+        }
+        ctx.restore();
+      });
+    }
+    ctx.restore();
+  });
+  
+  if (selectedObj) drawSelectionBox(selectedObj);
+  
+  // Render Background Active Scaling Frame
+  if (bgImage && !bgLocked && selectedWallpaper) {
+    ctx.save();
+    ctx.strokeStyle = 'var(--blue)';
+    ctx.lineWidth = 4;
+    ctx.setLineDash([8, 6]);
+    ctx.strokeRect(bgX, bgY, bgWidth, bgHeight);
+    
+    ctx.fillStyle = 'white';
+    ctx.strokeStyle = 'var(--blue)';
+    ctx.lineWidth = 2;
+    ctx.setLineDash([]);
+    
+    const corners = [
+      {x: bgX, y: bgY},
+      {x: bgX + bgWidth, y: bgY},
+      {x: bgX + bgWidth, y: bgY + bgHeight},
+      {x: bgX, y: bgY + bgHeight}
+    ];
+    corners.forEach(c => {
+      ctx.fillRect(c.x - HANDLE_SIZE/2, c.y - HANDLE_SIZE/2, HANDLE_SIZE, HANDLE_SIZE);
+      ctx.strokeRect(c.x - HANDLE_SIZE/2, c.y - HANDLE_SIZE/2, HANDLE_SIZE, HANDLE_SIZE);
+    });
+    ctx.restore();
+  }
+
+  if (showSafeZone) drawSafeZoneGuides();
+}
+
+function drawSelectionBox(obj) {
+  ctx.save();
+  ctx.translate(obj.x + obj.w / 2, obj.y + obj.h / 2);
+  ctx.rotate(obj.rotation || 0);
+
+  // Glow highlight so the active element is always obvious
+  ctx.save();
+  ctx.shadowColor = 'rgba(59,130,246,0.9)';
+  ctx.shadowBlur = 24;
+  ctx.strokeStyle = 'rgba(59,130,246,0.95)';
+  ctx.lineWidth = 4;
+  ctx.strokeRect(-obj.w / 2, -obj.h / 2, obj.w, obj.h);
+  ctx.restore();
+
+  // Inner dashed marching outline for extra clarity
+  ctx.strokeStyle = '#ffffff';
+  ctx.lineWidth = 1.5;
+  ctx.setLineDash([6, 4]);
+  ctx.strokeRect(-obj.w / 2, -obj.h / 2, obj.w, obj.h);
+  ctx.setLineDash([]);
+
+  // Solid brand outline
+  ctx.strokeStyle = 'var(--blue)';
+  ctx.lineWidth = 2;
+  ctx.strokeRect(-obj.w / 2, -obj.h / 2, obj.w, obj.h);
+
+  if (!obj.locked) {
+    ctx.beginPath(); ctx.moveTo(0, -obj.h / 2); ctx.lineTo(0, -obj.h / 2 - ROTATE_HANDLE_OFFSET); ctx.stroke();
+    ctx.fillStyle = 'var(--red)';
+    ctx.beginPath(); ctx.arc(0, -obj.h / 2 - ROTATE_HANDLE_OFFSET, 6, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+
+    const handles = ['nw', 'n', 'ne', 'e', 'se', 's', 'sw', 'w'];
+    const inCrop = cropMode && obj.type === 'image';
+
+    if (inCrop) {
+      // Crop marks: L-shaped corner brackets in amber, plus a dashed crop rectangle.
+      ctx.save();
+      ctx.strokeStyle = '#f59e0b';
+      ctx.lineWidth = 3;
+      ctx.setLineDash([10, 6]);
+      ctx.strokeRect(-obj.w/2, -obj.h/2, obj.w, obj.h);
+      ctx.setLineDash([]);
+      const L = Math.min(28, Math.min(obj.w, obj.h) / 4);
+      const corners = [
+        { x: -obj.w/2, y: -obj.h/2, dx:  1, dy:  1 },
+        { x:  obj.w/2, y: -obj.h/2, dx: -1, dy:  1 },
+        { x:  obj.w/2, y:  obj.h/2, dx: -1, dy: -1 },
+        { x: -obj.w/2, y:  obj.h/2, dx:  1, dy: -1 }
+      ];
+      ctx.lineWidth = 5;
+      corners.forEach(c => {
+        ctx.beginPath();
+        ctx.moveTo(c.x, c.y + c.dy * L);
+        ctx.lineTo(c.x, c.y);
+        ctx.lineTo(c.x + c.dx * L, c.y);
+        ctx.stroke();
+      });
+      // Edge mid crop ticks (T-shaped) so all 8 handles read as crop handles.
+      const M = Math.min(20, Math.min(obj.w, obj.h) / 5);
+      const edges = [
+        { x: 0,          y: -obj.h/2, ax: M, ay: 0, iy:  1 }, // top
+        { x: 0,          y:  obj.h/2, ax: M, ay: 0, iy: -1 }, // bottom
+        { x: -obj.w/2,   y: 0,        ax: 0, ay: M, ix:  1 }, // left
+        { x:  obj.w/2,   y: 0,        ax: 0, ay: M, ix: -1 }  // right
+      ];
+      edges.forEach(e => {
+        ctx.beginPath();
+        ctx.moveTo(e.x - e.ax, e.y - e.ay);
+        ctx.lineTo(e.x + e.ax, e.y + e.ay);
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.moveTo(e.x, e.y);
+        ctx.lineTo(e.x + (e.ix||0) * M * 0.7, e.y + (e.iy||0) * M * 0.7);
+        ctx.stroke();
+      });
+      ctx.restore();
+    }
+
+    ctx.fillStyle = inCrop ? '#f59e0b' : '#ffffff';
+    ctx.strokeStyle = inCrop ? '#78350f' : 'var(--blue)';
+    ctx.lineWidth = 2;
+
+    handles.forEach(h => {
+      let hx = h.includes('w') ? -obj.w / 2 : h.includes('e') ? obj.w / 2 : 0;
+      let hy = h.includes('n') ? -obj.h / 2 : h.includes('s') ? obj.h / 2 : 0;
+      ctx.fillRect(hx - HANDLE_SIZE / 2, hy - HANDLE_SIZE / 2, HANDLE_SIZE, HANDLE_SIZE);
+      ctx.strokeRect(hx - HANDLE_SIZE / 2, hy - HANDLE_SIZE / 2, HANDLE_SIZE, HANDLE_SIZE);
+    });
+  } else {
+    // Locked badge indicator
+    ctx.fillStyle = 'rgba(220,38,38,0.9)';
+    ctx.fillRect(-obj.w/2, -obj.h/2 - 22, 60, 20);
+    ctx.fillStyle = '#fff';
+    ctx.font = 'bold 12px sans-serif';
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'middle';
+    ctx.fillText('🔒 LOCKED', -obj.w/2 + 4, -obj.h/2 - 12);
+  }
+  ctx.restore();
+}
+
+
+function autoGrowQuoteBox(group) {
+  const textObj = group.children?.find(c => c.text !== undefined);
+  if (!textObj) return;
+  
+  ctx.save();
+  ctx.font = `${textObj.italic ? 'italic ' : ''}${textObj.bold ? 'bold ' : ''}${textObj.size || 36}px ${textObj.font || 'sans-serif'}`;
+  const lines = computeAutoWrappedLines(ctx, textObj.text || '', group.w - 80);
+  const lh = (textObj.size || 36) * (textObj.lineHeight || 1.3);
+  
+  const neededHeight = lines.length * lh + 100;
+  group.h = Math.max(160, neededHeight);
+  group.children[0].w = group.w;
+  group.children[0].h = group.h;
+  textObj.w = group.w - 80;
+  textObj.h = group.h - 80;
+  ctx.restore();
+}
+
+function updateLayers() {
+  const list = document.getElementById('layersList');
+  if (objects.length === 0) {
+    list.innerHTML = '<div class="placeholder">No active vector layers.</div>';
+    return;
+  }
+  list.innerHTML = objects.slice().reverse().map(obj => {
+    const active = selectedObj?.id === obj.id;
+    return `
+      <div class="layer-item ${active ? 'active' : ''}">
+        <input type="checkbox" class="layer-check" data-id="${obj.id}" ${multiSelectIds.has(obj.id) ? 'checked' : ''} onclick="event.stopPropagation(); toggleMultiSelect(${obj.id}, this.checked)" style="margin-right:6px; cursor:pointer;">
+        <div style="flex:1; cursor:pointer; font-size:13px; font-weight:600;" onclick="selectObject(${obj.id})">
+          ${obj.type === 'text' ? '📝 Text Layer' : obj.type === 'group' ? '💬 Quote Block' : obj.type === 'image' ? '🖼️ Logo Image' : obj.type === 'table' ? '▦ Table' : '📦 Shape Element'}
+        </div>
+        <div class="layer-actions">
+          <button class="icon-btn" onclick="toggleObjectLock(${obj.id}, event)">${obj.locked ? '🔒' : '🔓'}</button>
+          <button class="icon-btn" onclick="deleteObject(${obj.id}, event)">🗑️</button>
+        </div>
+      </div>
+    `;
+  }).join('');
+  const activeRow = list.querySelector('.layer-item.active');
+  if (activeRow) activeRow.scrollIntoView({ block: 'nearest' });
+}
+
+
+window.toggleObjectLock = (id, event) => {
+  if (event) event.stopPropagation();
+  const obj = objects.find(o => o.id === id);
+  if (obj) {
+    obj.locked = !obj.locked;
+    if (obj.locked && selectedObj?.id === id) selectedObj = null;
+    updateLayers(); render(); saveHistory();
+  }
+};
+
+window.deleteObject = (id, event) => {
+  if (event) event.stopPropagation();
+  objects = objects.filter(o => o.id !== id);
+  if (selectedObj?.id === id) selectedObj = null;
+  updateLayers(); saveHistory(); render(); updateProperties(null);
+};
+
+function getHandleAtPosition(pos, obj) {
+  if (!obj || obj.locked) return null;
+  const cx = obj.x + obj.w / 2; const cy = obj.y + obj.h / 2;
+  const totalScale = DISPLAY_SCALE * ZOOM_LEVEL;
+  const pad = HANDLE_HIT_PAD / totalScale;
+  const dx = pos.x - cx; const dy = pos.y - cy;
+  const cos = Math.cos(-obj.rotation || 0); const sin = Math.sin(-obj.rotation || 0);
+  const lx = dx * cos - dy * sin; const ly = dx * sin + dy * cos;
+  
+  if (Math.hypot(lx, ly - (-obj.h / 2 - ROTATE_HANDLE_OFFSET)) < pad) return 'rotate';
+  
+  const handles = {
+    nw: {x: -obj.w / 2, y: -obj.h / 2}, n: {x: 0, y: -obj.h / 2}, ne: {x: obj.w / 2, y: -obj.h / 2},
+    e: {x: obj.w / 2, y: 0}, se: {x: obj.w / 2, y: obj.h / 2}, s: {x: 0, y: obj.h / 2},
+    sw: {x: -obj.w / 2, y: obj.h / 2}, w: {x: -obj.w / 2, y: 0}
+  };
+  
+  for (const [key, coord] of Object.entries(handles)) {
+    if (Math.hypot(lx - coord.x, ly - coord.y) < pad) return key;
+  }
+  return null;
+}
+
+function handleMouseDown(e) {
+  const pos = getMousePos(e);
+  
+  // 1. Asset selection box resize handles check
+  if (selectedObj) {
+    const handle = getHandleAtPosition(pos, selectedObj);
+    if (handle) {
+      if (handle === 'rotate') {
+        isRotating = true;
+        startAngle = Math.atan2(pos.y - (selectedObj.y + selectedObj.h/2), pos.x - (selectedObj.x + selectedObj.w/2)) - (selectedObj.rotation || 0);
+      } else {
+        isResizing = true;
+        resizeHandle = handle;
+        initialObjState = { ...selectedObj };
+        initialCrop = selectedObj.crop ? { ...selectedObj.crop } : { left:0, top:0, right:0, bottom:0 };
+        dragOffset = { ...pos };
+      }
+      return;
+    }
+  }
+  
+  // 2. Wallpaper 4-corner resizing handles check
+  if (bgImage && !bgLocked && selectedWallpaper) {
+    const totalScale = DISPLAY_SCALE * ZOOM_LEVEL;
+    const pad = HANDLE_HIT_PAD / totalScale;
+    
+    if (Math.hypot(pos.x - bgX, pos.y - bgY) < pad) { isResizingBg = true; bgResizeHandle = 'nw'; dragOffset = { ...pos }; initBgX = bgX; initBgY = bgY; initBgW = bgWidth; initBgH = bgHeight; return; }
+    if (Math.hypot(pos.x - (bgX + bgWidth), pos.y - bgY) < pad) { isResizingBg = true; bgResizeHandle = 'ne'; dragOffset = { ...pos }; initBgX = bgX; initBgY = bgY; initBgW = bgWidth; initBgH = bgHeight; return; }
+    if (Math.hypot(pos.x - (bgX + bgWidth), pos.y - (bgY + bgHeight)) < pad) { isResizingBg = true; bgResizeHandle = 'se'; dragOffset = { ...pos }; initBgX = bgX; initBgY = bgY; initBgW = bgWidth; initBgH = bgHeight; return; }
+    if (Math.hypot(pos.x - bgX, pos.y - (bgY + bgHeight)) < pad) { isResizingBg = true; bgResizeHandle = 'sw'; dragOffset = { ...pos }; initBgX = bgX; initBgY = bgY; initBgW = bgWidth; initBgH = bgHeight; return; }
+  }
+  
+  // 3. Asset overlay hit test check
+  let clickedAnObject = false;
+  for (let i = objects.length - 1; i >= 0; i--) {
+    if (hitTest(pos, objects[i]) && !objects[i].locked) {
+      selectObject(objects[i].id);
+      selectedWallpaper = false;
+      isDragging = true;
+      dragOffset = { x: pos.x - objects[i].x, y: pos.y - objects[i].y };
+      clickedAnObject = true;
+      return;
+    }
+  }
+  
+  // 4. Wallpaper engine backdrop click check
+  if (!clickedAnObject && bgImage) {
+    selectedObj = null;
+    if (!bgLocked) {
+      selectedWallpaper = true;
+      isDraggingBg = true;
+      dragOffset = { x: pos.x - bgX, y: pos.y - bgY };
+    } else {
+      selectedWallpaper = false;
+    }
+    updateProperties(null);
+    render();
+    updateLayers();
+  } else {
+    selectedObj = null;
+    selectedWallpaper = false;
+    updateProperties(null);
+    render();
+  }
+}
+
+function handleMouseMove(e) {
+  const pos = getMousePos(e);
+  
+  // Wallpaper Manual Free Scaler Logic
+  if (isResizingBg && bgImage) {
+    const dx = pos.x - dragOffset.x;
+    const dy = pos.y - dragOffset.y;
+    // Wallpaper aspect ratio is preserved by default (hold Shift to reshape freely).
+    const bgRatio = initBgH > 0 ? initBgW / initBgH : 1;
+    const freeReshape = !!e.shiftKey;
+
+    let nW = initBgW;
+    let nH = initBgH;
+    if (bgResizeHandle === 'se') { nW = Math.max(50, initBgW + dx); nH = Math.max(50, initBgH + dy); }
+    else if (bgResizeHandle === 'sw') { nW = Math.max(50, initBgW - dx); nH = Math.max(50, initBgH + dy); }
+    else if (bgResizeHandle === 'ne') { nW = Math.max(50, initBgW + dx); nH = Math.max(50, initBgH - dy); }
+    else if (bgResizeHandle === 'nw') { nW = Math.max(50, initBgW - dx); nH = Math.max(50, initBgH - dy); }
+
+    if (!freeReshape && bgRatio > 0) {
+      // Lock aspect using the larger normalized drag axis.
+      if (Math.abs(dx) / initBgW >= Math.abs(dy) / initBgH) nH = nW / bgRatio;
+      else nW = nH * bgRatio;
+    }
+
+    bgWidth = nW; bgHeight = nH;
+    if (bgResizeHandle.includes('w')) bgX = initBgX + (initBgW - nW);
+    if (bgResizeHandle.includes('n')) bgY = initBgY + (initBgH - nH);
+
+    render();
+    updateProperties(null);
+    return;
+  }
+
+  if (isDraggingBg && bgImage && !bgLocked) {
+    bgX = pos.x - dragOffset.x;
+    bgY = pos.y - dragOffset.y;
+    render();
+    updateProperties(null);
+    return;
+  }
+
+  if (isRotating && selectedObj) {
+    selectedObj.rotation = Math.atan2(pos.y - (selectedObj.y + selectedObj.h/2), pos.x - (selectedObj.x + selectedObj.w/2)) - startAngle;
+    render(); return;
+  }
+
+  if (isResizing && selectedObj) {
+    const dx = pos.x - dragOffset.x; const dy = pos.y - dragOffset.y;
+
+    // ============ CROP MODE (image only) — drag corners to adjust crop, aspect locked ============
+    if (cropMode && selectedObj.type === 'image' && initialCrop) {
+      const isCorner = resizeHandle.length === 2;
+      if (isCorner) {
+        // Normalize drag to a single scalar in units of displayed image size, preserving aspect.
+        const nx = dx / initialObjState.w;
+        const ny = dy / initialObjState.h;
+        // Sign per corner: inward-positive means the corner moves toward the image center.
+        const sX = resizeHandle.includes('w') ? nx : -nx;
+        const sY = resizeHandle.includes('n') ? ny : -ny;
+        // Use max so aspect ratio is preserved (drag scales uniformly).
+        const d = Math.max(sX, sY);
+        const visW = 1 - (initialCrop.left||0) - (initialCrop.right||0);
+        const visH = 1 - (initialCrop.top||0) - (initialCrop.bottom||0);
+        const dL = resizeHandle.includes('w') ? d * visW : 0;
+        const dR = resizeHandle.includes('e') ? d * visW : 0;
+        const dT = resizeHandle.includes('n') ? d * visH : 0;
+        const dB = resizeHandle.includes('s') ? d * visH : 0;
+        if (!selectedObj.crop) selectedObj.crop = { left:0, top:0, right:0, bottom:0 };
+        selectedObj.crop.left   = Math.max(0, Math.min(0.95, (initialCrop.left  ||0) + dL));
+        selectedObj.crop.right  = Math.max(0, Math.min(0.95, (initialCrop.right ||0) + dR));
+        selectedObj.crop.top    = Math.max(0, Math.min(0.95, (initialCrop.top   ||0) + dT));
+        selectedObj.crop.bottom = Math.max(0, Math.min(0.95, (initialCrop.bottom||0) + dB));
+        render(); updateProperties(selectedObj);
+        return;
+      }
+      // Edge handles in crop mode: crop the dragged side AND split the
+      // perpendicular axis symmetrically so the visible box keeps its aspect
+      // ratio (prevents image deformation while cropping from one side).
+      if (!selectedObj.crop) selectedObj.crop = { left:0, top:0, right:0, bottom:0 };
+      const visW0 = 1 - (initialCrop.left||0) - (initialCrop.right||0);
+      const visH0 = 1 - (initialCrop.top||0)  - (initialCrop.bottom||0);
+      let primary = 0, axis = 'x';
+      if (resizeHandle === 'w') { primary =  dx / initialObjState.w; axis = 'x'; }
+      if (resizeHandle === 'e') { primary = -dx / initialObjState.w; axis = 'x'; }
+      if (resizeHandle === 'n') { primary =  dy / initialObjState.h; axis = 'y'; }
+      if (resizeHandle === 's') { primary = -dy / initialObjState.h; axis = 'y'; }
+      // Relative shrink factor of the visible dimension being trimmed.
+      const rel = axis === 'x' ? primary / Math.max(0.0001, visW0)
+                               : primary / Math.max(0.0001, visH0);
+      // Symmetric compensation on the perpendicular axis to keep aspect ratio.
+      const perp = axis === 'x' ? (visH0 * rel) / 2 : (visW0 * rel) / 2;
+      const clamp = v => Math.max(0, Math.min(0.95, v));
+      if (resizeHandle === 'w') {
+        selectedObj.crop.left   = clamp((initialCrop.left  ||0) + primary);
+        selectedObj.crop.top    = clamp((initialCrop.top   ||0) + perp);
+        selectedObj.crop.bottom = clamp((initialCrop.bottom||0) + perp);
+      } else if (resizeHandle === 'e') {
+        selectedObj.crop.right  = clamp((initialCrop.right ||0) + primary);
+        selectedObj.crop.top    = clamp((initialCrop.top   ||0) + perp);
+        selectedObj.crop.bottom = clamp((initialCrop.bottom||0) + perp);
+      } else if (resizeHandle === 'n') {
+        selectedObj.crop.top    = clamp((initialCrop.top   ||0) + primary);
+        selectedObj.crop.left   = clamp((initialCrop.left  ||0) + perp);
+        selectedObj.crop.right  = clamp((initialCrop.right ||0) + perp);
+      } else if (resizeHandle === 's') {
+        selectedObj.crop.bottom = clamp((initialCrop.bottom||0) + primary);
+        selectedObj.crop.left   = clamp((initialCrop.left  ||0) + perp);
+        selectedObj.crop.right  = clamp((initialCrop.right ||0) + perp);
+      }
+      render(); updateProperties(selectedObj);
+      return;
+    }
+
+    let newW = initialObjState.w;
+    let newH = initialObjState.h;
+
+    if (resizeHandle.includes('e')) newW = Math.max(20, initialObjState.w + dx);
+    if (resizeHandle.includes('w')) newW = Math.max(20, initialObjState.w - dx);
+    if (resizeHandle.includes('s')) newH = Math.max(20, initialObjState.h + dy);
+    if (resizeHandle.includes('n')) newH = Math.max(20, initialObjState.h - dy);
+
+    // ASPECT RATIO PRESERVATION:
+    // - Explicit obj.ratio always wins (existing behavior).
+    // - Corner handles (nw/ne/se/sw) preserve initial aspect ratio by default,
+    //   so images / wallpapers / any element keep their proportions.
+    //   Hold Shift while dragging a corner to reshape freely.
+    // - Edge handles (n/s/e/w) always allow free single-axis resizing.
+    const isCorner = resizeHandle.length === 2;
+    const freeReshape = !!e.shiftKey;
+    let ratio = selectedObj.ratio;
+    if (!ratio && isCorner && !freeReshape && initialObjState.h > 0) {
+      ratio = initialObjState.w / initialObjState.h;
+    }
+    if (ratio) {
+      if (resizeHandle === 'e' || resizeHandle === 'w') {
+        newH = newW / ratio;
+      } else if (resizeHandle === 's' || resizeHandle === 'n') {
+        newW = newH * ratio;
+      } else {
+        // Corner: honor the axis with larger drag magnitude, derive the other from ratio.
+        if (Math.abs(dx) * (1/ratio) >= Math.abs(dy)) newH = newW / ratio;
+        else newW = newH * ratio;
+      }
+    }
+
+    if (resizeHandle.includes('w')) selectedObj.x = initialObjState.x + (initialObjState.w - newW);
+    if (resizeHandle.includes('n')) selectedObj.y = initialObjState.y + (initialObjState.h - newH);
+
+    selectedObj.w = newW;
+    selectedObj.h = newH;
+    
+    if (selectedObj.type === 'group' && !selectedObj.shapeKind) autoGrowQuoteBox(selectedObj);
+    render(); 
+    updateProperties(selectedObj);
+    return;
+  }
+
+  if (isDragging && selectedObj) {
+    selectedObj.x = pos.x - dragOffset.x;
+    selectedObj.y = pos.y - dragOffset.y;
+    render(); updateProperties(selectedObj);
+  }
+}
+
+function handleMouseUp() {
+  if (isDragging || isResizing || isRotating || isDraggingBg || isResizingBg) {
+    saveHistory();
+  }
+  isDragging = isResizing = isRotating = isDraggingBg = isResizingBg = false;
+}
+
+function selectObject(id) {
+  const obj = objects.find(o => o.id === id);
+  if (obj) {
+    if (!selectedObj || selectedObj.id !== id) cropMode = false;
+    selectedObj = obj; selectedWallpaper = false;
+    updateProperties(obj); render(); updateLayers();
+  }
+}
+
+function createShape(type) {
+  const id = objectIdCounter++;
+  // ----- TABLE insertion -----
+  if (type === 'table') {
+    const rows = 4, cols = 3;
+    const cells = [];
+    for (let r = 0; r < rows; r++) {
+      const row = [];
+      for (let c = 0; c < cols; c++) {
+        if (r === 0) row.push('Header ' + (c+1));
+        else row.push('Cell ' + r + ',' + (c+1));
+      }
+      cells.push(row);
+    }
+    const w = 720, h = 320;
+    const obj = {
+      id, type: 'table',
+      x: CANVAS_W/2 - w/2, y: CANVAS_H/2 - h/2, w, h,
+      rows, cols, cells,
+      borderColor: '#111827', borderWidth: 2,
+      headerFill: '#111827', headerText: '#FFFFFF',
+      cellFill: '#FFFFFF', cellText: '#111827',
+      font: 'Inter, system-ui, sans-serif', fontSize: 18,
+      rotation: 0, visible: true, locked: false, opacity: 1
+    };
+    objects.push(obj); selectObject(obj.id); saveHistory();
+    return;
+  }
+  // Shapes that get a built-in editable "Add text here" placeholder
+  const textShapes = ['rect', 'square', 'roundrect', 'circle'];
+  if (textShapes.includes(type)) {
+    const isSquare = type === 'square' || type === 'circle';
+    const w = isSquare ? 400 : 500;
+    const h = isSquare ? 400 : 300;
+    const childType = type === 'circle' ? 'circle' : 'rect';
+    const radius = type === 'roundrect' ? 48 : 0;
+    const group = {
+      id, type: 'group', shapeKind: type,
+      x: CANVAS_W/2 - w/2, y: CANVAS_H/2 - h/2, w, h,
+      rotation: 0, visible: true, locked: false, radius,
+      children: [
+        { type: childType, x: 0, y: 0, w, h, fill: '#E0F2FE', stroke: '#0EA5E9', strokeWidth: 3, radius },
+        { type: 'text', x: 30, y: 30, w: w - 60, h: h - 60, text: 'Add text here', font: 'Inter, system-ui, sans-serif', size: 36, color: '#0F172A', align: 'center', lineHeight: 1.3, fx: 'normal' }
+      ]
+    };
+    objects.push(group); autoGrowQuoteBox(group); selectObject(id); saveHistory();
+    return;
+  }
+  if (type === 'simple-rect' || type === 'simple-square') {
+    const isSq = type === 'simple-square';
+    const w = isSq ? 400 : 500;
+    const h = isSq ? 400 : 300;
+    const obj = {
+      id, type: 'rect',
+      x: CANVAS_W/2 - w/2, y: CANVAS_H/2 - h/2, w, h,
+      fill: '#2563EB', stroke: null, strokeWidth: 0, radius: 0,
+      rotation: 0, visible: true, locked: false, opacity: 1
+    };
+    objects.push(obj); selectObject(obj.id); saveHistory();
+    return;
+  }
+  let obj = { id, type, x: CANVAS_W/2 - 250, y: CANVAS_H/2 - 125, w: 500, h: 250, fill: '#16A34A', strokeWidth: 6, rotation: 0, visible: true, locked: false, opacity: 1 };
+  if (type === 'line' || type === 'arrow') {
+    obj.h = 40; obj.w = 400;
+  }
+  if (type === 'border') {
+    obj.w = 600; obj.h = 400; obj.fill = null; obj.stroke = '#111827'; obj.strokeWidth = 8; obj.radius = 24;
+  }
+  if (type === 'quote-left' || type === 'quote-right') {
+    obj.type = 'text';
+    obj.w = 220; obj.h = 220;
+    obj.text = type === 'quote-left' ? '\u201C' : '\u201D';
+    obj.size = 220;
+    obj.font = 'Georgia, "Times New Roman", serif';
+    obj.align = 'center';
+    obj.color = '#111827';
+    obj.lineHeight = 1;
+    obj.fx = 'normal';
+  }
+  if (type === 'text') {
+    obj.w = 700; obj.h = 150; obj.text = 'Smart Design Layout Text Node'; obj.size = 48; obj.font = 'Impact, Charcoal, sans-serif'; obj.align = 'center'; obj.color = '#111827'; obj.lineHeight = 1.3; obj.fx = 'normal';
+  }
+  objects.push(obj); selectObject(obj.id); saveHistory();
+}
+
+function injectQuote(idx) {
+  const style = quotePresets[idx];
+  const id = objectIdCounter++;
+  const group = {
+    id, type: 'group', x: CANVAS_W/2 - 400, y: CANVAS_H/2 - 175, w: 800, h: 350, rotation: 0, visible: true, locked: false,
+    children: [
+      { type: 'rect', x: 0, y: 0, w: 800, h: 350, fill: style.bg },
+      { type: 'text', x: 40, y: 40, w: 720, h: 270, text: '“Premium aesthetic layout component designed beautifully.”', font: style.font, size: 42, color: style.text, align: 'center', bold: style.style==='bold', lineHeight: 1.3, fx: style.fx }
+    ]
+  };
+  objects.push(group); autoGrowQuoteBox(group); selectObject(id); saveHistory();
+}
+
+function alignObjects(alignment) {
+  if (!selectedObj) return;
+  if (alignment === 'left') selectedObj.x = 0;
+  if (alignment === 'center') selectedObj.x = CANVAS_W/2 - selectedObj.w/2;
+  if (alignment === 'right') selectedObj.x = CANVAS_W - selectedObj.w;
+  if (alignment === 'top') selectedObj.y = 0;
+  if (alignment === 'middle') selectedObj.y = CANVAS_H/2 - selectedObj.h/2;
+  if (alignment === 'bottom') selectedObj.y = CANVAS_H - selectedObj.h;
+  saveHistory(); render(); updateProperties(selectedObj);
+}
+
+function handleCanvasDoubleClick(e) {
+  const pos = getMousePos(e);
+  let hit = null;
+  for (let i = objects.length - 1; i >= 0; i--) {
+    if (hitTest(pos, objects[i])) {
+      // Auto-unlock so double-click always edits — no more accidental lock-outs
+      if (objects[i].locked) objects[i].locked = false;
+      hit = objects[i]; break;
+    }
+  }
+  if (!hit) return;
+  selectObject(hit.id);
+  const textTarget = hit.type === 'text' ? hit : (hit.type === 'group' ? hit.children.find(c => c.text !== undefined) : null);
+  if (!textTarget) return;
+  openInlineTextEditor(hit, textTarget);
+}
+
+function openInlineTextEditor(hit, textTarget) {
+  // Remove any previous editor
+  const old = document.getElementById('smadxInlineEditor');
+  if (old) old.remove();
+
+  const rect = canvas.getBoundingClientRect();
+  const scale = DISPLAY_SCALE * ZOOM_LEVEL;
+  const absX = (hit.type === 'group' ? hit.x + (textTarget.x||0) : hit.x);
+  const absY = (hit.type === 'group' ? hit.y + (textTarget.y||0) : hit.y);
+  const absW = (textTarget.w || hit.w);
+  const absH = (textTarget.h || hit.h);
+
+  const wrap = document.createElement('div');
+  wrap.id = 'smadxInlineEditor';
+  wrap.style.cssText = `position:fixed; z-index:99999; left:${rect.left + absX*scale}px; top:${rect.top + absY*scale}px; width:${Math.max(220, absW*scale)}px;`;
+
+  const ta = document.createElement('textarea');
+  ta.value = textTarget.text || '';
+  ta.style.cssText = `width:100%; min-height:${Math.max(80, absH*scale)}px; padding:10px; border:3px solid #3B82F6; border-radius:10px; box-shadow:0 12px 40px rgba(0,0,0,0.35); font-family:${textTarget.font || 'sans-serif'}; font-size:16px; line-height:1.4; background:#ffffff; color:#111827; resize:both; outline:none;`;
+
+  const bar = document.createElement('div');
+  bar.style.cssText = 'display:flex; gap:6px; margin-top:6px; justify-content:flex-end;';
+  const save = document.createElement('button');
+  save.textContent = '✅ Save';
+  save.style.cssText = 'background:#16A34A; color:#fff; border:none; padding:6px 12px; border-radius:6px; font-weight:700; cursor:pointer;';
+  const cancel = document.createElement('button');
+  cancel.textContent = '✖ Cancel';
+  cancel.style.cssText = 'background:#DC2626; color:#fff; border:none; padding:6px 12px; border-radius:6px; font-weight:700; cursor:pointer;';
+  bar.appendChild(save); bar.appendChild(cancel);
+  wrap.appendChild(ta); wrap.appendChild(bar);
+  document.body.appendChild(wrap);
+  ta.focus(); ta.select();
+
+  const commit = () => {
+    textTarget.text = ta.value;
+    if (hit.type === 'group') autoGrowQuoteBox(hit);
+    wrap.remove();
+    render(); updateProperties(hit); updateLayers(); saveHistory(); saveSessionToStorage();
+  };
+  save.onclick = commit;
+  cancel.onclick = () => wrap.remove();
+  ta.addEventListener('keydown', (ev) => {
+    if (ev.key === 'Escape') { ev.preventDefault(); wrap.remove(); }
+    if (ev.key === 'Enter' && (ev.ctrlKey || ev.metaKey)) { ev.preventDefault(); commit(); }
+  });
+}
+
+
+
+function drawStar(cx, cy, spikes, outerRadius, innerRadius, color) {
+  ctx.fillStyle = color; ctx.beginPath(); let rot = Math.PI/2*3; let step = Math.PI/spikes;
+  ctx.moveTo(cx, cy - outerRadius);
+  for(let i=0; i<spikes; i++) {
+    ctx.lineTo(cx+Math.cos(rot)*outerRadius, cy+Math.sin(rot)*outerRadius); rot+=step;
+    ctx.lineTo(cx+Math.cos(rot)*innerRadius, cy+Math.sin(rot)*innerRadius); rot+=step;
+  }
+  ctx.closePath(); ctx.fill();
+}
+
+function drawHeart(x, y, w, h, color) {
+  ctx.fillStyle = color; ctx.beginPath(); ctx.moveTo(x+w/2, y+h*0.3);
+  ctx.bezierCurveTo(x+w/2, y, x, y, x, y+h*0.3); ctx.bezierCurveTo(x, y+h*0.65, x+w/2, y+h, x+w/2, y+h);
+  ctx.bezierCurveTo(x+w/2, y+h, x+w, y+h*0.65, x+w, y+h*0.3); ctx.bezierCurveTo(x+w, y, x+w/2, y, x+w/2, y+h*0.3);
+  ctx.fill();
+}
+
+function drawSafeZoneGuides() {
+  const p = safeZones[currentPlatform] || {top:0, bottom:0, left:0, right:0};
+  ctx.save(); ctx.strokeStyle = 'rgba(220, 38, 38, 0.6)'; ctx.lineWidth = 4; ctx.setLineDash([12, 8]);
+  ctx.strokeRect(p.left, p.top, CANVAS_W - p.left - p.right, CANVAS_H - p.top - p.bottom); ctx.restore();
+}
+
+function hitTest(pos, obj) {
+  const lx = pos.x - obj.x; const ly = pos.y - obj.y;
+  return lx >= 0 && lx <= obj.w && ly >= 0 && ly <= obj.h;
+}
+
+function getMousePos(e) {
+  const rect = canvas.getBoundingClientRect();
+  return { x: (e.clientX - rect.left) / (DISPLAY_SCALE * ZOOM_LEVEL), y: (e.clientY - rect.top) / (DISPLAY_SCALE * ZOOM_LEVEL) };
+}
+
+function saveHistory() {
+  if (historyStep < history.length - 1) history = history.slice(0, historyStep + 1);
+  history.push(JSON.stringify({
+    objects: objects.map(o => o.type === 'image' ? { ...o, img: null } : o),
+    bgX, bgY, bgWidth, bgHeight, bgLocked
+  })); 
+  historyStep++;
+  
+  // Continuous localized autosave loop synchronization
+  saveSessionToStorage();
+}
+
+function undo() {
+  if (historyStep > 0) { 
+    historyStep--; 
+    const stepData = JSON.parse(history[historyStep]);
+    objects = stepData.objects.map((o, idx) => {
+      if (o.type === 'image') {
+        const original = objects.find(orig => orig.id === o.id);
+        if (original) o.img = original.img;
+      }
+      return o;
+    });
+    bgX = stepData.bgX; bgY = stepData.bgY; bgWidth = stepData.bgWidth; bgHeight = stepData.bgHeight;
+    bgLocked = stepData.bgLocked || false;
+    selectedObj = null; selectedWallpaper = false; render(); updateProperties(null); updateLayers(); saveSessionToStorage();
+  }
+}
+
+function redo() {
+  if (historyStep < history.length - 1) { 
+    historyStep++; 
+    const stepData = JSON.parse(history[historyStep]);
+    objects = stepData.objects.map((o, idx) => {
+      if (o.type === 'image') {
+        const original = objects.find(orig => orig.id === o.id);
+        if (original) o.img = original.img;
+      }
+      return o;
+    });
+    bgX = stepData.bgX; bgY = stepData.bgY; bgWidth = stepData.bgWidth; bgHeight = stepData.bgHeight;
+    bgLocked = stepData.bgLocked || false;
+    selectedObj = null; selectedWallpaper = false; render(); updateProperties(null); updateLayers(); saveSessionToStorage();
+  }
+}
+
+function attachEventListeners() {
+  canvas.addEventListener('mousedown', handleMouseDown);
+  canvas.addEventListener('mousemove', handleMouseMove);
+  window.addEventListener('mouseup', handleMouseUp);
+  canvas.addEventListener('dblclick', handleCanvasDoubleClick);
+  window.addEventListener('resize', adjustScale);
+
+
+  
+  document.getElementById('bgUpload').onchange = (e) => {
+    const reader = new FileReader();
+    reader.onload = (ev) => { const img = new Image(); img.onload = () => { 
+      bgImage = img; 
+      bgWidth = 0; // Trigger auto-fitting in reset bounds helper
+      resetWallpaperBounds();
+    }; img.src = ev.target.result; };
+    if(e.target.files[0]) reader.readAsDataURL(e.target.files[0]);
+  };
+  
+  document.getElementById('logoUpload').onchange = (e) => {
+    Array.from(e.target.files).forEach(file => {
+      const reader = new FileReader();
+      reader.onload = (ev) => { const img = new Image(); img.onload = () => {
+        const id = objectIdCounter++;
+        const targetWidth = 300;
+        const imgRatio = img.width / img.height;
+        const calculatedHeight = targetWidth / imgRatio;
+        
+        objects.push({ 
+          id, type: 'image', img, imgData: ev.target.result,
+          x: CANVAS_W/2 - targetWidth/2, 
+          y: CANVAS_H/2 - calculatedHeight/2, 
+          w: targetWidth, h: calculatedHeight, 
+          ratio: imgRatio, rotation: 0, visible: true, locked: false 
+        });
+        selectObject(id); saveHistory();
+      }; img.src = ev.target.result; };
+      reader.readAsDataURL(file);
+    });
+  };
+  
+  document.querySelectorAll('[data-shape]').forEach(b => b.onclick = () => createShape(b.dataset.shape));
+  document.querySelectorAll('[data-align]').forEach(b => b.onclick = () => alignObjects(b.dataset.align));
+  
+  document.getElementById('addTextBtn').onclick = () => createShape('text');
+  document.getElementById('undoBtn').onclick = undo;
+  document.getElementById('redoBtn').onclick = redo;
+  document.getElementById('safeZoneToggle').onchange = (e) => { showSafeZone = e.target.checked; render(); };
+  
+  document.getElementById('zoomInBtn').onclick = () => { ZOOM_LEVEL = Math.min(3.0, ZOOM_LEVEL + 0.15); updateViewScale(); };
+  document.getElementById('zoomOutBtn').onclick = () => { ZOOM_LEVEL = Math.max(0.3, ZOOM_LEVEL - 0.15); updateViewScale(); };
+  
+  document.getElementById('resetBtn').onclick = () => {
+    if(confirm("Clear layers?")) { 
+      objects = []; selectedObj = null; bgImage = null; bgX=0; bgY=0; bgWidth=0; bgHeight=0; bgLocked=false; selectedWallpaper=false;
+      localStorage.removeItem("smadx_session_autosave");
+      render(); updateProperties(null); updateLayers(); saveHistory(); 
+    }
+  };
+  
+  document.getElementById('exportBtn').onclick = () => {
+    const temp = selectedObj; const tempW = selectedWallpaper; selectedObj = null; selectedWallpaper = false; render();
+    const link = document.createElement('a');
+    link.download = `SmartDesign-${Date.now()}.png`;
+    link.href = canvas.toDataURL('image/png', 1.0);
+    link.click(); selectedObj = temp; selectedWallpaper = tempW; render();
+  };
+}
+
+
+
+// ============ TRANSFORM: rotate / flip / crop ============
+window.rotateSelected = (val) => {
+  if (!selectedObj) return;
+  if (val === 'reset') { selectedObj.rotation = 0; }
+  else { selectedObj.rotation = (selectedObj.rotation || 0) + (val * Math.PI / 180); }
+  render(); updateProperties(selectedObj); saveHistory(); saveSessionToStorage();
+};
+window.setRotationDeg = (deg) => {
+  if (!selectedObj) return;
+  const d = parseFloat(deg) || 0;
+  selectedObj.rotation = d * Math.PI / 180;
+  render(); saveSessionToStorage();
+};
+window.flipSelected = (axis) => {
+  if (!selectedObj) return;
+  if (axis === 'x') selectedObj.flipX = !selectedObj.flipX;
+  if (axis === 'y') selectedObj.flipY = !selectedObj.flipY;
+  render(); updateProperties(selectedObj); saveHistory(); saveSessionToStorage();
+};
+window.setCropSide = (side, pct) => {
+  if (!selectedObj || selectedObj.type !== 'image') return;
+  if (!selectedObj.crop) selectedObj.crop = { left:0, top:0, right:0, bottom:0 };
+  let v = Math.max(0, Math.min(0.95, (parseFloat(pct)||0) / 100));
+  selectedObj.crop[side] = v;
+  render(); saveHistory(); saveSessionToStorage();
+};
+window.resetCrop = () => {
+  if (!selectedObj) return;
+  selectedObj.crop = null;
+  render(); updateProperties(selectedObj); saveHistory(); saveSessionToStorage();
+};
+
+// ============ MULTI-SELECT LOCK/UNLOCK ============
+window.toggleMultiSelect = (id, checked) => {
+  if (checked) multiSelectIds.add(id); else multiSelectIds.delete(id);
+};
+window.toggleCheckAll = () => {
+  if (multiSelectIds.size === objects.length && objects.length > 0) {
+    multiSelectIds.clear();
+  } else {
+    multiSelectIds = new Set(objects.map(o => o.id));
+  }
+  updateLayers();
+};
+window.bulkLock = (lockState) => {
+  const targets = multiSelectIds.size > 0
+    ? objects.filter(o => multiSelectIds.has(o.id))
+    : objects;
+  if (targets.length === 0) return;
+  targets.forEach(o => { o.locked = lockState; });
+  if (lockState && selectedObj && targets.some(t => t.id === selectedObj.id)) selectedObj = null;
+  updateLayers(); render(); saveHistory(); saveSessionToStorage();
+};
+window.bulkDelete = () => {
+  if (multiSelectIds.size === 0) { alert('Check some layers first.'); return; }
+  if (!confirm('Delete ' + multiSelectIds.size + ' checked layer(s)?')) return;
+  objects = objects.filter(o => !multiSelectIds.has(o.id));
+  if (selectedObj && multiSelectIds.has(selectedObj.id)) selectedObj = null;
+  multiSelectIds.clear();
+  updateLayers(); render(); updateProperties(null); saveHistory(); saveSessionToStorage();
+};
+
+// ============ NEXT ELEMENTS (persistent reusable library) ============
+const NEXT_KEY = 'smadx_next_elements_v1';
+function loadNextElements() {
+  try { return JSON.parse(localStorage.getItem(NEXT_KEY) || '[]'); } catch(e) { return []; }
+}
+function persistNextElements(arr) {
+  try { localStorage.setItem(NEXT_KEY, JSON.stringify(arr)); }
+  catch(e) { alert('Storage full — remove some Next Elements first.'); }
+}
+function serializeObjectForLibrary(obj) {
+  // strip live Image refs, keep base64 imgData so it works offline forever
+  const clone = JSON.parse(JSON.stringify(obj, (k, v) => k === 'img' ? null : v));
+  return clone;
+}
+window.saveSelectedAsNextElement = () => {
+  if (!selectedObj) { alert('Select an element on the canvas first.'); return; }
+  const label = prompt('Name this Next Element:', selectedObj.type + ' ' + Date.now());
+  if (!label) return;
+  const lib = loadNextElements();
+  lib.push({
+    id: 'ne_' + Date.now() + '_' + Math.random().toString(36).slice(2,7),
+    label,
+    savedAt: new Date().toISOString(),
+    data: serializeObjectForLibrary(selectedObj)
+  });
+  persistNextElements(lib);
+  renderNextElements();
+};
+window.insertNextElement = (id) => {
+  const lib = loadNextElements();
+  const entry = lib.find(e => e.id === id);
+  if (!entry) return;
+  const raw = JSON.parse(JSON.stringify(entry.data));
+  const newId = objectIdCounter++;
+  raw.id = newId;
+  raw.locked = false;
+  // offset so it doesn't overlap perfectly
+  raw.x = (raw.x || 0) + 40;
+  raw.y = (raw.y || 0) + 40;
+  if (raw.type === 'image' && raw.imgData) {
+    const img = new Image();
+    img.onload = () => {
+      raw.img = img;
+      objects.push(raw);
+      selectObject(newId); saveHistory(); saveSessionToStorage();
+    };
+    img.src = raw.imgData;
+  } else {
+    // regenerate child ids for groups
+    if (raw.children) raw.children.forEach(c => { c.id = objectIdCounter++; });
+    objects.push(raw);
+    selectObject(newId); saveHistory(); saveSessionToStorage();
+  }
+};
+window.deleteNextElement = (id) => {
+  if (!confirm('Remove this Next Element from your library?')) return;
+  const lib = loadNextElements().filter(e => e.id !== id);
+  persistNextElements(lib);
+  renderNextElements();
+};
+window.renameNextElement = (id) => {
+  const lib = loadNextElements();
+  const entry = lib.find(e => e.id === id);
+  if (!entry) return;
+  const name = prompt('Rename:', entry.label);
+  if (!name) return;
+  entry.label = name;
+  persistNextElements(lib);
+  renderNextElements();
+};
+function renderNextElements() {
+  const list = document.getElementById('nextElementsList');
+  if (!list) return;
+  const lib = loadNextElements();
+  if (lib.length === 0) {
+    list.innerHTML = '<div style="font-size:11px; color:var(--gray-600); text-align:center; padding:6px; border:1px dashed var(--gray-300); border-radius:6px;">No saved Next Elements yet.</div>';
+    return;
+  }
+  list.innerHTML = lib.map(e => {
+    const icon = e.data.type === 'text' ? '📝' : e.data.type === 'group' ? '💬' : e.data.type === 'image' ? '🖼️' : '📦';
+    const safeLabel = (e.label || '').replace(/</g, '&lt;');
+    return `
+      <div style="display:flex; align-items:center; gap:4px; padding:6px; border:1px solid var(--gray-200); border-radius:6px; background:white;">
+        <div style="flex:1; font-size:12px; font-weight:600; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;" title="${safeLabel}">${icon} ${safeLabel}</div>
+        <button class="icon-btn" onclick="insertNextElement('${e.id}')" title="Insert onto canvas">➕</button>
+        <button class="icon-btn" onclick="renameNextElement('${e.id}')" title="Rename">✏️</button>
+        <button class="icon-btn" onclick="deleteNextElement('${e.id}')" title="Delete">🗑️</button>
+      </div>
+    `;
+  }).join('');
+}
+
+
+// ============ DUPLICATE / OPACITY / TOGGLES / CLIPBOARD / KEYBOARD ============
+window.duplicateSelected = () => {
+  if (!selectedObj) { alert('Select an element to duplicate.'); return; }
+  const clone = JSON.parse(JSON.stringify(selectedObj, (k, v) => k === 'img' ? null : v));
+  clone.id = objectIdCounter++;
+  clone.x = (clone.x || 0) + 30;
+  clone.y = (clone.y || 0) + 30;
+  clone.locked = false;
+  if (clone.type === 'image' && selectedObj.imgData) {
+    const img = new Image();
+    img.onload = () => { clone.img = img; objects.push(clone); selectObject(clone.id); saveHistory(); saveSessionToStorage(); };
+    img.src = selectedObj.imgData;
+  } else {
+    if (clone.children) clone.children.forEach(c => { c.id = objectIdCounter++; });
+    objects.push(clone); selectObject(clone.id); saveHistory(); saveSessionToStorage();
+  }
+};
+
+window.setOpacityPct = (pct) => {
+  if (!selectedObj) return;
+  const v = Math.max(0, Math.min(100, parseFloat(pct) || 0));
+  selectedObj.opacity = v / 100;
+  render(); saveSessionToStorage();
+};
+
+window.toggleTextProp = (prop) => {
+  if (!selectedObj) return;
+  const target = selectedObj.type === 'text' ? selectedObj : (selectedObj.children ? selectedObj.children.find(c => c.text !== undefined) : null);
+  if (!target) return;
+  target[prop] = !target[prop];
+  render(); saveHistory(); updateProperties(selectedObj);
+};
+
+window.setValign = (val) => {
+  if (!selectedObj) return;
+  const target = selectedObj.type === 'text' ? selectedObj : (selectedObj.children ? selectedObj.children.find(c => c.text !== undefined) : null);
+  if (!target) return;
+  target.valign = val;
+  render(); saveHistory(); updateProperties(selectedObj);
+};
+
+window.centerTextInBox = () => {
+  if (!selectedObj) return;
+  const target = selectedObj.type === 'text' ? selectedObj : (selectedObj.children ? selectedObj.children.find(c => c.text !== undefined) : null);
+  if (!target) return;
+  target.align = 'center';
+  target.valign = 'middle';
+  render(); saveHistory(); updateProperties(selectedObj);
+};
+
+window.applyTextCase = (mode) => {
+  if (!selectedObj) return;
+  const target = selectedObj.type === 'text' ? selectedObj : (selectedObj.children ? selectedObj.children.find(c => c.text !== undefined) : null);
+  if (!target || typeof target.text !== 'string') return;
+  const txt = target.text;
+  if (mode === 'upper') target.text = txt.toUpperCase();
+  else if (mode === 'lower') target.text = txt.toLowerCase().replace(/(^\s*|[.!?]\s+)([a-z])/g, (m,p,c) => p + c.toUpperCase());
+  else if (mode === 'title') target.text = txt.toLowerCase().replace(/\b\w/g, c => c.toUpperCase());
+  else if (mode === 'sentence') target.text = txt.toLowerCase().replace(/(^\s*|[.!?]\s+)([a-z])/g, (m,p,c) => p + c.toUpperCase());
+  // Clear any stale per-letter color map since indices may shift
+  target.charColors = null;
+  render(); saveHistory(); updateProperties(selectedObj);
+};
+
+window.toggleCropMode = () => {
+  if (!selectedObj || selectedObj.type !== 'image') { cropMode = false; return; }
+  cropMode = !cropMode;
+  render(); updateProperties(selectedObj);
+};
+
+window.toggleAlign = (val) => {
+  if (!selectedObj) return;
+  const target = selectedObj.type === 'text' ? selectedObj : (selectedObj.children ? selectedObj.children.find(c => c.text !== undefined) : null);
+  if (!target) return;
+  // Re-click same value clears alignment back to left (default), true toggle behavior.
+  target.align = (target.align === val) ? 'left' : val;
+  render(); saveHistory(); updateProperties(selectedObj);
+};
+
+window.applyColorToSelectedLetters = () => {
+  if (!selectedObj) return;
+  const ta = document.getElementById('sideLiveEditor');
+  const picker = document.getElementById('letterColorPicker');
+  if (!ta || !picker) return;
+  const start = ta.selectionStart, end = ta.selectionEnd;
+  if (start === end) { alert('Highlight one or more letters in the preview box first.'); return; }
+  const target = selectedObj.type === 'text' ? selectedObj : (selectedObj.children ? selectedObj.children.find(c => c.text !== undefined) : null);
+  if (!target) return;
+  if (!target.charColors) target.charColors = {};
+  const color = picker.value;
+  for (let i = start; i < end; i++) target.charColors[i] = color;
+  render(); saveHistory(); saveSessionToStorage();
+};
+
+window.clearLetterColors = () => {
+  if (!selectedObj) return;
+  const target = selectedObj.type === 'text' ? selectedObj : (selectedObj.children ? selectedObj.children.find(c => c.text !== undefined) : null);
+  if (!target) return;
+  target.charColors = null;
+  render(); saveHistory(); updateProperties(selectedObj);
+};
+
+// Internal clipboard
+let smadxClipboard = null;
+
+function isTypingContext(el) {
+  if (!el) return false;
+  const tag = (el.tagName || '').toUpperCase();
+  return tag === 'INPUT' || tag === 'TEXTAREA' || el.isContentEditable;
+}
+
+document.addEventListener('keydown', (e) => {
+  if (isTypingContext(document.activeElement)) return;
+  const meta = e.ctrlKey || e.metaKey;
+  // Delete / Backspace
+  if ((e.key === 'Delete' || e.key === 'Backspace') && selectedObj) {
+    e.preventDefault();
+    window.deleteObject(selectedObj.id);
+    return;
+  }
+  // Ctrl+D duplicate
+  if (meta && (e.key === 'd' || e.key === 'D')) {
+    e.preventDefault();
+    window.duplicateSelected();
+    return;
+  }
+  // Ctrl+C copy
+  if (meta && (e.key === 'c' || e.key === 'C')) {
+    if (!selectedObj) return;
+    e.preventDefault();
+    smadxClipboard = {
+      obj: JSON.parse(JSON.stringify(selectedObj, (k, v) => k === 'img' ? null : v)),
+      imgData: selectedObj.imgData || null
+    };
+    return;
+  }
+  // Ctrl+V paste
+  if (meta && (e.key === 'v' || e.key === 'V')) {
+    if (!smadxClipboard) return;
+    e.preventDefault();
+    const clone = JSON.parse(JSON.stringify(smadxClipboard.obj));
+    clone.id = objectIdCounter++;
+    clone.x = (clone.x || 0) + 40;
+    clone.y = (clone.y || 0) + 40;
+    clone.locked = false;
+    if (clone.type === 'image' && smadxClipboard.imgData) {
+      const img = new Image();
+      img.onload = () => { clone.img = img; objects.push(clone); selectObject(clone.id); saveHistory(); saveSessionToStorage(); };
+      img.src = smadxClipboard.imgData;
+    } else {
+      if (clone.children) clone.children.forEach(c => { c.id = objectIdCounter++; });
+      objects.push(clone); selectObject(clone.id); saveHistory(); saveSessionToStorage();
+    }
+  }
+});
+
+// ============ Next Elements: IndexedDB-backed large storage (falls back to localStorage) ============
+const NEXT_DB_NAME = 'smadx_next_elements_db';
+const NEXT_DB_STORE = 'items';
+let _neDb = null;
+function neOpenDb() {
+  return new Promise((resolve, reject) => {
+    if (_neDb) return resolve(_neDb);
+    if (!window.indexedDB) return reject(new Error('IndexedDB unavailable'));
+    const req = indexedDB.open(NEXT_DB_NAME, 1);
+    req.onupgradeneeded = () => {
+      const db = req.result;
+      if (!db.objectStoreNames.contains(NEXT_DB_STORE)) db.createObjectStore(NEXT_DB_STORE, { keyPath: 'id' });
+    };
+    req.onsuccess = () => { _neDb = req.result; resolve(_neDb); };
+    req.onerror = () => reject(req.error);
+  });
+}
+async function neAll() {
+  try {
+    const db = await neOpenDb();
+    return await new Promise((res, rej) => {
+      const tx = db.transaction(NEXT_DB_STORE, 'readonly');
+      const store = tx.objectStore(NEXT_DB_STORE);
+      const req = store.getAll();
+      req.onsuccess = () => res(req.result || []);
+      req.onerror = () => rej(req.error);
+    });
+  } catch(e) {
+    try { return JSON.parse(localStorage.getItem(NEXT_KEY) || '[]'); } catch(_) { return []; }
+  }
+}
+async function nePut(entry) {
+  try {
+    const db = await neOpenDb();
+    return await new Promise((res, rej) => {
+      const tx = db.transaction(NEXT_DB_STORE, 'readwrite');
+      tx.objectStore(NEXT_DB_STORE).put(entry);
+      tx.oncomplete = () => res(); tx.onerror = () => rej(tx.error);
+    });
+  } catch(e) {
+    const arr = await neAll(); const i = arr.findIndex(x => x.id === entry.id);
+    if (i >= 0) arr[i] = entry; else arr.push(entry);
+    try { localStorage.setItem(NEXT_KEY, JSON.stringify(arr)); } catch(_) { alert('Storage full.'); }
+  }
+}
+async function neDelete(id) {
+  try {
+    const db = await neOpenDb();
+    return await new Promise((res, rej) => {
+      const tx = db.transaction(NEXT_DB_STORE, 'readwrite');
+      tx.objectStore(NEXT_DB_STORE).delete(id);
+      tx.oncomplete = () => res(); tx.onerror = () => rej(tx.error);
+    });
+  } catch(e) {
+    const arr = (await neAll()).filter(x => x.id !== id);
+    try { localStorage.setItem(NEXT_KEY, JSON.stringify(arr)); } catch(_) {}
+  }
+}
+
+// One-time migration from localStorage → IndexedDB
+async function migrateNextElementsToIDB() {
+  try {
+    const legacy = JSON.parse(localStorage.getItem(NEXT_KEY) || '[]');
+    if (!legacy.length) return;
+    const existing = await neAll();
+    if (existing.length) return;
+    for (const e of legacy) await nePut(e);
+  } catch(_) {}
+}
+
+// Override the previously-defined localStorage-backed API with IDB versions.
+window.saveSelectedAsNextElement = async () => {
+  if (!selectedObj) { alert('Select an element on the canvas first.'); return; }
+  const label = prompt('Name this Next Element:', selectedObj.type + ' ' + Date.now());
+  if (!label) return;
+  const entry = {
+    id: 'ne_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7),
+    label, savedAt: new Date().toISOString(),
+    data: serializeObjectForLibrary(selectedObj)
+  };
+  await nePut(entry);
+  renderNextElements();
+};
+window.insertNextElement = async (id) => {
+  const all = await neAll();
+  const entry = all.find(e => e.id === id);
+  if (!entry) return;
+  const raw = JSON.parse(JSON.stringify(entry.data));
+  const newId = objectIdCounter++;
+  raw.id = newId; raw.locked = false;
+  raw.x = (raw.x || 0) + 40; raw.y = (raw.y || 0) + 40;
+  if (raw.type === 'image' && raw.imgData) {
+    const img = new Image();
+    img.onload = () => { raw.img = img; objects.push(raw); selectObject(newId); saveHistory(); saveSessionToStorage(); };
+    img.src = raw.imgData;
+  } else {
+    if (raw.children) raw.children.forEach(c => { c.id = objectIdCounter++; });
+    objects.push(raw); selectObject(newId); saveHistory(); saveSessionToStorage();
+  }
+};
+window.deleteNextElement = async (id) => {
+  if (!confirm('Remove this Next Element from your library?')) return;
+  await neDelete(id); renderNextElements();
+};
+window.renameNextElement = async (id) => {
+  const all = await neAll();
+  const entry = all.find(e => e.id === id);
+  if (!entry) return;
+  const name = prompt('Rename:', entry.label);
+  if (!name) return;
+  entry.label = name;
+  await nePut(entry); renderNextElements();
+};
+async function renderNextElements() {
+  const list = document.getElementById('nextElementsList');
+  if (!list) return;
+  const lib = await neAll();
+  if (lib.length === 0) {
+    list.innerHTML = '<div style="font-size:11px; color:var(--gray-600); text-align:center; padding:6px; border:1px dashed var(--gray-300); border-radius:6px;">No saved Next Elements yet.</div>';
+    return;
+  }
+  list.innerHTML = lib.map(e => {
+    const icon = e.data.type === 'text' ? '📝' : e.data.type === 'group' ? '💬' : e.data.type === 'image' ? '🖼️' : '📦';
+    const safeLabel = (e.label || '').replace(/</g, '&lt;');
+    return `
+      <div style="display:flex; align-items:center; gap:4px; padding:6px; border:1px solid var(--gray-200); border-radius:6px; background:white;">
+        <div style="flex:1; font-size:12px; font-weight:600; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;" title="${safeLabel}">${icon} ${safeLabel}</div>
+        <button class="icon-btn" onclick="insertNextElement('${e.id}')" title="Insert onto canvas">➕</button>
+        <button class="icon-btn" onclick="renameNextElement('${e.id}')" title="Rename">✏️</button>
+        <button class="icon-btn" onclick="deleteNextElement('${e.id}')" title="Delete">🗑️</button>
+      </div>
+    `;
+  }).join('');
+}
+
+// ============ EYEDROPPER / UNGROUP / COLOR HISTORY ============
+
+// Eyedropper — uses the browser EyeDropper API (Chrome/Edge). Falls back to prompt.
+window.pickColorInto = async function(btn, apply) {
+  try {
+    if (typeof window.EyeDropper === 'function') {
+      const ed = new EyeDropper();
+      const res = await ed.open();
+      const hex = res.sRGBHex;
+      apply(hex);
+      trackColor(hex);
+    } else {
+      const hex = prompt('Eyedropper not supported in this browser. Enter a hex color (e.g. #ff3355):', '#ff3355');
+      if (hex) { apply(hex); trackColor(hex); }
+    }
+  } catch (e) { /* user cancelled */ }
+};
+
+// Ungroup — explode a group into fully independent, individually-editable objects.
+window.ungroupSelected = function() {
+  if (!selectedObj || selectedObj.type !== 'group' || !Array.isArray(selectedObj.children)) {
+    alert('Select a group first.'); return;
+  }
+  const g = selectedObj;
+  const idx = objects.findIndex(o => o.id === g.id);
+  const freed = g.children.map(c => {
+    const clone = JSON.parse(JSON.stringify(c));
+    clone.id = objectIdCounter++;
+    clone.x = (g.x || 0) + (c.x || 0);
+    clone.y = (g.y || 0) + (c.y || 0);
+    clone.visible = true;
+    clone.locked = false;
+    clone.opacity = (typeof g.opacity === 'number') ? g.opacity : 1;
+    return clone;
+  });
+  objects.splice(idx, 1, ...freed);
+  selectedObj = freed[freed.length - 1] || null;
+  updateLayers(); render(); updateProperties(selectedObj); saveHistory(); saveSessionToStorage();
+};
+
+// ============ USED COLOR HISTORY ============
+const COLOR_HIST_KEY = 'smadx_color_history_v1';
+const COLOR_HIST_MAX = 28;
+let _lastFocusedColorInput = null;
+
+function loadColorHistory() {
+  try { return JSON.parse(localStorage.getItem(COLOR_HIST_KEY) || '[]'); } catch(e) { return []; }
+}
+function saveColorHistory(arr) {
+  try { localStorage.setItem(COLOR_HIST_KEY, JSON.stringify(arr.slice(0, COLOR_HIST_MAX))); } catch(e) {}
+}
+function trackColor(hex) {
+  if (!hex || typeof hex !== 'string') return;
+  hex = hex.toLowerCase();
+  if (!/^#[0-9a-f]{6}$/.test(hex)) return;
+  let arr = loadColorHistory().filter(c => c !== hex);
+  arr.unshift(hex);
+  saveColorHistory(arr);
+  renderColorHistory();
+}
+window.applyHistoryColor = function(hex) {
+  trackColor(hex);
+  // Try to copy hex to clipboard for convenience
+  try { navigator.clipboard && navigator.clipboard.writeText(hex); } catch(e) {}
+  // If a color input was recently focused, set its value + fire input event
+  const tgt = _lastFocusedColorInput;
+  if (tgt && document.body.contains(tgt)) {
+    tgt.value = hex;
+    tgt.dispatchEvent(new Event('input', { bubbles: true }));
+    tgt.dispatchEvent(new Event('change', { bubbles: true }));
+    return;
+  }
+  // Otherwise apply as a fill/color on selected object
+  if (selectedObj) {
+    if (selectedObj.type === 'text' || (selectedObj.type === 'group' && selectedObj.children)) {
+      window.updateTextProp('color', hex);
+    } else {
+      window.updateSelectedProp('fill', hex);
+    }
+  }
+};
+window.clearColorHistory = function() {
+  if (!confirm('Clear color history?')) return;
+  saveColorHistory([]); renderColorHistory();
+};
+function ensureColorHistoryPanel() {
+  let host = document.getElementById('colorHistoryPanel');
+  if (host) return host;
+  const anchor = document.getElementById('propertiesPanel');
+  if (!anchor) return null;
+  host = document.createElement('div');
+  host.id = 'colorHistoryPanel';
+  host.style.cssText = 'margin:8px 0; padding:8px; background:#fff; border:1px solid var(--gray-200); border-radius:8px;';
+  anchor.parentNode.insertBefore(host, anchor);
+  return host;
+}
+function renderColorHistory() {
+  const host = ensureColorHistoryPanel(); if (!host) return;
+  const arr = loadColorHistory();
+  const swatches = arr.map(c => `<button title="${c} — click to apply" onclick="applyHistoryColor('${c}')" style="width:22px; height:22px; border-radius:5px; border:1px solid rgba(0,0,0,0.15); cursor:pointer; padding:0; background:${c};"></button>`).join('');
+  host.innerHTML = `
+    <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:6px;">
+      <span class="property-label" style="color:#334155; font-weight:800; margin:0;">🎨 USED COLOR HISTORY</span>
+      <button class="icon-btn" title="Clear history" onclick="clearColorHistory()">🗑️</button>
+    </div>
+    <div style="font-size:10px; color:var(--gray-600); margin-bottom:6px;">Click a swatch to apply it to the last-used color field (or selected element).</div>
+    <div style="display:flex; flex-wrap:wrap; gap:4px;">
+      ${arr.length ? swatches : '<span style="font-size:11px; color:var(--gray-500);">No colors yet — pick any color to start.</span>'}
+    </div>
+  `;
+}
+
+// Track any color input the user interacts with, and record the hex.
+document.addEventListener('focusin', (e) => {
+  if (e.target && e.target.matches && e.target.matches('input[type="color"]')) {
+    _lastFocusedColorInput = e.target;
+  }
+}, true);
+document.addEventListener('input', (e) => {
+  const t = e.target;
+  if (t && t.matches && t.matches('input[type="color"]')) {
+    _lastFocusedColorInput = t;
+    trackColor(t.value);
+  }
+}, true);
+
+const _origInit = init;
+init = function(){
+  _origInit();
+  migrateNextElementsToIDB().then(renderNextElements);
+  renderColorHistory();
+};
+window.onload = init;
+</script>
+</body>
+</html>
