@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SMART DESIGN EXPERTS - SMADX PRO ENGINE</title>
+<title>SMART DESIGN EXPERTS - SMADEX</title>
 <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Allura&family=Great+Vibes&family=Monsieur+La+Doulaise&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Montserrat:wght@400;700;900&family=Anton&family=Oswald:wght@400;700&family=Bebas+Neue&family=Roboto:wght@400;700;900&family=Lato:wght@400;700;900&family=Poppins:wght@400;700;900&family=Raleway:wght@400;700;900&family=Merriweather:wght@400;700;900&family=Lora:wght@400;700&family=Cormorant+Garamond:wght@400;700&family=Bodoni+Moda:wght@400;700&family=EB+Garamond:wght@400;700&family=DM+Serif+Display&family=Abril+Fatface&family=Pacifico&family=Dancing+Script:wght@400;700&family=Sacramento&family=Satisfy&family=Kaushan+Script&family=Caveat:wght@400;700&family=Amatic+SC:wght@400;700&family=Permanent+Marker&family=Bangers&family=Righteous&family=Fredoka:wght@400;700&family=Comfortaa:wght@400;700&family=Quicksand:wght@400;700&family=Nunito:wght@400;700;900&family=Barlow:wght@400;700;900&family=Fjalla+One&family=Archivo+Black&family=Bungee&family=Press+Start+2P&family=VT323&family=Orbitron:wght@400;700;900&family=Rubik+Mono+One&family=Special+Elite&family=Cinzel:wght@400;700;900&family=UnifrakturCook:wght@700&family=Pirata+One&family=Creepster&family=Nosifer&family=Fira+Code:wght@400;700&family=JetBrains+Mono:wght@400;700&family=Source+Code+Pro:wght@400;700&family=Shadows+Into+Light&family=Indie+Flower&family=Homemade+Apple&family=Rock+Salt&display=swap" rel="stylesheet">
 <style>
   * {
@@ -435,10 +435,10 @@
   <header>
     <div class="header-content">
       <div class="logo-area">
-        <div class="logo-badge">SMADX</div>
+        <div class="logo-badge">SMADEX</div>
         <div>
-          <h1 style="font-size:20px;font-weight:800;line-height:1.2;">SMART DESIGN EXPERTS</h1>
-          <p style="font-size:11px;opacity:0.9;">BY - NDAYIKEZE APOLLINAIRE</p>
+          <h1 style="font-size:24px;font-weight:800;line-height:1.2;">SMART DESIGN EXPERTS</h1>
+          <p style="font-size:16px;opacity:0.9;">BY - NDAYIKEZE APOLLINAIRE</p>
         </div>
       </div>
       <div class="header-actions">
@@ -551,8 +551,21 @@
       <div class="sidebar-section">
         <div class="section-title">Element Vector Properties</div>
         <div id="propertiesPanel">
+
+
           <div class="placeholder">Select an element to configure layers.</div>
         </div>
+<div id="smadexWrapPanel" style="display:none;margin-top:14px;padding:12px;border:1px solid #e5e7eb;border-radius:10px;background:#f9fafb;">
+  <div style="font-size:12px;font-weight:800;text-transform:uppercase;color:#4b5563;margin-bottom:8px;">↩ Text Wrapping — like Word</div>
+  <div style="font-size:11px;color:#6b7280;margin-bottom:8px;">Applies to the selected object. Text flows around its true shape. Move it and text reflows live.</div>
+  <div id="smadexWrapModes" style="display:grid;grid-template-columns:1fr 1fr;gap:6px;"></div>
+  <label style="display:block;font-size:12px;font-weight:700;margin:10px 0 4px;">Distance from text: <span id="smadexWrapMarginVal">12</span> px</label>
+  <input id="smadexWrapMargin" type="range" min="0" max="60" value="12" style="width:100%;">
+  <div style="display:flex;gap:6px;margin-top:10px;">
+    <button id="smadexWrapApplyAll" style="flex:1;padding:8px;border:none;border-radius:6px;background:#2563EB;color:#fff;font-weight:700;cursor:pointer;">Apply to all text</button>
+    <button id="smadexWrapClear" style="flex:1;padding:8px;border:1px solid #d1d5db;border-radius:6px;background:#fff;font-weight:700;cursor:pointer;">No wrapping</button>
+  </div>
+</div>
       </div>
       
       <div class="sidebar-section" style="flex:1; overflow-y:auto;">
@@ -847,7 +860,104 @@ function drawTextLayer(cContext, obj, ox, oy) {
     gi = localIdx;
   });
 
+
   const lh = size * (obj.lineHeight || 1.3);
+  // ===== WORD-STYLE TEXT WRAPPING (all objects, true-shape aware) =====
+  // Wrap mode lives on the OBSTACLE (logo/image/shape/icon...). A text object's
+  // own wrapMode is only a fallback for obstacles that have none set.
+  // Modes: square | tight | through | top-bottom | behind | front | none
+  try{
+    const obstacles = (typeof objects!=='undefined'?objects:[]).filter(o=>o!==obj && o.visible && o.x < obj.x+obj.w && o.x+o.w > obj.x && o.y < obj.y+obj.h && o.y+o.h > obj.y);
+    const active = obstacles.map(o=>{
+      const mode = (obj.wrapMode && obj.wrapMode!=='square' ? obj.wrapMode : (o.wrapMode || obj.wrapMode || 'square'));
+      if(mode==='none'||mode==='behind'||mode==='front') return null; // no layout effect
+      return {o, mode, margin: Math.max(0, +(o.wrapMargin ?? obj.wrapMargin ?? 12))};
+    }).filter(Boolean);
+    if(active.length){
+      const lh2 = size * (obj.lineHeight || 1.3);
+      const _preTotalH = lineObjs.length * lh2;
+      const _preVOff = obj.valign==='middle' ? Math.max(0,((obj.h||_preTotalH)-_preTotalH)/2) : obj.valign==='bottom' ? Math.max(0,(obj.h||_preTotalH)-_preTotalH) : 0;
+      // --- alpha-mask cache for images: per-row opaque runs, 0..1 coords ---
+      const maskFor=(o)=>{
+        if(o.type!=='image' || !o.img || !o.img.naturalWidth) return null;
+        const key=o.img.src+'|'+o.img.naturalWidth+'x'+o.img.naturalHeight;
+        if(o._wrapMaskKey===key && o._wrapMask) return o._wrapMask;
+        try{
+          const ROWS=48, COLS=64, cv=document.createElement('canvas'); cv.width=COLS; cv.height=ROWS;
+          const c2=cv.getContext('2d',{willReadFrequently:true}); c2.drawImage(o.img,0,0,COLS,ROWS);
+          const d=c2.getImageData(0,0,COLS,ROWS).data, rows=[];
+          for(let y=0;y<ROWS;y++){ const runs=[]; let s=-1;
+            for(let x=0;x<COLS;x++){ const a=d[(y*COLS+x)*4+3]>24;
+              if(a&&s<0) s=x; if(!a&&s>=0){ runs.push([s/COLS,(x)/COLS]); s=-1; } }
+            if(s>=0) runs.push([s/COLS,1]); rows.push(runs); }
+          o._wrapMaskKey=key; o._wrapMask=rows; return rows;
+        }catch(e){ return null; }
+      };
+      // blocked intervals (in text-box coords) for a given line-top y
+      const blockedFor=(yTop)=>{
+        let blocked=[];
+        active.forEach(({o,mode,margin})=>{
+          const oy0=o.y-obj.y-margin, oy1=o.y+o.h-obj.y+margin;
+          if(mode==='top-bottom'){ // whole line blocked while it overlaps the object vertically
+            if(yTop+lh2>oy0 && yTop<oy1) blocked.push([0,obj.w]);
+            return;
+          }
+          if(yTop+lh2<=oy0 || yTop>=oy1) return;
+          const ox0=o.x-obj.x-margin, ox1=o.x+o.w-obj.x+margin;
+          if(mode==='square'){ blocked.push([ox0,ox1]); return; }
+          const cy=(o.y+o.h/2)-obj.y, ry=Math.max(1,o.h/2+margin);
+          const tRow=Math.min(47,Math.max(0,Math.floor(((yTop+lh2/2)-(o.y-obj.y))/Math.max(1,o.h)*48)));
+          if(mode==='through'){
+            const mask=maskFor(o);
+            if(mask){ mask[tRow].forEach(([a,b])=>blocked.push([ox0+a*(o.w+2*margin), ox0+b*(o.w+2*margin)])); return; }
+            // fall through to tight ellipse if no mask
+          }
+          // tight: true shape, not a rectangle
+          if(o.type==='image' && maskFor(o)){
+            const runs=maskFor(o)[tRow];
+            if(runs.length){ runs.forEach(([a,b])=>blocked.push([ox0+a*(o.w+2*margin), ox0+b*(o.w+2*margin)])); return; }
+            return; // fully transparent row -> no block
+          }
+          if(o.type==='circle'){ const dy=(yTop+lh2/2-cy)/ry; if(Math.abs(dy)>=1) return; const hw=(o.w/2+margin)*Math.sqrt(1-dy*dy); blocked.push([o.x+o.w/2-obj.x-hw, o.x+o.w/2-obj.x+hw]); return; }
+          if(o.type==='triangle'){ const f=(yTop+lh2/2-(o.y-obj.y))/Math.max(1,o.h); const hw=(o.w/2+margin)*(1-Math.min(1,Math.max(0,f))); blocked.push([o.x+o.w/2-obj.x-hw, o.x+o.w/2-obj.x+hw]); return; }
+          if(o.type==='star'||o.type==='heart'){ const dy=(yTop+lh2/2-cy)/ry; if(Math.abs(dy)>=1) return; const hw=(o.w/2+margin)*Math.sqrt(Math.max(0,1-dy*dy))*0.92; blocked.push([o.x+o.w/2-obj.x-hw, o.x+o.w/2-obj.x+hw]); return; }
+          // rect / other shapes: tight = ellipse-ish inset (no empty corners)
+          const dy=(yTop+lh2/2-cy)/ry; if(Math.abs(dy)>=1) return; const hw=(o.w/2+margin)*Math.sqrt(Math.max(0,1-dy*dy*0.55)); blocked.push([o.x+o.w/2-obj.x-hw, o.x+o.w/2-obj.x+hw]);
+        });
+        return blocked;
+      };
+      const freeIntervals=(yTop)=>{
+        let ivs=[[0,obj.w]];
+        blockedFor(yTop).forEach(([l,r])=>{ const out=[]; ivs.forEach(([a,b])=>{ if(r<=a||l>=b) out.push([a,b]); else { if(l>a) out.push([a,Math.max(a,l)]); if(r<b) out.push([Math.min(b,r),b]); } }); ivs=out; });
+        return ivs.filter(([a,b])=>b-a>6);
+      };
+      // Reflow: walk chars word-by-word, filling free intervals left->right.
+      const flat=[]; let _gi=0; stringText.split('\n').forEach((para,pi,arr)=>{ for(let k=0;k<para.length;k++){ flat.push({ch:para[k],idx:_gi}); _gi++; } if(pi<arr.length-1){ flat.push({ch:'\n',idx:-1}); _gi++; } });
+      const newLines=[]; let cur=[]; let lineIdx=0, curX=0, curIvIdx=0, curIvs=freeIntervals(_preVOff);
+      const lineStartX=()=> curIvs.length?curIvs[Math.min(curIvIdx,curIvs.length-1)][0]:0;
+      let curLineX=lineStartX();
+      const pushLine=(paraEnd)=>{ newLines.push({chars:cur,_wrapX:curLineX,_wrapW:obj.w,_paraEnd:!!paraEnd}); cur=[]; lineIdx++; curIvs=freeIntervals(_preVOff+lineIdx*lh2); curIvIdx=0; curX=curIvs.length?curIvs[0][0]:0; curLineX=curX; };
+      let i2=0;
+      while(i2<flat.length){
+        if(flat[i2].ch==='\n'){ pushLine(true); i2++; continue; }
+        let j=i2; while(j<flat.length && flat[j].ch!==' ' && flat[j].ch!=='\n') j++;
+        const word=flat.slice(i2,j); let wW=0; word.forEach(c=>{ wW+=cContext.measureText(c.ch).width; });
+        let placed=false, guard=0;
+        while(!placed && guard++<200){
+          if(!curIvs.length){ pushLine(); continue; }
+          const [a,b]=curIvs[curIvIdx]||[0,obj.w]; if(curX<a) curX=a;
+          if(wW<=b-curX || (cur.length===0 && curIvIdx===curIvs.length-1 && wW>obj.w)){ word.forEach(c=>{c._wx=curX; cur.push(c); curX+=cContext.measureText(c.ch).width;}); placed=true; }
+          else if(curIvIdx+1<curIvs.length){ curIvIdx++; curX=curIvs[curIvIdx][0]; }
+          else pushLine();
+        }
+        i2=j;
+        if(i2<flat.length && flat[i2].ch===' '){ if(cur.length){flat[i2]._wx=curX; cur.push(flat[i2]); curX+=cContext.measureText(' ').width;} i2++; }
+      }
+      if(cur.length||!newLines.length) newLines.push({chars:cur,_wrapX:curLineX,_wrapW:obj.w,_paraEnd:true}); const _needH=newLines.length*lh2+12; if(_needH>obj.h){ obj.h=_needH; }
+      lineObjs.length=0; newLines.forEach(l=>lineObjs.push(l));
+    }
+  }catch(e){ console.warn('wrap',e); }
+
   // Vertical alignment inside the text box (top / middle / bottom).
   const _totalTextH = lineObjs.length * lh;
   const _boxH = obj.h || _totalTextH;
@@ -869,8 +979,9 @@ function drawTextLayer(cContext, obj, ox, oy) {
     const line = ln.chars.map(c => c.ch).join('');
     const charWidths = ln.chars.map(c => cContext.measureText(c.ch).width);
     const lineWidth = charWidths.reduce((a, b) => a + b, 0) + ls * Math.max(0, ln.chars.length - 1);
-    let lx = ox;
-    if (obj.align === 'center') lx = ox + (obj.w - lineWidth) / 2;
+    const _wx = (ln._wrapX!=null? ln._wrapX : 0);
+    let lx = ox + _wx;
+    if (obj.align === 'center') lx = ox + _wx + (obj.w - _wx - lineWidth) / 2;
     if (obj.align === 'right') lx = ox + (obj.w - lineWidth);
     const ly = oy + _vOffset + (i * lh);
 
@@ -920,10 +1031,43 @@ function drawTextLayer(cContext, obj, ox, oy) {
       cContext.lineWidth = strokeW;
     }
 
-    const perChar = !!cc || ls !== 0 || obj.fx === '3d';
+    // JUSTIFY + WRAPPING: justify EACH segment of a split line to its own edge.
+    // Old code stretched one justify across the whole box width (gap included),
+    // so a wrapped line was never flush on either side - justify looked dead.
+    // Now: left segment justifies to the object's left edge, right segment to
+    // the box's right edge, unwrapped lines to the box's right edge.
+    // Last line of a real paragraph is never justified (Word behaviour).
+    let justifyExtra = 0;
+    const justifyExtras = new Array(ln.chars.length).fill(0);
+    const justifyPrefix = new Array(ln.chars.length).fill(0);
+    if (obj.align === 'justify' && ln.chars.length>1 && (ln.chars.some(c=>c._wx!=null) ? !ln._paraEnd : i < lineObjs.length-1)) {
+      // split chars into segments where _wx jumps by more than one char width (the object gap)
+      const segs=[]; let s0=0;
+      for(let ci=1;ci<ln.chars.length;ci++){ const a=ln.chars[ci-1], b=ln.chars[ci];
+        const gap=(b._wx!=null&&a._wx!=null)? (b._wx-(a._wx+cContext.measureText(a.ch).width)) : 0;
+        if(gap>2){ segs.push([s0,ci-1]); s0=ci; } }
+      segs.push([s0,ln.chars.length-1]);
+      segs.forEach(([a2,b2],si)=>{
+        // trailing space belongs to no segment: drop it from the count
+        let end=b2; while(end>a2 && ln.chars[end].ch===' ') end--;
+        let spaces=0, natural=0;
+        for(let ci=a2;ci<=end;ci++){ natural+=charWidths[ci]; if(ln.chars[ci].ch===' ' && ci<end) spaces++; }
+        natural+=ls*Math.max(0,end-a2);
+        const startX=(ln.chars[a2]._wx!=null?ln.chars[a2]._wx:_wx);
+        const targetEnd=(si<segs.length-1)? (ln.chars[segs[si+1][0]]._wx!=null?ln.chars[segs[si+1][0]]._wx:obj.w) : obj.w;
+        const targetW=targetEnd-startX;
+        if(spaces>0 && targetW>natural){ const ex=(targetW-natural)/spaces; justifyExtra=Math.max(justifyExtra,ex);
+          for(let ci=a2;ci<=end;ci++){ if(ln.chars[ci].ch===' ' && ci<end) justifyExtras[ci]=ex; } }
+      });
+      let acc=0; for(let ci=0;ci<ln.chars.length;ci++){ justifyPrefix[ci]=acc; acc+=justifyExtras[ci]; }
+    }
+    const perChar = !!cc || ls !== 0 || obj.fx === '3d' || justifyExtra>0 || obj.align==='justify' || ln.chars.some(c=>c._wx!=null);
     if (perChar) {
       let cx = lx;
       ln.chars.forEach((c, ci) => {
+        if(c._wx!=null) cx = ox + _wx + (c._wx - _wx) + (obj.align==='justify' ? justifyPrefix[ci] : 0) + (obj.align==='center' ? (obj.w - _wx - lineWidth)/2 : 0) + (obj.align==='right' ? (obj.w - lineWidth) : 0) - (obj.align==='center'||obj.align==='right' ? 0 : 0);
+        // For left/justify align _wx is absolute inside the box; for center/right the line is shifted, so recompute below:
+        if(c._wx!=null && (obj.align==='center'||obj.align==='right')) cx = lx + (c._wx - _wx);
         if (obj.fx === '3d') {
           cContext.fillStyle = '#1e293b';
           for (let n = 1; n <= 5; n++) cContext.fillText(c.ch, cx + n, ly + n);
@@ -932,12 +1076,14 @@ function drawTextLayer(cContext, obj, ox, oy) {
         const perColor = (cc && cc[c.idx]) ? cc[c.idx] : null;
         cContext.fillStyle = perColor || fillStyleForLine;
         cContext.fillText(c.ch, cx, ly);
-        cx += charWidths[ci] + ls;
+        if(obj.underline){ cContext.fillStyle = perColor || fillStyleForLine; cContext.fillRect(cx, ly + size*0.18, charWidths[ci], Math.max(1, size*0.06)); }
+        cx += charWidths[ci] + ls + (c.ch===' ' ? justifyExtras[ci] : 0);
       });
     } else {
       if (strokeOn) cContext.strokeText(line, lx, ly);
       cContext.fillStyle = fillStyleForLine;
       cContext.fillText(line, lx, ly);
+      if(obj.underline){ cContext.fillStyle = fillStyleForLine; cContext.fillRect(lx, ly + size*0.18, lineWidth, Math.max(1, size*0.06)); }
     }
   });
   cContext.restore();
@@ -979,7 +1125,7 @@ function renderCustomTemplates() {
   const list = document.getElementById('customTemplatesList');
   let saved = [];
   try {
-    saved = JSON.parse(localStorage.getItem('smadx_custom_templates') || '[]');
+    saved = JSON.parse(localStorage.getItem('smadex_custom_templates') || '[]');
   } catch(e) { saved = []; }
   
   if(saved.length === 0) {
@@ -1001,7 +1147,7 @@ window.saveCustomTemplate = () => {
   
   let saved = [];
   try {
-    saved = JSON.parse(localStorage.getItem('smadx_custom_templates') || '[]');
+    saved = JSON.parse(localStorage.getItem('smadex_custom_templates') || '[]');
   } catch(e) { saved = []; }
   
   let bgData = null;
@@ -1023,20 +1169,20 @@ window.saveCustomTemplate = () => {
   
   saved.push(newTemplate);
   try {
-    localStorage.setItem('smadx_custom_templates', JSON.stringify(saved));
+    localStorage.setItem('smadex_custom_templates', JSON.stringify(saved));
     renderCustomTemplates();
   } catch(quotaErr) {
     alert("Wallpaper payload footprint too heavy. Storing vectors and design layout configs without background texture image data.");
     newTemplate.bgData = null;
     saved[saved.length - 1] = newTemplate;
-    localStorage.setItem('smadx_custom_templates', JSON.stringify(saved));
+    localStorage.setItem('smadex_custom_templates', JSON.stringify(saved));
     renderCustomTemplates();
   }
 };
 
 window.loadCustomTemplate = (idx) => {
   let saved = [];
-  try { saved = JSON.parse(localStorage.getItem('smadx_custom_templates') || '[]'); } catch(e) {}
+  try { saved = JSON.parse(localStorage.getItem('smadex_custom_templates') || '[]'); } catch(e) {}
   const t = saved[idx];
   if(!t) return;
   
@@ -1078,9 +1224,9 @@ window.loadCustomTemplate = (idx) => {
 window.deleteCustomTemplate = (idx, event) => {
   if (event) event.stopPropagation();
   let saved = [];
-  try { saved = JSON.parse(localStorage.getItem('smadx_custom_templates') || '[]'); } catch(e) {}
+  try { saved = JSON.parse(localStorage.getItem('smadex_custom_templates') || '[]'); } catch(e) {}
   saved.splice(idx, 1);
-  localStorage.setItem('smadx_custom_templates', JSON.stringify(saved));
+  localStorage.setItem('smadex_custom_templates', JSON.stringify(saved));
   renderCustomTemplates();
 };
 
@@ -1097,14 +1243,14 @@ function saveSessionToStorage() {
       bgData: (bgImage && bgImage.src.startsWith('data:')) ? bgImage.src : null,
       objects: objects.map(o => o.type === 'image' ? { ...o, img: null } : o)
     };
-    localStorage.setItem("smadx_session_autosave", JSON.stringify(sessionData));
+    localStorage.setItem("smadex_session_autosave", JSON.stringify(sessionData));
   } catch(e) {
     console.warn("Storage quota limit reached. Preserving shape vectors and layout metrics without heavy raw background payload data.");
   }
 }
 
 function loadSessionFromStorage() {
-  const savedSession = localStorage.getItem("smadx_session_autosave");
+  const savedSession = localStorage.getItem("smadex_session_autosave");
   if (!savedSession) {
     selectTemplate(0);
     return;
@@ -1397,6 +1543,7 @@ function updateProperties(obj) {
           <div class="toggle-grid">
             <button class="toggle-btn ${tTarget.bold?'active':''}" onclick="toggleTextProp('bold')">B</button>
             <button class="toggle-btn ${tTarget.italic?'active':''}" onclick="toggleTextProp('italic')">I</button>
+            <button class="toggle-btn ${tTarget.underline?'active':''}" onclick="toggleTextProp('underline')">U̲</button>
           </div>
         </div>
 
@@ -1406,6 +1553,7 @@ function updateProperties(obj) {
             <button class="toggle-btn ${tTarget.align==='left'?'active':''}" onclick="toggleAlign('left')">⯇ L</button>
             <button class="toggle-btn ${tTarget.align==='center'?'active':''}" onclick="toggleAlign('center')">↔ C</button>
             <button class="toggle-btn ${tTarget.align==='right'?'active':''}" onclick="toggleAlign('right')">R ⯈</button>
+            <button class="toggle-btn ${tTarget.align==='justify'?'active':''}" onclick="toggleAlign('justify')">☰ J</button>
           </div>
         </div>
 
@@ -1725,6 +1873,7 @@ window.updateSelectedProp = (prop, val) => {
   if (selectedObj.type === 'group' && !selectedObj.shapeKind) autoGrowQuoteBox(selectedObj);
   render();
   saveHistory();
+  if (typeof saveSessionToStorage === 'function') saveSessionToStorage();
 };
 
 window.updateTextProp = (prop, val) => {
@@ -1740,6 +1889,8 @@ window.updateTextProp = (prop, val) => {
     if (selectedObj.type === 'group' && !selectedObj.shapeKind) autoGrowQuoteBox(selectedObj);
     render();
     saveHistory();
+    if (typeof saveSessionToStorage === 'function') saveSessionToStorage();
+    updateProperties(selectedObj);
   }
 };
 
@@ -1779,7 +1930,8 @@ function render() {
     ctx.fillRect(0, 0, CANVAS_W, CANVAS_H);
   }
   
-  objects.forEach(obj => {
+  const _ordered=[...objects].sort((a,b)=>((a.wrapMode==='behind')?0:(a.wrapMode==='front'?2:1))-((b.wrapMode==='behind')?0:(b.wrapMode==='front'?2:1)));
+  _ordered.forEach(obj => {
     if (!obj.visible) return;
     ctx.save();
     ctx.globalAlpha = (typeof obj.opacity === 'number') ? Math.max(0, Math.min(1, obj.opacity)) : 1;
@@ -2499,7 +2651,7 @@ function handleCanvasDoubleClick(e) {
 
 function openInlineTextEditor(hit, textTarget) {
   // Remove any previous editor
-  const old = document.getElementById('smadxInlineEditor');
+  const old = document.getElementById('smadexInlineEditor');
   if (old) old.remove();
 
   const rect = canvas.getBoundingClientRect();
@@ -2510,7 +2662,7 @@ function openInlineTextEditor(hit, textTarget) {
   const absH = (textTarget.h || hit.h);
 
   const wrap = document.createElement('div');
-  wrap.id = 'smadxInlineEditor';
+  wrap.id = 'smadexInlineEditor';
   wrap.style.cssText = `position:fixed; z-index:99999; left:${rect.left + absX*scale}px; top:${rect.top + absY*scale}px; width:${Math.max(220, absW*scale)}px;`;
 
   const ta = document.createElement('textarea');
@@ -2658,7 +2810,7 @@ function attachEventListeners() {
           x: CANVAS_W/2 - targetWidth/2, 
           y: CANVAS_H/2 - calculatedHeight/2, 
           w: targetWidth, h: calculatedHeight, 
-          ratio: imgRatio, rotation: 0, visible: true, locked: false 
+          ratio: imgRatio, rotation: 0, visible: true, locked: false, wrapMode: 'square', wrapMargin: 12 
         });
         selectObject(id); saveHistory();
       }; img.src = ev.target.result; };
@@ -2680,7 +2832,7 @@ function attachEventListeners() {
   document.getElementById('resetBtn').onclick = () => {
     if(confirm("Clear layers?")) { 
       objects = []; selectedObj = null; bgImage = null; bgX=0; bgY=0; bgWidth=0; bgHeight=0; bgLocked=false; selectedWallpaper=false;
-      localStorage.removeItem("smadx_session_autosave");
+      localStorage.removeItem("smadex_session_autosave");
       render(); updateProperties(null); updateLayers(); saveHistory(); 
     }
   };
@@ -2689,7 +2841,7 @@ function attachEventListeners() {
     const temp = selectedObj; const tempW = selectedWallpaper; selectedObj = null; selectedWallpaper = false; render();
     const link = document.createElement('a');
     link.download = `SmartDesign-${Date.now()}.png`;
-    link.href = canvas.toDataURL('image/png', 1.0);
+    link.href = (function(){ try{ var sc=document.createElement('canvas'); sc.width=canvas.width*3; sc.height=canvas.height*3; var sctx=sc.getContext('2d'); sctx.scale(3,3); sctx.drawImage(canvas,0,0); return sc.toDataURL('image/png',1.0);}catch(e){ return canvas.toDataURL('image/png',1.0);} })();
     link.click(); selectedObj = temp; selectedWallpaper = tempW; render();
   };
 }
@@ -2759,7 +2911,7 @@ window.bulkDelete = () => {
 };
 
 // ============ NEXT ELEMENTS (persistent reusable library) ============
-const NEXT_KEY = 'smadx_next_elements_v1';
+const NEXT_KEY = 'smadex_next_elements_v1';
 function loadNextElements() {
   try { return JSON.parse(localStorage.getItem(NEXT_KEY) || '[]'); } catch(e) { return []; }
 }
@@ -2954,7 +3106,7 @@ window.clearLetterColors = () => {
 };
 
 // Internal clipboard
-let smadxClipboard = null;
+let smadexClipboard = null;
 
 function isTypingContext(el) {
   if (!el) return false;
@@ -2981,7 +3133,7 @@ document.addEventListener('keydown', (e) => {
   if (meta && (e.key === 'c' || e.key === 'C')) {
     if (!selectedObj) return;
     e.preventDefault();
-    smadxClipboard = {
+    smadexClipboard = {
       obj: JSON.parse(JSON.stringify(selectedObj, (k, v) => k === 'img' ? null : v)),
       imgData: selectedObj.imgData || null
     };
@@ -2989,17 +3141,17 @@ document.addEventListener('keydown', (e) => {
   }
   // Ctrl+V paste
   if (meta && (e.key === 'v' || e.key === 'V')) {
-    if (!smadxClipboard) return;
+    if (!smadexClipboard) return;
     e.preventDefault();
-    const clone = JSON.parse(JSON.stringify(smadxClipboard.obj));
+    const clone = JSON.parse(JSON.stringify(smadexClipboard.obj));
     clone.id = objectIdCounter++;
     clone.x = (clone.x || 0) + 40;
     clone.y = (clone.y || 0) + 40;
     clone.locked = false;
-    if (clone.type === 'image' && smadxClipboard.imgData) {
+    if (clone.type === 'image' && smadexClipboard.imgData) {
       const img = new Image();
       img.onload = () => { clone.img = img; objects.push(clone); selectObject(clone.id); saveHistory(); saveSessionToStorage(); };
-      img.src = smadxClipboard.imgData;
+      img.src = smadexClipboard.imgData;
     } else {
       if (clone.children) clone.children.forEach(c => { c.id = objectIdCounter++; });
       objects.push(clone); selectObject(clone.id); saveHistory(); saveSessionToStorage();
@@ -3008,7 +3160,7 @@ document.addEventListener('keydown', (e) => {
 });
 
 // ============ Next Elements: IndexedDB-backed large storage (falls back to localStorage) ============
-const NEXT_DB_NAME = 'smadx_next_elements_db';
+const NEXT_DB_NAME = 'smadex_next_elements_db';
 const NEXT_DB_STORE = 'items';
 let _neDb = null;
 function neOpenDb() {
@@ -3183,7 +3335,7 @@ window.ungroupSelected = function() {
 };
 
 // ============ USED COLOR HISTORY ============
-const COLOR_HIST_KEY = 'smadx_color_history_v1';
+const COLOR_HIST_KEY = 'smadex_color_history_v1';
 const COLOR_HIST_MAX = 28;
 let _lastFocusedColorInput = null;
 
@@ -3276,5 +3428,299 @@ init = function(){
 };
 window.onload = init;
 </script>
+
+<style>
+#smadexFormatBar{position:fixed;left:50%;transform:translateX(-50%);bottom:12px;z-index:99990;background:#111827;color:#fff;padding:8px 10px;border-radius:12px;display:flex;gap:6px;align-items:center;flex-wrap:wrap;box-shadow:0 12px 40px rgba(0,0,0,.35);font-size:12px;max-width:96vw}
+#smadexFormatBar button,#smadexFormatBar select,#smadexFormatBar input{border:none;border-radius:6px;padding:6px 8px;cursor:pointer;font-weight:700}
+#smadexFormatBar button.active{background:#16A34A;color:#fff}
+#smadexHoverTag{position:fixed;z-index:99991;pointer-events:none;background:#16A34A;color:#fff;padding:3px 8px;border-radius:20px;font-size:11px;font-weight:800;display:none}
+</style>
+<div id="smadexHoverTag">Locked</div>
+<div id="smadexFormatBar">
+<span>Format:</span>
+<button data-align="left">Left</button><button data-align="center">Center</button><button data-align="right">Right</button><button data-align="justify">Justify</button>
+<span>Wrap:</span><select id="smadexWrap"><option value="none">No Wrap</option><option value="square">Square</option><option value="tight">Tight</option><option value="through">Through</option></select>
+<span>Margin:</span><input id="smadexWrapMargin" type="number" value="12" min="0" max="80" style="width:56px">
+<span>Word color:</span><input id="smadexWordColor" type="color" value="#DC2626">
+<button id="smadexUngroupAll">Ungroup All</button><button id="smadexLockBtn">Lock <span id="smadexLockTick"></span></button>
+<span style="opacity:.75">Double-click text to edit - select a word, pick color, Apply</span>
+</div>
+<script>
+(function(){
+ function explodeGroup(g){ const idx=objects.findIndex(o=>o.id===g.id); if(idx<0) return; const freed=g.children.map(c=>{ const cl=JSON.parse(JSON.stringify(c)); cl.id=objectIdCounter++; cl.x=(g.x||0)+(c.x||0); cl.y=(g.y||0)+(c.y||0); cl.visible=true; cl.locked=false; return cl; }); objects.splice(idx,1,...freed); }
+ window.smadexUngroupAll=function(){ let n=0; [...objects].forEach(o=>{ if(o.type==='group'&&o.children){ explodeGroup(o); n++; } }); selectedObj=null; render(); updateLayers(); updateProperties(null); saveHistory(); alert(n?('Ungrouped '+n+' group(s) - every element is now independent.'):'No groups - everything is already independent.'); };
+ document.getElementById('smadexUngroupAll').onclick=window.smadexUngroupAll;
+ setTimeout(()=>{ try{ [...objects].forEach(o=>{ if(o.type==='group'&&o.children) explodeGroup(o); }); render(); updateLayers(); }catch(e){} },800);
+ function curText(){ return selectedObj && (selectedObj.type==='text'?selectedObj:null); }
+ document.querySelectorAll('#smadexFormatBar [data-align]').forEach(b=>b.onclick=()=>{ const o=curText(); if(!o){alert('Select a text box first.');return;} o.align=b.dataset.align; document.querySelectorAll('#smadexFormatBar [data-align]').forEach(x=>x.classList.toggle('active',x===b)); render(); saveHistory(); });
+ document.getElementById('smadexWrap').onchange=function(e){ const o=curText(); if(!o){alert('Select the TEXT box first, then choose Wrap. The image/logo overlapping it will push the text aside.');return;} o.wrapMode=e.target.value; objects.forEach(ob=>{ if(ob!==o && ob.visible && ob.x<o.x+o.w && ob.x+ob.w>o.x && ob.y<o.y+o.h && ob.y+ob.h>o.y) ob.wrapMode=e.target.value; }); render(); saveHistory(); };
+ document.getElementById('smadexWrapMargin').onchange=function(e){ const o=curText(); if(!o)return; o.wrapMargin=+e.target.value||12; objects.forEach(ob=>{ if(ob!==o && ob.visible && ob.x<o.x+o.w && ob.x+ob.w>o.x && ob.y<o.y+o.h && ob.y+ob.h>o.y) ob.wrapMargin=o.wrapMargin; }); render(); saveHistory(); };
+ const lockBtn=document.getElementById('smadexLockBtn');
+ function refreshLockUI(){ const o=selectedObj; if(o&&o.locked){ lockBtn.style.background='#16A34A'; lockBtn.style.color='#fff'; lockBtn.innerHTML='Locked <span id="smadexLockTick">✅</span>'; } else { lockBtn.style.background=''; lockBtn.style.color=''; lockBtn.innerHTML='Lock <span id="smadexLockTick"></span>'; } }
+ lockBtn.onclick=()=>{ if(!selectedObj){alert('Select an object first.');return;} selectedObj.locked=!selectedObj.locked; refreshLockUI(); render(); saveHistory(); };
+ const tag=document.getElementById('smadexHoverTag');
+ canvas.addEventListener('pointermove',e=>{ try{ const pos=getMousePos(e); let found=null; for(let i=objects.length-1;i>=0;i--){ if(hitTest(pos,objects[i])&&objects[i].locked){found=objects[i];break;} } if(found){ tag.style.display='block'; tag.style.left=(e.clientX+12)+'px'; tag.style.top=(e.clientY+12)+'px'; tag.textContent='🔒 Locked - '+(found.type||'object'); canvas.style.outline='3px dashed #16A34A'; } else { tag.style.display='none'; canvas.style.outline=''; } }catch(err){} });
+ canvas.addEventListener('pointerleave',()=>{ tag.style.display='none'; canvas.style.outline=''; });
+ let dragState=null, guides=[];
+ canvas.style.touchAction='none';
+ canvas.addEventListener('pointerdown',e=>{
+   if(document.getElementById('smadexInlineEditor')) return;
+   const pos=getMousePos(e); try{ canvas.setPointerCapture(e.pointerId); }catch(err){}
+   if(selectedObj){ const h=getHandleAtPosition(pos,selectedObj); if(h){ return; } }
+   for(let i=objects.length-1;i>=0;i--){ const o=objects[i]; if(hitTest(pos,o)){ if(o.locked){ selectObject(o.id); refreshLockUI(); return; } selectObject(o.id); refreshLockUI(); dragState={id:o.id, offX:pos.x-o.x, offY:pos.y-o.y, moved:false}; e.preventDefault(); return; } }
+   selectedObj=null; selectedWallpaper=false; refreshLockUI(); updateProperties(null); render(); updateLayers();
+ },true);
+ canvas.addEventListener('pointermove',e=>{
+   if(!dragState) return; const o=objects.find(x=>x.id===dragState.id); if(!o||o.locked) return;
+   const pos=getMousePos(e); let nx=pos.x-dragState.offX, ny=pos.y-dragState.offY; guides=[]; const tol=6; const cx=nx+o.w/2, cy=ny+o.h/2;
+   if(Math.abs(cx-CANVAS_W/2)<tol){ nx=CANVAS_W/2-o.w/2; guides.push({v:CANVAS_W/2}); }
+   if(Math.abs(cy-CANVAS_H/2)<tol){ ny=CANVAS_H/2-o.h/2; guides.push({h:CANVAS_H/2}); }
+   objects.forEach(other=>{ if(other===o) return; const ocx=other.x+other.w/2, ocy=other.y+other.h/2;
+     if(Math.abs(cx-ocx)<tol){ nx=ocx-o.w/2; guides.push({v:ocx}); } if(Math.abs(cy-ocy)<tol){ ny=ocy-o.h/2; guides.push({h:ocy}); }
+     if(Math.abs(nx-other.x)<tol){ nx=other.x; guides.push({v:other.x}); } if(Math.abs(ny-other.y)<tol){ ny=other.y; guides.push({h:other.y}); }
+     if(Math.abs((nx+o.w)-(other.x+other.w))<tol){ nx=other.x+other.w-o.w; guides.push({v:other.x+other.w}); } if(Math.abs((ny+o.h)-(other.y+other.h))<tol){ ny=other.y+other.h-o.h; guides.push({h:other.y+other.h}); }
+   });
+   o.x=nx; o.y=ny; dragState.moved=true; try{ objects.forEach(t=>{ if(t!==o && t.type==='text' && t.visible && o.x<t.x+t.w && o.x+o.w>t.x && o.y<t.y+t.h && o.y+o.h>t.y){ if(t.wrapMode && t.wrapMode!=='none'){ o.wrapMode=t.wrapMode; } if(t.wrapMargin!=null) o.wrapMargin=t.wrapMargin; } }); }catch(e){} render();
+   if(guides.length){ ctx.save(); ctx.strokeStyle='#E11D48'; ctx.lineWidth=2; ctx.setLineDash([8,6]); guides.forEach(g=>{ ctx.beginPath(); if(g.v!==undefined){ ctx.moveTo(g.v,0); ctx.lineTo(g.v,CANVAS_H);} else { ctx.moveTo(0,g.h); ctx.lineTo(CANVAS_W,g.h);} ctx.stroke(); }); ctx.restore(); }
+ });
+ function endDrag(){ if(dragState&&dragState.moved){ saveHistory(); } dragState=null; guides=[]; render(); }
+ canvas.addEventListener('pointerup',endDrag); canvas.addEventListener('pointercancel',endDrag);
+ function restoreImages(){ objects.forEach(o=>{ if(o.type==='image'&&!o.img&&o.imgData){ const im=new Image(); im.onload=()=>{o.img=im; render();}; im.src=o.imgData; } }); }
+ const _origUndo=window.undo, _origRedo=window.redo;
+ window.undo=function(){ _origUndo(); restoreImages(); refreshLockUI(); };
+ window.redo=function(){ _origRedo(); restoreImages(); refreshLockUI(); };
+ document.addEventListener('keydown',e=>{ if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='z'&&!e.shiftKey){ e.preventDefault(); window.undo(); } if((e.ctrlKey||e.metaKey)&&(e.key.toLowerCase()==='y'||(e.shiftKey&&e.key.toLowerCase()==='z'))){ e.preventDefault(); window.redo(); } });
+ window.openInlineTextEditor=function(hit,textTarget){
+   const old=document.getElementById('smadexInlineEditor'); if(old) old.remove();
+   const rect=canvas.getBoundingClientRect(); const scale=DISPLAY_SCALE*ZOOM_LEVEL;
+   const absX=(hit.type==='group'?hit.x+(textTarget.x||0):hit.x); const absY=(hit.type==='group'?hit.y+(textTarget.y||0):hit.y);
+   const wrap=document.createElement('div'); wrap.id='smadexInlineEditor';
+   wrap.style.cssText='position:fixed;z-index:99999;left:'+(rect.left+absX*scale)+'px;top:'+(rect.top+absY*scale)+'px;width:'+Math.max(260,(textTarget.w||hit.w)*scale)+'px;background:#fff;border:3px solid #3B82F6;border-radius:10px;box-shadow:0 12px 40px rgba(0,0,0,.35);padding:8px;';
+   const toolbar=document.createElement('div'); toolbar.style.cssText='display:flex;gap:6px;align-items:center;margin-bottom:6px;flex-wrap:wrap;font-size:12px;font-weight:700;';
+   toolbar.innerHTML='<span>Select a word, pick colour, Apply:</span>';
+   const col=document.createElement('input'); col.type='color'; col.value='#DC2626';
+   const apply=document.createElement('button'); apply.textContent='Apply to selection'; apply.style.cssText='background:#DC2626;color:#fff;border:none;padding:6px 10px;border-radius:6px;font-weight:700;cursor:pointer;';
+   const clear=document.createElement('button'); clear.textContent='Clear word colour'; clear.style.cssText='background:#64748B;color:#fff;border:none;padding:6px 10px;border-radius:6px;font-weight:700;cursor:pointer;';
+   toolbar.appendChild(col); toolbar.appendChild(apply); toolbar.appendChild(clear); wrap.appendChild(toolbar);
+   const ed=document.createElement('div'); ed.contentEditable=true; ed.style.cssText='min-height:'+Math.max(80,(textTarget.h||hit.h)*scale)+'px;padding:10px;outline:none;font-family:'+(textTarget.font||'sans-serif')+';font-size:16px;line-height:1.4;white-space:pre-wrap;word-break:break-word;';
+   const txt=textTarget.text||''; const cc=textTarget.charColors||{}; let html=''; let curCol=null, buf='';
+   const flush=()=>{ if(buf) html+= curCol?'<span style="color:'+curCol+'">'+buf.replace(/&/g,'&amp;').replace(/</g,'&lt;')+'</span>':buf.replace(/&/g,'&amp;').replace(/</g,'&lt;'); buf=''; };
+   for(let i=0;i<txt.length;i++){ const c=cc[i]||null; if(c!==curCol){ flush(); curCol=c; } buf+= txt[i]==='\n'?'<br>':txt[i]; }
+   flush(); ed.innerHTML=html||'Type here'; wrap.appendChild(ed);
+   const bar=document.createElement('div'); bar.style.cssText='display:flex;gap:6px;margin-top:6px;justify-content:flex-end;';
+   const save=document.createElement('button'); save.textContent='Save'; save.style.cssText='background:#16A34A;color:#fff;border:none;padding:6px 12px;border-radius:6px;font-weight:700;cursor:pointer;';
+   const cancel=document.createElement('button'); cancel.textContent='Cancel'; cancel.style.cssText='background:#DC2626;color:#fff;border:none;padding:6px 12px;border-radius:6px;font-weight:700;cursor:pointer;';
+   bar.appendChild(save); bar.appendChild(cancel); wrap.appendChild(bar); document.body.appendChild(wrap); ed.focus();
+   const applyToSel=(color)=>{ const sel=window.getSelection(); if(!sel||sel.isCollapsed||!ed.contains(sel.anchorNode)){ alert('First drag to select exactly the word(s) you want to colour.'); return; } document.execCommand('styleWithCSS',false,true); document.execCommand('foreColor',false,color); ed.focus(); };
+   apply.onclick=()=>applyToSel(col.value); clear.onclick=()=>applyToSel(textTarget.color||'#000000');
+   document.getElementById('smadexWordColor').oninput=(e)=>{ if(document.getElementById('smadexInlineEditor')) applyToSel(e.target.value); };
+   const commit=()=>{ let newText='', newCC={}; let idx=0; const walk=(node)=>{ if(node.nodeType===3){ const s=node.textContent; for(const ch of s){ newText+=ch; const p=node.parentElement; let col2=null; if(p&&p.tagName==='SPAN'){ const m=(p.style.color||'').trim(); if(m) col2=m; } if(col2) newCC[idx]=col2; idx++; } } else if(node.nodeName==='BR'){ newText+='\n'; idx++; } else { node.childNodes.forEach(walk); } }; ed.childNodes.forEach(walk); textTarget.text=newText; textTarget.charColors=newCC; if(hit.type==='group') autoGrowQuoteBox(hit); wrap.remove(); render(); updateProperties(hit); updateLayers(); saveHistory(); saveSessionToStorage(); };
+   save.onclick=commit; cancel.onclick=()=>wrap.remove();
+   ed.addEventListener('keydown',ev=>{ if(ev.key==='Escape') wrap.remove(); if(ev.key==='Enter'&&(ev.ctrlKey||ev.metaKey)){ ev.preventDefault(); commit(); } });
+ };
+ const _origSelect=window.selectObject; window.selectObject=function(id){ _origSelect(id); refreshLockUI(); };
+})();
+</script>
+
+<style>
+/* 4. SIDE SCROLL - canvas area scrolls vertically, does not fight dragging */
+.canvas-area{overflow-y:auto !important; overflow-x:auto !important; align-items:flex-start !important; scroll-behavior:smooth; -webkit-overflow-scrolling:touch;}
+.main-area{overflow:hidden}
+#smadexFormatBar{cursor:grab; touch-action:none; user-select:none}
+#smadexFormatBar.dragging{cursor:grabbing; box-shadow:0 18px 50px rgba(0,0,0,.45)}
+#smadexFormatBar .drag-handle{cursor:grab; font-weight:900; padding:0 4px}
+#smadexSaveCancelDock{position:fixed; right:14px; top:50%; transform:translateY(-50%); z-index:99999; display:none; flex-direction:column; gap:8px; background:#111827; padding:10px; border-radius:12px; box-shadow:0 12px 40px rgba(0,0,0,.4)}
+#smadexSaveCancelDock button{border:none; padding:10px 14px; border-radius:8px; font-weight:800; cursor:pointer; color:#fff}
+#smadexEditNote{position:fixed; right:14px; top:calc(50% + 110px); z-index:99999; display:none; background:#fff; border:1px solid #e5e7eb; padding:6px 10px; border-radius:8px; font-size:11px; font-weight:700; box-shadow:0 8px 24px rgba(0,0,0,.15)}
+</style>
+<div id="smadexSaveCancelDock"><button id="smadexDockSave" style="background:#16A34A">✅ Save</button><button id="smadexDockCancel" style="background:#DC2626">✖ Cancel</button><div style="color:#fff;font-size:11px;text-align:center">Ctrl+Enter<br>to save</div></div>
+<div id="smadexEditNote">Editing — box auto-resizes as you type</div>
+<script>
+(function(){
+  // ---------- Helper: resolve the REAL text object ----------
+  // Root cause of "alignment does nothing": the old handler only accepted selectedObj.type==='text'.
+  // Most text lives inside a group (templates / shapes) or is the last-edited box, so it returned null and did nothing.
+  window.smadexGetTextTarget=function(){
+    if(window._smadexEditingTarget) return window._smadexEditingTarget;
+    const o=selectedObj;
+    if(!o) return null;
+    if(o.type==='text') return o;
+    if(o.type==='group' && Array.isArray(o.children)){ const c=o.children.find(x=>x.type==='text'); if(c) return c; }
+    return null;
+  };
+  function applyAlign(a){
+    const o=window.smadexGetTextTarget();
+    if(!o){ alert('Select a text box first (click it once), then choose Left / Center / Right / Justify.'); return; }
+    o.align=a;
+    // also keep sidebar / legacy controls in sync if they read it
+    document.querySelectorAll('#smadexFormatBar [data-align]').forEach(x=>x.classList.toggle('active', x.dataset.align===a));
+    render(); saveHistory(); saveSessionToStorage && saveSessionToStorage();
+    // force a second paint - canvas sometimes shows stale frame after history snapshot
+    requestAnimationFrame(()=>render());
+  }
+  function applyWrap(mode, margin){
+    const o=window.smadexGetTextTarget();
+    if(!o){ alert('Select the TEXT box first, then choose a Wrap mode. Then drag the logo/image over the text - the text will flow around it.'); return; }
+    o.wrapMode=mode; if(margin!=null) o.wrapMargin=margin;
+    render(); saveHistory(); saveSessionToStorage && saveSessionToStorage();
+    requestAnimationFrame(()=>render());
+  }
+  // Re-wire Format bar (capture=true so no older handler can swallow it)
+  const bar=document.getElementById('smadexFormatBar');
+  if(bar){
+    // add drag handle label if missing
+    if(!bar.querySelector('.drag-handle')){ const h=document.createElement('span'); h.className='drag-handle'; h.textContent='⠿ Drag panel'; h.title='Drag this panel anywhere'; bar.prepend(h); }
+    bar.querySelectorAll('[data-align]').forEach(b=>{ b.onclick=null; b.addEventListener('click',e=>{ e.preventDefault(); e.stopPropagation(); applyAlign(b.dataset.align); }, true); });
+    const wrapSel=document.getElementById('smadexWrap'); if(wrapSel){ wrapSel.onchange=null; wrapSel.addEventListener('change',()=>applyWrap(wrapSel.value), true); }
+    const wm=document.getElementById('smadexWrapMargin'); if(wm){ wm.onchange=null; wm.addEventListener('change',()=>{ const o=window.smadexGetTextTarget(); if(o){ o.wrapMargin=+wm.value||12; render(); saveHistory(); } }, true); }
+  }
+  // ---------- 5. DRAGGABLE FORMAT PANEL ----------
+  if(bar){
+    let pd=null;
+    bar.addEventListener('pointerdown',e=>{
+      // don't start panel-drag when clicking a button/select/input inside it
+      if(e.target.closest('button,select,input')) return;
+      pd={dx:e.clientX-bar.getBoundingClientRect().left, dy:e.clientY-bar.getBoundingClientRect().top};
+      bar.classList.add('dragging'); bar.style.transform='none'; bar.style.left=(e.clientX-pd.dx)+'px'; bar.style.top=(e.clientY-pd.dy)+'px'; bar.style.bottom='auto';
+      bar.setPointerCapture && bar.setPointerCapture(e.pointerId);
+    });
+    bar.addEventListener('pointermove',e=>{ if(!pd) return; bar.style.left=Math.max(0,Math.min(window.innerWidth-bar.offsetWidth, e.clientX-pd.dx))+'px'; bar.style.top=Math.max(0,Math.min(window.innerHeight-bar.offsetHeight, e.clientY-pd.dy))+'px'; });
+    const end=()=>{ if(pd){ pd=null; bar.classList.remove('dragging'); try{ localStorage.setItem('smadex_panel_pos', JSON.stringify({left:bar.style.left, top:bar.style.top})); }catch(e){} } };
+    bar.addEventListener('pointerup',end); bar.addEventListener('pointercancel',end);
+    try{ const saved=JSON.parse(localStorage.getItem('smadex_panel_pos')||'null'); if(saved&&saved.left){ bar.style.transform='none'; bar.style.left=saved.left; bar.style.top=saved.top; bar.style.bottom='auto'; } }catch(e){}
+  }
+  // ---------- 4. SIDE SCROLL ----------
+  const area=document.querySelector('.canvas-area');
+  if(area){ area.addEventListener('wheel',e=>{ /* native vertical scroll, do not preventDefault - keeps drag/edit untouched */ }, {passive:true}); }
+
+  // ---------- 1+2+3. CLEAN EDITOR, AUTO-RESIZE, SAVE/CANCEL ON RIGHT ----------
+  const dock=document.getElementById('smadexSaveCancelDock');
+  const note=document.getElementById('smadexEditNote');
+  let commitFn=null, cancelFn=null;
+  document.getElementById('smadexDockSave').onclick=()=>commitFn&&commitFn();
+  document.getElementById('smadexDockCancel').onclick=()=>cancelFn&&cancelFn();
+
+  window.openInlineTextEditor=function(hit, textTarget){
+    const old=document.getElementById('smadexInlineEditor'); if(old) old.remove();
+    window._smadexEditingTarget=textTarget;
+    const rect=canvas.getBoundingClientRect(); const scale=DISPLAY_SCALE*ZOOM_LEVEL;
+    const absX=(hit.type==='group'?hit.x+(textTarget.x||0):hit.x); const absY=(hit.type==='group'?hit.y+(textTarget.y||0):hit.y);
+    const origText=textTarget.text||''; const origCC=JSON.parse(JSON.stringify(textTarget.charColors||{}));
+    const origW=textTarget.w, origH=textTarget.h;
+    const wrap=document.createElement('div'); wrap.id='smadexInlineEditor';
+    // Positioned over the box, but Save/Cancel live in the FIXED dock on the right (not under the box, not moving)
+    wrap.style.cssText='position:fixed;z-index:99998;left:'+(rect.left+absX*scale)+'px;top:'+(rect.top+absY*scale)+'px;width:'+Math.max(260,(textTarget.w||hit.w)*scale)+'px;background:#fff;border:3px solid #3B82F6;border-radius:10px;box-shadow:0 12px 40px rgba(0,0,0,.35);padding:8px;';
+    const toolbar=document.createElement('div'); toolbar.style.cssText='display:flex;gap:6px;align-items:center;margin-bottom:6px;flex-wrap:wrap;font-size:12px;font-weight:700;';
+    toolbar.innerHTML='<span>Select a word, pick colour, Apply:</span>';
+    const col=document.createElement('input'); col.type='color'; col.value='#DC2626';
+    const apply=document.createElement('button'); apply.textContent='Apply to selection'; apply.style.cssText='background:#DC2626;color:#fff;border:none;padding:6px 10px;border-radius:6px;font-weight:700;cursor:pointer;';
+    const clear=document.createElement('button'); clear.textContent='Clear word colour'; clear.style.cssText='background:#64748B;color:#fff;border:none;padding:6px 10px;border-radius:6px;font-weight:700;cursor:pointer;';
+    toolbar.appendChild(col); toolbar.appendChild(apply); toolbar.appendChild(clear); wrap.appendChild(toolbar);
+    const ed=document.createElement('div'); ed.contentEditable=true;
+    ed.style.cssText='min-height:60px;padding:10px;outline:none;font-family:'+(textTarget.font||'sans-serif')+';font-size:16px;line-height:1.4;white-space:pre-wrap;word-break:break-word;overflow-wrap:break-word;';
+    // Build DOM nodes directly - NEVER via innerHTML string with <br>, so no literal <br> can ever appear
+    const txt=textTarget.text||''; const cc=textTarget.charColors||{};
+    let curCol=null, curSpan=null;
+    const ensureSpan=()=>{ if(!curSpan){ curSpan=document.createElement('span'); if(curCol) curSpan.style.color=curCol; ed.appendChild(curSpan); } };
+    for(let i=0;i<txt.length;i++){
+      const c=cc[i]||null;
+      if(c!==curCol){ curCol=c; curSpan=null; }
+      if(txt[i]==='\n'){ ed.appendChild(document.createElement('br')); curSpan=null; }
+      else { ensureSpan(); curSpan.appendChild(document.createTextNode(txt[i])); }
+    }
+    if(!ed.childNodes.length) ed.appendChild(document.createTextNode(''));
+    wrap.appendChild(ed); document.body.appendChild(wrap);
+    dock.style.display='flex'; note.style.display='block';
+    ed.focus();
+    // place caret at end
+    try{ const sel=window.getSelection(); sel.selectAllChildren(ed); sel.collapseToEnd(); }catch(e){}
+
+    // AUTO-RESIZE: measure content, resize box live (no empty space, no cut-off)
+    const autoResize=()=>{
+      // measure with a hidden measurer using same font
+      const meas=document.createElement('div'); meas.style.cssText='position:fixed;visibility:hidden;white-space:pre-wrap;word-break:break-word;font-family:'+(textTarget.font||'sans-serif')+';font-size:16px;line-height:1.4;padding:10px;';
+      meas.textContent=ed.innerText||''; document.body.appendChild(meas);
+      // width: longest line, clamped to canvas; height: lines
+      const lines=(ed.innerText||'').split('\n');
+      const ctx2=document.createElement('canvas').getContext('2d'); ctx2.font=(textTarget.bold?'bold ':'')+(textTarget.size||36)+'px '+(textTarget.font||'sans-serif');
+      let maxW=80; lines.forEach(l=>{ maxW=Math.max(maxW, ctx2.measureText(l||' ').width+40); });
+      const lineH=(textTarget.size||36)*(textTarget.lineHeight||1.3);
+      const newW=Math.min(Math.max(120, Math.ceil(maxW)), CANVAS_W-20);
+      const newH=Math.max(60, Math.ceil(lines.length*lineH+20));
+      meas.remove();
+      textTarget.w=newW; textTarget.h=newH;
+      wrap.style.width=Math.max(260,newW*scale)+'px';
+      render();
+    };
+    ed.addEventListener('input',()=>{ autoResize(); });
+    // also auto-resize once on open
+    autoResize();
+
+    const applyToSel=(color)=>{ const sel=window.getSelection(); if(!sel||sel.isCollapsed||!ed.contains(sel.anchorNode)){ alert('First drag to select exactly the word(s) you want to colour.'); return; } document.execCommand('styleWithCSS',false,true); document.execCommand('foreColor',false,color); ed.focus(); };
+    apply.onclick=()=>applyToSel(col.value); clear.onclick=()=>applyToSel(textTarget.color||'#000000');
+    const wc=document.getElementById('smadexWordColor'); if(wc) wc.oninput=(e)=>applyToSel(e.target.value);
+
+    const cleanText=()=>{ // innerText gives clean text with real newlines, NO tags
+      let s=ed.innerText||''; s=s.replace(/\u00a0/g,' '); return s.replace(/\n+$/,'');
+    };
+    commitFn=()=>{
+      // Parse spans -> charColors, text -> CLEAN text (no <br>, no HTML anywhere)
+      let newText='', newCC={}; let idx=0;
+      const walk=(node)=>{
+        if(node.nodeType===3){ for(const ch of node.textContent){ newText+=ch; const p=node.parentElement; let c2=null; if(p&&p.tagName==='SPAN'){ const m=(p.style.color||'').trim(); if(m) c2=m; } if(c2) newCC[idx]=c2; idx++; } }
+        else if(node.nodeName==='BR'){ newText+='\n'; idx++; }
+        else if(node.nodeName==='DIV' || node.nodeName==='P'){ if(newText.length) { newText+='\n'; idx++; } node.childNodes.forEach(walk); }
+        else { node.childNodes.forEach(walk); }
+      };
+      ed.childNodes.forEach(walk);
+      newText=newText.replace(/\n+$/,'');
+      // strip any stray tag text just in case a paste brought it in
+      newText=newText.replace(/<\/?br\s*\/?>/gi,'').replace(/<[^>]+>/g,'');
+      textTarget.text=newText; textTarget.charColors=newCC;
+      // final auto-resize to exact content
+      const lines=newText.split('\n'); const ctx2=document.createElement('canvas').getContext('2d'); ctx2.font=(textTarget.bold?'bold ':'')+(textTarget.size||36)+'px '+(textTarget.font||'sans-serif');
+      let maxW=80; lines.forEach(l=>{ maxW=Math.max(maxW, ctx2.measureText(l||' ').width+40); });
+      textTarget.w=Math.min(Math.max(120,Math.ceil(maxW)), CANVAS_W-20);
+      textTarget.h=Math.max(60, Math.ceil(lines.length*(textTarget.size||36)*(textTarget.lineHeight||1.3)+20));
+      if(hit.type==='group') autoGrowQuoteBox(hit);
+      wrap.remove(); dock.style.display='none'; note.style.display='none'; window._smadexEditingTarget=null;
+      render(); updateProperties(hit); updateLayers(); saveHistory(); saveSessionToStorage && saveSessionToStorage();
+    };
+    cancelFn=()=>{
+      // Discard: restore original text, colours, size
+      textTarget.text=origText; textTarget.charColors=origCC; textTarget.w=origW; textTarget.h=origH;
+      wrap.remove(); dock.style.display='none'; note.style.display='none'; window._smadexEditingTarget=null; render();
+    };
+    ed.addEventListener('keydown',ev=>{ if(ev.key==='Escape'){ ev.preventDefault(); cancelFn(); } if(ev.key==='Enter'&&(ev.ctrlKey||ev.metaKey)){ ev.preventDefault(); commitFn(); } });
+    // Keep dock visible even if user scrolls - it is fixed, not inside the box
+  };
+})();
+
+// ===== TEXT WRAPPING PANEL =====
+(function(){
+  const getSel=()=> (typeof window.__getSel==='function'? window.__getSel() : null);
+  const MODES=[['square','▦ Square'],['tight','〰 Tight'],['through','◍ Through'],['top-bottom','⬍ Top & Bottom'],['behind','◐ Behind Text'],['front','◑ In Front'],['none','✕ None']];
+  const grid=document.getElementById('smadexWrapModes'); if(!grid) return;
+  grid.innerHTML=MODES.map(([v,l])=>`<button data-wrap="${v}" style="padding:8px 4px;border:2px solid #e5e7eb;border-radius:8px;background:#fff;cursor:pointer;font-size:12px;font-weight:700;">${l}</button>`).join('');
+  const setActive=()=>{ const sel=getSel(); if(!sel) return;
+    grid.querySelectorAll('button').forEach(b=>{ const on=b.dataset.wrap===(sel.wrapMode||'square'); b.style.borderColor=on?'#2563EB':'#e5e7eb'; b.style.background=on?'#dbeafe':'#fff'; });
+    const mg=document.getElementById('smadexWrapMargin'), val=document.getElementById('smadexWrapMarginVal');
+    if(mg){ mg.value=+(sel.wrapMargin??12); if(val) val.textContent=mg.value; } };
+  grid.addEventListener('click',e=>{ const b=e.target.closest('button[data-wrap]'); const sel=getSel(); if(!b||!sel) return;
+    sel.wrapMode=b.dataset.wrap; render(); updateLayers(); saveHistory(); if(typeof saveSessionToStorage==='function') saveSessionToStorage(); setActive(); });
+  const mg=document.getElementById('smadexWrapMargin');
+  if(mg){ mg.addEventListener('input',()=>{ const sel=getSel(); if(!sel) return; sel.wrapMargin=+mg.value; const v=document.getElementById('smadexWrapMarginVal'); if(v) v.textContent=mg.value; render(); });
+    mg.addEventListener('change',()=>{ saveHistory(); if(typeof saveSessionToStorage==='function') saveSessionToStorage(); }); }
+  const clear=document.getElementById('smadexWrapClear');
+  if(clear) clear.addEventListener('click',()=>{ const sel=getSel(); if(!sel) return; sel.wrapMode='none'; render(); saveHistory(); setActive(); });
+  const all=document.getElementById('smadexWrapApplyAll');
+  if(all) all.addEventListener('click',()=>{ const sel=getSel(); if(!sel) return; const m=sel.wrapMode||'square', mg2=sel.wrapMargin??12;
+    if(typeof objects!=='undefined') objects.forEach(o=>{ if(o.type==='text'){ o.wrapMode=m; o.wrapMargin=mg2; } }); render(); saveHistory(); alert('Wrapping applied to all text boxes.'); });
+  setInterval(()=>{ const panel=document.getElementById('smadexWrapPanel'); if(!panel) return; const sel=getSel(); panel.style.display=sel?'block':'none'; if(sel) setActive(); },400);
+  window.smadexSetWrap=(obj,mode,margin)=>{ if(!obj) return; obj.wrapMode=mode; if(margin!=null) obj.wrapMargin=margin; render(); };
+})();
+</script>
 </body>
+</html>
+
 </html>
