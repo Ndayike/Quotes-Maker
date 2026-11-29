@@ -437,8 +437,8 @@
       <div class="logo-area">
         <div class="logo-badge">SMADEX</div>
         <div>
-          <h1 style="font-size:24px;font-weight:800;line-height:1.2;">SMART DESIGN EXPERTS</h1>
-          <p style="font-size:16px;opacity:0.9;">BY - NDAYIKEZE APOLLINAIRE</p>
+          <h1 style="font-size:20px;font-weight:800;line-height:1.2;">SMART DESIGN EXPERTS</h1>
+          <p style="font-size:11px;opacity:0.9;">BY - NDAYIKEZE APOLLINAIRE</p>
         </div>
       </div>
       <div class="header-actions">
@@ -468,7 +468,7 @@
         <div class="section-title">Platform Templates</div>
         <div class="platform-grid" id="platformGrid"></div>
         <div style="margin-top:12px;text-align:center;font-size:12px;color:var(--gray-600);">
-          Current Size: <strong id="currentTemplate">1080×1920</strong>
+          Current Size: <strong id="currentTemplate">— Select a template —</strong>
         </div>
         <label class="safe-zone-toggle">
           <input type="checkbox" id="safeZoneToggle">
@@ -624,7 +624,7 @@ let initBgX = 0, initBgY = 0, initBgW = 0, initBgH = 0;
 let history = [];
 let historyStep = -1;
 let showSafeZone = false;
-let currentPlatform = 'Reels';
+let currentPlatform = 'None';
 
 const HANDLE_SIZE = 14;
 const HANDLE_HIT_PAD = 14;
@@ -705,6 +705,7 @@ const safeZones = {
 };
 
 const templates = [
+  {name: 'None', w: 1080, h: 1080, icon: '⬜'},
   {name: 'Reels', w: 1080, h: 1920, icon: '📱'},
   {name: 'Story', w: 1080, h: 1920, icon: '📖'},
   {name: 'Post', w: 1080, h: 1080, icon: '▭'},
@@ -733,7 +734,7 @@ function init() {
 
 function renderTemplates() {
   document.getElementById('platformGrid').innerHTML = templates.map((t, idx) => `
-    <button class="platform-btn ${idx===0?'active':''}" onclick="selectTemplate(${idx})">
+    <button class="platform-btn ${t.name===currentPlatform?'active':''}" onclick="selectTemplate(${idx})">
       <div class="icon">${t.icon}</div>
       <div class="label">${t.name}</div>
     </button>
@@ -750,6 +751,18 @@ function renderQuotePresets() {
 
 function selectTemplate(idx) {
   const t = templates[idx];
+  if(!t) return;
+  if(t.name==='None'){
+    if((objects && objects.length) || bgImage){
+      if(!confirm('Switch to None template? This clears the current canvas.')){ renderTemplates(); return; }
+    }
+    objects=[]; selectedObj=null; selectedWallpaper=false; bgImage=null; bgX=0; bgY=0; bgWidth=0; bgHeight=0; bgLocked=false;
+    CANVAS_W=t.w; CANVAS_H=t.h; currentPlatform='None'; canvas.width=CANVAS_W; canvas.height=CANVAS_H;
+    document.getElementById('currentTemplate').textContent='— Select a template —';
+    document.getElementById('templateBadge').textContent='⬜ No Template — Select a template';
+    document.querySelectorAll('.platform-btn').forEach((btn,i)=>{ btn.classList.toggle('active', i===idx); });
+    adjustScale(); updateLayers(); updateProperties(null); saveHistory(); return;
+  }
   CANVAS_W = t.w;
   CANVAS_H = t.h;
   currentPlatform = t.name;
@@ -869,7 +882,7 @@ function drawTextLayer(cContext, obj, ox, oy) {
   try{
     const obstacles = (typeof objects!=='undefined'?objects:[]).filter(o=>o!==obj && o.visible && o.x < obj.x+obj.w && o.x+o.w > obj.x && o.y < obj.y+obj.h && o.y+o.h > obj.y);
     const active = obstacles.map(o=>{
-      const mode = (obj.wrapMode && obj.wrapMode!=='square' ? obj.wrapMode : (o.wrapMode || obj.wrapMode || 'square'));
+      const mode = o.wrapMode || obj.wrapMode || 'square';
       if(mode==='none'||mode==='behind'||mode==='front') return null; // no layout effect
       return {o, mode, margin: Math.max(0, +(o.wrapMargin ?? obj.wrapMargin ?? 12))};
     }).filter(Boolean);
@@ -932,28 +945,28 @@ function drawTextLayer(cContext, obj, ox, oy) {
         return ivs.filter(([a,b])=>b-a>6);
       };
       // Reflow: walk chars word-by-word, filling free intervals left->right.
-      const flat=[]; let _gi=0; stringText.split('\n').forEach((para,pi,arr)=>{ for(let k=0;k<para.length;k++){ flat.push({ch:para[k],idx:_gi}); _gi++; } if(pi<arr.length-1){ flat.push({ch:'\n',idx:-1}); _gi++; } });
+      const flat=[]; lineObjs.forEach((ln,li)=>{ ln.chars.forEach(c=>flat.push(c)); if(li<lineObjs.length-1) flat.push({ch:'\n',idx:-1}); });
       const newLines=[]; let cur=[]; let lineIdx=0, curX=0, curIvIdx=0, curIvs=freeIntervals(_preVOff);
       const lineStartX=()=> curIvs.length?curIvs[Math.min(curIvIdx,curIvs.length-1)][0]:0;
       let curLineX=lineStartX();
-      const pushLine=(paraEnd)=>{ newLines.push({chars:cur,_wrapX:curLineX,_wrapW:obj.w,_paraEnd:!!paraEnd}); cur=[]; lineIdx++; curIvs=freeIntervals(_preVOff+lineIdx*lh2); curIvIdx=0; curX=curIvs.length?curIvs[0][0]:0; curLineX=curX; };
+      const pushLine=()=>{ newLines.push({chars:cur,_wrapX:curLineX,_wrapW:obj.w}); cur=[]; lineIdx++; curIvs=freeIntervals(_preVOff+lineIdx*lh2); curIvIdx=0; curX=curIvs.length?curIvs[0][0]:0; curLineX=curX; };
       let i2=0;
       while(i2<flat.length){
-        if(flat[i2].ch==='\n'){ pushLine(true); i2++; continue; }
+        if(flat[i2].ch==='\n'){ pushLine(); i2++; continue; }
         let j=i2; while(j<flat.length && flat[j].ch!==' ' && flat[j].ch!=='\n') j++;
         const word=flat.slice(i2,j); let wW=0; word.forEach(c=>{ wW+=cContext.measureText(c.ch).width; });
         let placed=false, guard=0;
         while(!placed && guard++<200){
           if(!curIvs.length){ pushLine(); continue; }
           const [a,b]=curIvs[curIvIdx]||[0,obj.w]; if(curX<a) curX=a;
-          if(wW<=b-curX || (cur.length===0 && curIvIdx===curIvs.length-1 && wW>obj.w)){ word.forEach(c=>{c._wx=curX; cur.push(c); curX+=cContext.measureText(c.ch).width;}); placed=true; }
+          if(wW<=b-curX || cur.length===0){ word.forEach(c=>{c._wx=curX; cur.push(c); curX+=cContext.measureText(c.ch).width;}); placed=true; }
           else if(curIvIdx+1<curIvs.length){ curIvIdx++; curX=curIvs[curIvIdx][0]; }
           else pushLine();
         }
         i2=j;
         if(i2<flat.length && flat[i2].ch===' '){ if(cur.length){flat[i2]._wx=curX; cur.push(flat[i2]); curX+=cContext.measureText(' ').width;} i2++; }
       }
-      if(cur.length||!newLines.length) newLines.push({chars:cur,_wrapX:curLineX,_wrapW:obj.w,_paraEnd:true}); const _needH=newLines.length*lh2+12; if(_needH>obj.h){ obj.h=_needH; }
+      if(cur.length||!newLines.length) newLines.push({chars:cur,_wrapX:curLineX,_wrapW:obj.w});
       lineObjs.length=0; newLines.forEach(l=>lineObjs.push(l));
     }
   }catch(e){ console.warn('wrap',e); }
@@ -1031,41 +1044,17 @@ function drawTextLayer(cContext, obj, ox, oy) {
       cContext.lineWidth = strokeW;
     }
 
-    // JUSTIFY + WRAPPING: justify EACH segment of a split line to its own edge.
-    // Old code stretched one justify across the whole box width (gap included),
-    // so a wrapped line was never flush on either side - justify looked dead.
-    // Now: left segment justifies to the object's left edge, right segment to
-    // the box's right edge, unwrapped lines to the box's right edge.
-    // Last line of a real paragraph is never justified (Word behaviour).
+    // JUSTIFY: distribute leftover space across spaces on non-last lines
     let justifyExtra = 0;
-    const justifyExtras = new Array(ln.chars.length).fill(0);
-    const justifyPrefix = new Array(ln.chars.length).fill(0);
-    if (obj.align === 'justify' && ln.chars.length>1 && (ln.chars.some(c=>c._wx!=null) ? !ln._paraEnd : i < lineObjs.length-1)) {
-      // split chars into segments where _wx jumps by more than one char width (the object gap)
-      const segs=[]; let s0=0;
-      for(let ci=1;ci<ln.chars.length;ci++){ const a=ln.chars[ci-1], b=ln.chars[ci];
-        const gap=(b._wx!=null&&a._wx!=null)? (b._wx-(a._wx+cContext.measureText(a.ch).width)) : 0;
-        if(gap>2){ segs.push([s0,ci-1]); s0=ci; } }
-      segs.push([s0,ln.chars.length-1]);
-      segs.forEach(([a2,b2],si)=>{
-        // trailing space belongs to no segment: drop it from the count
-        let end=b2; while(end>a2 && ln.chars[end].ch===' ') end--;
-        let spaces=0, natural=0;
-        for(let ci=a2;ci<=end;ci++){ natural+=charWidths[ci]; if(ln.chars[ci].ch===' ' && ci<end) spaces++; }
-        natural+=ls*Math.max(0,end-a2);
-        const startX=(ln.chars[a2]._wx!=null?ln.chars[a2]._wx:_wx);
-        const targetEnd=(si<segs.length-1)? (ln.chars[segs[si+1][0]]._wx!=null?ln.chars[segs[si+1][0]]._wx:obj.w) : obj.w;
-        const targetW=targetEnd-startX;
-        if(spaces>0 && targetW>natural){ const ex=(targetW-natural)/spaces; justifyExtra=Math.max(justifyExtra,ex);
-          for(let ci=a2;ci<=end;ci++){ if(ln.chars[ci].ch===' ' && ci<end) justifyExtras[ci]=ex; } }
-      });
-      let acc=0; for(let ci=0;ci<ln.chars.length;ci++){ justifyPrefix[ci]=acc; acc+=justifyExtras[ci]; }
+    if (obj.align === 'justify' && i < lineObjs.length - 1) {
+      const spaces = ln.chars.filter(c=>c.ch===' ').length;
+      if (spaces>0 && lineWidth < obj.w) justifyExtra = (obj.w - lineWidth) / spaces;
     }
-    const perChar = !!cc || ls !== 0 || obj.fx === '3d' || justifyExtra>0 || obj.align==='justify' || ln.chars.some(c=>c._wx!=null);
+    const perChar = !!cc || ls !== 0 || obj.fx === '3d' || justifyExtra>0 || ln.chars.some(c=>c._wx!=null);
     if (perChar) {
       let cx = lx;
       ln.chars.forEach((c, ci) => {
-        if(c._wx!=null) cx = ox + _wx + (c._wx - _wx) + (obj.align==='justify' ? justifyPrefix[ci] : 0) + (obj.align==='center' ? (obj.w - _wx - lineWidth)/2 : 0) + (obj.align==='right' ? (obj.w - lineWidth) : 0) - (obj.align==='center'||obj.align==='right' ? 0 : 0);
+        if(c._wx!=null) cx = ox + _wx + (c._wx - _wx) + (obj.align==='center' ? (obj.w - _wx - lineWidth)/2 : 0) + (obj.align==='right' ? (obj.w - lineWidth) : 0) - (obj.align==='center'||obj.align==='right' ? 0 : 0);
         // For left/justify align _wx is absolute inside the box; for center/right the line is shifted, so recompute below:
         if(c._wx!=null && (obj.align==='center'||obj.align==='right')) cx = lx + (c._wx - _wx);
         if (obj.fx === '3d') {
@@ -1077,7 +1066,7 @@ function drawTextLayer(cContext, obj, ox, oy) {
         cContext.fillStyle = perColor || fillStyleForLine;
         cContext.fillText(c.ch, cx, ly);
         if(obj.underline){ cContext.fillStyle = perColor || fillStyleForLine; cContext.fillRect(cx, ly + size*0.18, charWidths[ci], Math.max(1, size*0.06)); }
-        cx += charWidths[ci] + ls + (c.ch===' ' ? justifyExtras[ci] : 0);
+        cx += charWidths[ci] + ls + (c.ch===' ' ? justifyExtra : 0);
       });
     } else {
       if (strokeOn) cContext.strokeText(line, lx, ly);
@@ -1255,6 +1244,7 @@ function loadSessionFromStorage() {
     selectTemplate(0);
     return;
   }
+  try{ const _s=JSON.parse(savedSession); if(!_s.bgData && !(_s.objects && _s.objects.length)){ selectTemplate(0); return; } }catch(e){ selectTemplate(0); return; }
   try {
     const data = JSON.parse(savedSession);
     CANVAS_W = data.canvasW || 1080;
@@ -1993,7 +1983,22 @@ function render() {
     } else if (obj.type === 'heart') {
       drawHeart(0, 0, obj.w, obj.h, obj.fill || '#16A34A');
     } else if (obj.type === 'image' && obj.img) {
-      if (obj.crop) {
+      if (obj.isCollageFrame && obj._hasPhoto) {
+        const iw = obj.img.naturalWidth || obj.img.width;
+        const ih = obj.img.naturalHeight || obj.img.height;
+        const frameAspect = obj.w / obj.h;
+        const imgAspect = iw / ih;
+        const zoom = Math.max(0.5, Math.min(2.5, obj.imgZoom || 1));
+        let sw, sh;
+        if (obj.imgFit === 'fit') { sw = iw; sh = ih; }
+        else if (imgAspect > frameAspect) { sh = ih; sw = sh * frameAspect; }
+        else { sw = iw; sh = sw / frameAspect; }
+        sw = Math.max(1, sw / zoom); sh = Math.max(1, sh / zoom);
+        let sx = (iw - sw) / 2 - (obj.imgPanX || 0) * (iw / obj.w) / zoom;
+        let sy = (ih - sh) / 2 - (obj.imgPanY || 0) * (ih / obj.h) / zoom;
+        sx = Math.max(0, Math.min(iw - sw, sx)); sy = Math.max(0, Math.min(ih - sh, sy));
+        ctx.drawImage(obj.img, sx, sy, sw, sh, 0, 0, obj.w, obj.h);
+      } else if (obj.crop) {
         const iw = obj.img.naturalWidth || obj.img.width;
         const ih = obj.img.naturalHeight || obj.img.height;
         const sx = (obj.crop.left||0) * iw;
@@ -2501,8 +2506,11 @@ function handleMouseMove(e) {
   }
 
   if (isDragging && selectedObj) {
+    const _ox=selectedObj.x, _oy=selectedObj.y;
     selectedObj.x = pos.x - dragOffset.x;
     selectedObj.y = pos.y - dragOffset.y;
+    if(selectedObj.isCollageFrame){ const _dx=selectedObj.x-_ox, _dy=selectedObj.y-_oy;
+      objects.forEach(o=>{ if(o!==selectedObj && o.isCollageFrame && o.collageId===selectedObj.collageId){ o.x+=_dx; o.y+=_dy; } }); }
     render(); updateProperties(selectedObj);
   }
 }
@@ -2837,12 +2845,69 @@ function attachEventListeners() {
     }
   };
   
+  // ===== EXPORT DESIGN ONLY — cropped exactly to the placed design =====
+  // The canvas is only a workspace: its white fill, borders, guides and
+  // empty space are NOT part of the design. The export is cropped to the
+  // union of the placed elements (rotation + shadow included) and, when
+  // one exists, the wallpaper the user deliberately placed. A shape/text
+  // that is white inside that box stays white — it IS design. Everything
+  // outside the box is dropped, at 3x resolution, as a transparent PNG.
+  window.smadexDesignBBox = function(){
+    let minX=Infinity, minY=Infinity, maxX=-Infinity, maxY=-Infinity;
+    const add=(x,y,pad)=>{ minX=Math.min(minX,x-pad); minY=Math.min(minY,y-pad); maxX=Math.max(maxX,x+pad); maxY=Math.max(maxY,y+pad); };
+    if(bgImage && bgWidth>0 && bgHeight>0){ add(bgX,bgY,0); add(bgX+bgWidth,bgY+bgHeight,0); }
+    (objects||[]).forEach(o=>{
+      if(!o.visible) return;
+      // Shadow can spill outside the element box — keep it in the export.
+      let pad=0;
+      if(o.shadow){ pad=(+o.shadowBlur||12)+Math.abs(+o.shadowOffsetX||6)+Math.abs(+o.shadowOffsetY||6); }
+      if(o.type==='text' && o.shadow) pad=Math.max(pad, 24);
+      const cx=o.x+o.w/2, cy=o.y+o.h/2, rot=o.rotation||0, cos=Math.abs(Math.cos(rot)), sin=Math.abs(Math.sin(rot));
+      const hw=(o.w*cos+o.h*sin)/2+pad, hh=(o.w*sin+o.h*cos)/2+pad;
+      add(cx-hw, cy-hh, 0); add(cx+hw, cy+hh, 0);
+    });
+    if(!isFinite(minX)) return null;
+    // Clamp to the canvas and round outward so no pixel of the design is cut.
+    minX=Math.max(0, Math.floor(minX)); minY=Math.max(0, Math.floor(minY));
+    maxX=Math.min(CANVAS_W, Math.ceil(maxX)); maxY=Math.min(CANVAS_H, Math.ceil(maxY));
+    if(maxX<=minX || maxY<=minY) return null;
+    return {x:minX, y:minY, w:maxX-minX, h:maxY-minY};
+  };
   document.getElementById('exportBtn').onclick = () => {
-    const temp = selectedObj; const tempW = selectedWallpaper; selectedObj = null; selectedWallpaper = false; render();
-    const link = document.createElement('a');
-    link.download = `SmartDesign-${Date.now()}.png`;
-    link.href = (function(){ try{ var sc=document.createElement('canvas'); sc.width=canvas.width*3; sc.height=canvas.height*3; var sctx=sc.getContext('2d'); sctx.scale(3,3); sctx.drawImage(canvas,0,0); return sc.toDataURL('image/png',1.0);}catch(e){ return canvas.toDataURL('image/png',1.0);} })();
-    link.click(); selectedObj = temp; selectedWallpaper = tempW; render();
+    const box = window.smadexDesignBBox();
+    if(!box){ alert('Nothing to export yet — add a design element first.'); return; }
+    const temp = selectedObj, tempW = selectedWallpaper, tempSafe = showSafeZone;
+    selectedObj = null; selectedWallpaper = false; showSafeZone = false;
+    try{ render(); }catch(e){}
+    try{
+      const SCALE = 3;
+      const out = document.createElement('canvas');
+      out.width = Math.max(1, Math.round(box.w * SCALE));
+      out.height = Math.max(1, Math.round(box.h * SCALE));
+      const octx = out.getContext('2d');
+      // drawImage from the freshly rendered canvas: only the design box,
+      // so no canvas background, border, grid, guide, toolbar or UI can leak in.
+      octx.drawImage(canvas, box.x, box.y, box.w, box.h, 0, 0, out.width, out.height);
+      const link = document.createElement('a');
+      link.download = `SmartDesign-${Date.now()}.png`;
+      link.href = out.toDataURL('image/png', 1.0);
+      link.click();
+    }catch(e){
+      // Fallback: still cropped to the design box, just at 1x instead of 3x.
+      // The whole canvas is never exported.
+      try{
+        const out2 = document.createElement('canvas');
+        out2.width = Math.max(1, Math.round(box.w)); out2.height = Math.max(1, Math.round(box.h));
+        out2.getContext('2d').drawImage(canvas, box.x, box.y, box.w, box.h, 0, 0, out2.width, out2.height);
+        const link = document.createElement('a');
+        link.download = `SmartDesign-${Date.now()}.png`;
+        link.href = out2.toDataURL('image/png', 1.0);
+        link.click();
+      }catch(e2){ alert('Export failed. Please try again.'); }
+    } finally {
+      selectedObj = temp; selectedWallpaper = tempW; showSafeZone = tempSafe;
+      render();
+    }
   };
 }
 
@@ -3479,7 +3544,7 @@ window.onload = init;
      if(Math.abs(nx-other.x)<tol){ nx=other.x; guides.push({v:other.x}); } if(Math.abs(ny-other.y)<tol){ ny=other.y; guides.push({h:other.y}); }
      if(Math.abs((nx+o.w)-(other.x+other.w))<tol){ nx=other.x+other.w-o.w; guides.push({v:other.x+other.w}); } if(Math.abs((ny+o.h)-(other.y+other.h))<tol){ ny=other.y+other.h-o.h; guides.push({h:other.y+other.h}); }
    });
-   o.x=nx; o.y=ny; dragState.moved=true; try{ objects.forEach(t=>{ if(t!==o && t.type==='text' && t.visible && o.x<t.x+t.w && o.x+o.w>t.x && o.y<t.y+t.h && o.y+o.h>t.y){ if(t.wrapMode && t.wrapMode!=='none'){ o.wrapMode=t.wrapMode; } if(t.wrapMargin!=null) o.wrapMargin=t.wrapMargin; } }); }catch(e){} render();
+   o.x=nx; o.y=ny; dragState.moved=true; render();
    if(guides.length){ ctx.save(); ctx.strokeStyle='#E11D48'; ctx.lineWidth=2; ctx.setLineDash([8,6]); guides.forEach(g=>{ ctx.beginPath(); if(g.v!==undefined){ ctx.moveTo(g.v,0); ctx.lineTo(g.v,CANVAS_H);} else { ctx.moveTo(0,g.h); ctx.lineTo(CANVAS_W,g.h);} ctx.stroke(); }); ctx.restore(); }
  });
  function endDrag(){ if(dragState&&dragState.moved){ saveHistory(); } dragState=null; guides=[]; render(); }
@@ -3719,6 +3784,134 @@ window.onload = init;
   window.smadexSetWrap=(obj,mode,margin)=>{ if(!obj) return; obj.wrapMode=mode; if(margin!=null) obj.wrapMargin=margin; render(); };
 })();
 </script>
+
+<!-- ===== SMADEX COLLAGE BUILDER ===== -->
+<style>
+#smadexCollageBtn{position:fixed;right:16px;bottom:16px;z-index:99990;background:#111827;color:#fff;border:none;padding:12px 16px;border-radius:999px;font-weight:800;cursor:pointer;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+#smadexCollagePanel{position:fixed;right:16px;bottom:66px;z-index:99991;width:310px;max-height:82vh;overflow:auto;background:#fff;border-radius:14px;box-shadow:0 16px 50px rgba(0,0,0,.30);padding:14px;display:none;font-family:system-ui}
+#smadexCollagePanel h3{font-size:15px;margin:0 0 4px}
+#smadexCollagePanel p{font-size:12px;color:#64748b;margin:0 0 10px}
+.smadexCollageGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+.smadexCollageGrid button{padding:10px 4px;border:2px solid #e5e7eb;border-radius:10px;background:#f8fafc;cursor:pointer;font-weight:800;font-size:13px}
+.smadexCollageGrid button:hover,.smadexCollageGrid button.active{border-color:#2563EB;background:#dbeafe}
+.smadexCollageGrid button.smadexOneOne{background:#111827;color:#fff;border-color:#111827}
+#smadexCollagePanel label{font-size:12px;font-weight:700;display:flex;justify-content:space-between;margin:10px 0 4px}
+#smadexCollagePanel input[type=range]{width:100%}
+.smadexCollageRow{display:flex;gap:8px;margin-top:12px}
+.smadexCollageRow button{flex:1;padding:10px;border:none;border-radius:10px;font-weight:800;cursor:pointer}
+#smadexCollageInsert{background:#16A34A;color:#fff}
+#smadexCollageClear{background:#fee2e2;color:#991b1b}
+#smadexCollageClose{background:#e5e7eb}
+#smadexCollageFitBtn.on{background:#2563EB;color:#fff}
+.smadexFitRow button{font-size:12px;padding:8px}
+#smadexCollageOverlay{position:fixed;inset:0;pointer-events:none;z-index:99980}
+.smadexFramePill{position:absolute;pointer-events:auto;background:rgba(17,24,39,.85);color:#fff;border:none;border-radius:999px;font-weight:700;font-size:13px;cursor:pointer;padding:8px 14px;transform:translate(-50%,-50%);white-space:nowrap}
+.smadexFramePill:hover{background:#2563EB}
+</style>
+<button id="smadexCollageBtn">🖼️ Collage</button>
+<div id="smadexCollageOverlay"></div>
+<div id="smadexCollagePanel">
+  <h3>Portrait Collage — always 1:1</h3>
+  <p>Any template automatically fits inside a square 1:1 collage. Click the <b>middle</b> of any frame to insert its picture. Photos are cropped automatically, never stretched.</p>
+  <div class="smadexCollageGrid" id="smadexCollageGrid"></div>
+  <label>Shadow softness <span id="smadexCollageBlurVal">18</span></label>
+  <input id="smadexCollageBlur" type="range" min="0" max="40" value="18">
+  <label>Shadow distance <span id="smadexCollageOffVal">10</span></label>
+  <input id="smadexCollageOff" type="range" min="0" max="30" value="10">
+  <label>Shadow darkness <span id="smadexCollageAlphaVal">0.35</span></label>
+  <input id="smadexCollageAlpha" type="range" min="0" max="0.8" step="0.05" value="0.35">
+  <hr style="margin:14px 0;border:none;border-top:1px solid #e5e7eb">
+  <h3 style="margin-bottom:2px">Selected photo — keep ratio, fit by zoom</h3>
+  <p>Photo is never stretched. Zoom out / in, then drag it to fit.</p>
+  <label>Zoom <span id="smadexCollageZoomVal">100%</span></label>
+  <input id="smadexCollageZoom" type="range" min="50" max="250" value="100">
+  <label>Move left / right <span id="smadexCollagePanXVal">0</span></label>
+  <input id="smadexCollagePanX" type="range" min="-150" max="150" value="0">
+  <label>Move up / down <span id="smadexCollagePanYVal">0</span></label>
+  <input id="smadexCollagePanY" type="range" min="-150" max="150" value="0">
+  <div class="smadexCollageRow smadexFitRow"><button id="smadexCollageFill">Fill frame (auto-crop)</button><button id="smadexCollageFit">Fit whole photo</button><button id="smadexCollageResetFit">Reset</button></div>
+  <div class="smadexCollageRow smadexFitRow"><button id="smadexCollageFitBtn">✋ Drag to fit: OFF</button></div>
+  <div class="smadexCollageRow"><button id="smadexCollageInsert">📷 Insert picture into selected frame</button></div>
+  <div class="smadexCollageRow"><button id="smadexCollageClear">Clear collage</button><button id="smadexCollageClose">Close</button></div>
+  <input type="file" id="smadexCollageFile" accept="image/*" style="display:none">
+</div>
+<script>
+(function(){
+  const btn=document.getElementById('smadexCollageBtn'), panel=document.getElementById('smadexCollagePanel');
+  const grid=document.getElementById('smadexCollageGrid'), file=document.getElementById('smadexCollageFile');
+  let collageId=0, fitDrag=false;
+  const LAYOUTS={'1:1':[2,2],2:[2,1],3:[3,1],6:[3,2],8:[4,2],9:[3,3],10:[5,2]};
+  ['1:1',2,3,6,8,9,10].forEach(n=>{
+    const b=document.createElement('button'); b.textContent=(n==='1:1'?'1:1 Grid':n+' portraits'); if(n==='1:1') b.classList.add('smadexOneOne');
+    b.onclick=()=>{ grid.querySelectorAll('button').forEach(x=>x.classList.remove('active')); b.classList.add('active'); createCollage(n); }; grid.appendChild(b);
+  });
+  btn.onclick=()=>{ panel.style.display=panel.style.display==='block'?'none':'block'; };
+  document.getElementById('smadexCollageClose').onclick=()=>panel.style.display='none';
+  function placeholder(w,h,label){ const c=document.createElement('canvas'); c.width=Math.max(10,Math.round(w)); c.height=Math.max(10,Math.round(h)); const x=c.getContext('2d'); x.fillStyle='#E2E8F0'; x.fillRect(0,0,c.width,c.height); x.strokeStyle='#94A3B8'; x.setLineDash([10,8]); x.lineWidth=3; x.strokeRect(10,10,c.width-20,c.height-20); x.fillStyle='#475569'; x.textAlign='center'; x.font='bold 26px system-ui'; x.fillText('PORTRAIT '+label,c.width/2,c.height/2-10); x.font='17px system-ui'; x.fillText('Click middle to',c.width/2,c.height/2+22); x.fillText('insert picture',c.width/2,c.height/2+46); return c.toDataURL('image/png'); }
+  function shadowVals(){ return {blur:+document.getElementById('smadexCollageBlur').value, off:+document.getElementById('smadexCollageOff').value, alpha:+document.getElementById('smadexCollageAlpha').value}; }
+  function applyShadow(o){ const s=shadowVals(); o.shadow=true; o.shadowBlur=s.blur; o.shadowOffsetX=0; o.shadowOffsetY=s.off; o.shadowColor='rgba(0,0,0,'+s.alpha+')'; }
+  function createCollage(n){
+    if(typeof objects==='undefined'){ alert('Canvas not ready yet.'); return; }
+    collageId=Date.now();
+    const isSquare=(n==='1:1'); const count=isSquare?4:Number(n);
+    const lr=LAYOUTS[String(n)]||[3,3]; const cols=lr[0], rows=lr[1];
+    const S=720, gap=14;
+    const fw=(S-gap*(cols-1))/cols, fh=(S-gap*(rows-1))/rows;
+    const startX=40, startY=40;
+    for(let i=0;i<count;i++){ const col=i%cols, row=Math.floor(i/cols);
+      const data=placeholder(fw,fh,i+1); const img=new Image(); img.src=data;
+      const o={id:(typeof objectIdCounter!=='undefined'?objectIdCounter++:Date.now()+i), type:'image', img:img, imgData:data, x:startX+col*(fw+gap), y:startY+row*(fh+gap), w:fw, h:fh, ratio:fw/fh, rotation:0, visible:true, locked:false, wrapMode:'square', wrapMargin:12, isCollageFrame:true, collageId:collageId, collageLabel:'Portrait '+(i+1), isSquare:isSquare, _hasPhoto:false, imgZoom:1, imgPanX:0, imgPanY:0, imgFit:'fill'};
+      applyShadow(o); objects.push(o);
+    }
+    if(typeof selectObject==='function') selectObject(objects[objects.length-count].id);
+    syncFitControls(); render(); updateLayers&&updateLayers(); saveHistory&&saveHistory(); panel.style.display='block';
+  }
+  function selFrame(){ const s=(typeof selectedObj!=='undefined'?selectedObj:null); return (s&&s.isCollageFrame)?s:null; }
+  function syncFitControls(){ const o=selFrame(); if(!o) return; document.getElementById('smadexCollageZoom').value=Math.round((o.imgZoom||1)*100); document.getElementById('smadexCollageZoomVal').textContent=Math.round((o.imgZoom||1)*100)+'%'; document.getElementById('smadexCollagePanX').value=o.imgPanX||0; document.getElementById('smadexCollagePanXVal').textContent=o.imgPanX||0; document.getElementById('smadexCollagePanY').value=o.imgPanY||0; document.getElementById('smadexCollagePanYVal').textContent=o.imgPanY||0; }
+  function refreshShadow(){ if(typeof objects==='undefined') return; objects.forEach(o=>{ if(o.isCollageFrame && o.collageId===collageId) applyShadow(o); }); render&&render(); }
+  [['smadexCollageBlur','smadexCollageBlurVal'],['smadexCollageOff','smadexCollageOffVal'],['smadexCollageAlpha','smadexCollageAlphaVal']].forEach(([id,val])=>{ document.getElementById(id).addEventListener('input',e=>{ document.getElementById(val).textContent=e.target.value; refreshShadow(); }); });
+  document.getElementById('smadexCollageZoom').addEventListener('input',e=>{ const o=selFrame(); if(!o) return; o.imgZoom=+e.target.value/100; document.getElementById('smadexCollageZoomVal').textContent=e.target.value+'%'; render(); });
+  document.getElementById('smadexCollagePanX').addEventListener('input',e=>{ const o=selFrame(); if(!o) return; o.imgPanX=+e.target.value; document.getElementById('smadexCollagePanXVal').textContent=e.target.value; render(); });
+  document.getElementById('smadexCollagePanY').addEventListener('input',e=>{ const o=selFrame(); if(!o) return; o.imgPanY=+e.target.value; document.getElementById('smadexCollagePanYVal').textContent=e.target.value; render(); });
+  document.getElementById('smadexCollageFill').onclick=()=>{ const o=selFrame(); if(!o) return; o.imgFit='fill'; o.imgZoom=1; o.imgPanX=0; o.imgPanY=0; syncFitControls(); render(); saveHistory&&saveHistory(); };
+  document.getElementById('smadexCollageFit').onclick=()=>{ const o=selFrame(); if(!o) return; o.imgFit='fit'; o.imgZoom=1; o.imgPanX=0; o.imgPanY=0; syncFitControls(); render(); saveHistory&&saveHistory(); };
+  document.getElementById('smadexCollageResetFit').onclick=()=>{ const o=selFrame(); if(!o) return; o.imgFit='fill'; o.imgZoom=1; o.imgPanX=0; o.imgPanY=0; syncFitControls(); render(); saveHistory&&saveHistory(); };
+  const fitBtn=document.getElementById('smadexCollageFitBtn');
+  fitBtn.onclick=()=>{ fitDrag=!fitDrag; fitBtn.textContent=fitDrag?'✋ Drag to fit: ON — drag inside photo to move it':'✋ Drag to fit: OFF'; fitBtn.classList.toggle('on',fitDrag); };
+  document.getElementById('smadexCollageInsert').onclick=()=>{ const sel=selFrame(); if(!sel){ alert('First click a collage frame on the canvas, then click Insert picture.'); return; } window._smadexCollageTarget=sel; file.click(); };
+  file.onchange=()=>{ const f=file.files[0]; if(!f) return; const sel=(window._smadexCollageTarget||selectedObj); window._smadexCollageTarget=null; const r=new FileReader(); r.onload=ev=>{ const im=new Image(); im.onload=()=>{ sel.img=im; sel.imgData=ev.target.result; sel._hasPhoto=true; sel.imgZoom=1; sel.imgPanX=0; sel.imgPanY=0; sel.imgFit='fill'; syncFitControls(); render(); updateLayers&&updateLayers(); saveHistory&&saveHistory(); }; im.src=ev.target.result; }; r.readAsDataURL(f); file.value=''; };
+  document.getElementById('smadexCollageClear').onclick=()=>{ if(!collageId) return; for(let i=objects.length-1;i>=0;i--){ if(objects[i].collageId===collageId) objects.splice(i,1); } collageId=0; render(); updateLayers&&updateLayers(); saveHistory&&saveHistory(); };
+  let _downPos=null, _downFrame=null;
+  const _cv=document.querySelector('canvas');
+  if(_cv){
+    const _toCanvas=(e)=>{ const r=_cv.getBoundingClientRect(); const s=(typeof DISPLAY_SCALE!=='undefined'?DISPLAY_SCALE:1)*(typeof ZOOM_LEVEL!=='undefined'?ZOOM_LEVEL:1); return {x:(e.clientX-r.left)/s, y:(e.clientY-r.top)/s}; };
+    _cv.addEventListener('mousedown',e=>{ try{ const m=_toCanvas(e); _downPos=m; _downFrame=null; for(let i=objects.length-1;i>=0;i--){ const o=objects[i]; if(o.isCollageFrame && m.x>=o.x && m.x<=o.x+o.w && m.y>=o.y && m.y<=o.y+o.h){ _downFrame=o; break; } } if(_downFrame && typeof selectObject==='function') selectObject(_downFrame.id); syncFitControls(); }catch(err){} });
+    _cv.addEventListener('click',e=>{ if(!_downPos||!_downFrame||fitDrag) return; try{ const m=_toCanvas(e); if(Math.hypot(m.x-_downPos.x,m.y-_downPos.y)>6) return; const o=_downFrame; const inMiddle=m.x>=o.x+o.w*0.2 && m.x<=o.x+o.w*0.8 && m.y>=o.y+o.h*0.2 && m.y<=o.y+o.h*0.8; if(!inMiddle) return; if(typeof selectObject==='function') selectObject(o.id); window._smadexCollageTarget=o; file.click(); }catch(err){} });
+    _cv.addEventListener('wheel',e=>{ try{ const m=_toCanvas(e); const o=objects.slice().reverse().find(o=>o.isCollageFrame && o._hasPhoto && m.x>=o.x && m.x<=o.x+o.w && m.y>=o.y && m.y<=o.y+o.h); if(!o) return; e.preventDefault(); o.imgZoom=Math.min(2.5,Math.max(0.5,(o.imgZoom||1)+(e.deltaY<0?0.1:-0.1))); if(typeof selectObject==='function') selectObject(o.id); syncFitControls(); render(); }catch(err){} },{passive:false});
+    let _pan=null;
+    _cv.addEventListener('mousedown',e=>{ if(!fitDrag) return; try{ const m=_toCanvas(e); const o=objects.slice().reverse().find(o=>o.isCollageFrame && o._hasPhoto && m.x>=o.x && m.x<=o.x+o.w && m.y>=o.y && m.y<=o.y+o.h); if(!o) return; e.stopPropagation(); e.preventDefault(); _pan={o:o,sx:m.x,sy:m.y,px:o.imgPanX||0,py:o.imgPanY||0}; }catch(err){} },true);
+    window.addEventListener('mousemove',e=>{ if(!_pan) return; try{ const m=_toCanvas(e); _pan.o.imgPanX=_pan.px+(m.x-_pan.sx); _pan.o.imgPanY=_pan.py+(m.y-_pan.sy); render(); syncFitControls(); }catch(err){} });
+    window.addEventListener('mouseup',()=>{ if(_pan){ saveHistory&&saveHistory(); _pan=null; } });
+  }
+  // "Insert picture" pill is HTML OVER the canvas, NOT drawn on the canvas,
+  // so Export (which saves only the canvas) can never include it.
+  const overlay=document.getElementById('smadexCollageOverlay');
+  function updateOverlay(){ if(!overlay||!_cv) return; overlay.innerHTML='';
+    if(typeof objects==='undefined') return;
+    const r=_cv.getBoundingClientRect(); const s=(typeof DISPLAY_SCALE!=='undefined'?DISPLAY_SCALE:1)*(typeof ZOOM_LEVEL!=='undefined'?ZOOM_LEVEL:1);
+    objects.forEach(o=>{ if(!o.isCollageFrame||!o.visible) return;
+      const b=document.createElement('button'); b.className='smadexFramePill'; b.textContent='＋ Insert picture';
+      b.style.left=(r.left+(o.x+o.w/2)*s)+'px'; b.style.top=(r.top+(o.y+o.h/2)*s)+'px';
+      b.onclick=(e)=>{ e.stopPropagation(); if(typeof selectObject==='function') selectObject(o.id); window._smadexCollageTarget=o; file.click(); };
+      overlay.appendChild(b);
+    });
+  }
+  try{ const _origRender=render; render=function(){ _origRender(); updateOverlay(); }; }catch(err){}
+  window.addEventListener('resize',updateOverlay); window.addEventListener('scroll',updateOverlay,true);
+})();
+</script>
+<!-- ===== END SMADEX COLLAGE BUILDER ===== -->
+
 </body>
 </html>
 
